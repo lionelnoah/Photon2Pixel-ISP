@@ -583,81 +583,143 @@ def gen_01_four_light_models() -> None:
 
 
 def gen_01_geometric_optics_concepts() -> None:
-    """Comprehensive schematic clarifying f, u, v, WD vs u, FOV, Stop/Pupil, and Defocus."""
-    w, h = 880, 470
-    parts = [_svg_header(w, h, "Geometric Optics Concepts: f, u, v, WD, FOV, and Aperture Stop")]
-    parts.append('  <text x="440" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Geometric Optics: Focal Length (f), Principal Planes (H/H\'), u vs WD, FOV (W/S_w) &amp; Aperture (N=f/D)</text>')
+    """Three-panel educational diagram explaining focal length, H/H', F' vs v, WD vs u, and FOV vs stop."""
+    w, h = 920, 660
+    parts = [_svg_header(w, h, "Geometric Optics Deep Visual Guide")]
+    parts.append('  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Geometric Optics Visual Guide: Principal Planes, Focal Plane F\' vs Image Plane v, &amp; Why v Moves</text>')
 
-    # Optical axis
-    axis_y = 205
-    parts.append(f'  <line x1="35" y1="{axis_y}" x2="845" y2="{axis_y}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6 4"/>')
+    # ---------------- PANEL A (Top): Thin Lens vs Multi-Element Principal Planes & f vs WD ----------------
+    parts.append('  <rect x="24" y="44" width="872" height="192" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>')
+    parts.append('  <text x="38" y="65" font-size="13" font-weight="700" fill="#4338ca">A. Thin Lens (H = H\' at Center) vs Multi-Element Lens (Separated H, H\' inside Barrel) &amp; Effective Focal Length f</text>')
 
-    # Multi-element lens barrel schematic (showing physical front differs from Principal Planes H, H')
-    lens_x0, lens_x1 = 365, 495
-    parts.append(f'  <rect x="{lens_x0}" y="112" width="{lens_x1-lens_x0}" height="186" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>')
-    parts.append(f'  <text x="{(lens_x0+lens_x1)/2:.0f}" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Multi-Element Lens Barrel</text>')
+    # Left sub-diagram: Thin lens
+    ay = 132
+    parts.append(f'  <line x1="40" y1="{ay}" x2="415" y2="{ay}" stroke="#94a3b8" stroke-dasharray="5 3"/>')
+    parts.append('  <ellipse cx="190" cy="132" rx="8" ry="44" fill="#c7d2fe" stroke="#6366f1" stroke-width="1.8"/>')
+    parts.append('  <line x1="190" y1="80" x2="190" y2="184" stroke="#4338ca" stroke-width="1.4" stroke-dasharray="3 2"/>')
+    parts.append('  <text x="190" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca">H = H\'</text>')
+    # Parallel rays from infinity converging to F'
+    parts.append(f'  <polyline fill="none" stroke="#06b6d4" stroke-width="1.8" points="48,100 190,100 315,{ay} 375,154"/>')
+    parts.append(f'  <polyline fill="none" stroke="#06b6d4" stroke-width="1.8" points="48,164 190,164 315,{ay} 375,110"/>')
+    parts.append(f'  <circle cx="315" cy="{ay}" r="4" fill="#ef4444"/>')
+    parts.append(f'  <text x="315" y="{ay-10}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">F\' (∞ Focus)</text>')
+    # f dimension bar
+    parts.append('  <line x1="190" y1="198" x2="315" y2="198" stroke="#dc2626" stroke-width="1.8"/>')
+    parts.append('  <line x1="190" y1="192" x2="190" y2="204" stroke="#dc2626" stroke-width="1.5"/>')
+    parts.append('  <line x1="315" y1="192" x2="315" y2="204" stroke="#dc2626" stroke-width="1.5"/>')
+    parts.append('  <text x="252" y="214" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Effective f (H\' → F\')</text>')
+    parts.append('  <text x="115" y="94" text-anchor="middle" font-size="10" fill="#0e7490">Parallel Rays (from ∞)</text>')
 
-    # Principal planes H (x=405) and H' (x=460)
-    h1, h2 = 405, 460
-    parts.append(f'  <line x1="{h1}" y1="118" x2="{h1}" y2="292" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="4 3"/>')
-    parts.append(f'  <line x1="{h2}" y1="118" x2="{h2}" y2="292" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="4 3"/>')
-    parts.append(f'  <text x="{h1}" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">H</text>')
-    parts.append(f'  <text x="{h2}" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">H\'</text>')
+    # Divider
+    parts.append('  <line x1="435" y1="74" x2="435" y2="224" stroke="#cbd5e1" stroke-dasharray="4 4"/>')
 
-    # Aperture Stop / Entrance Pupil inside barrel
-    parts.append('  <line x1="432" y1="118" x2="432" y2="162" stroke="#f59e0b" stroke-width="5"/>')
-    parts.append('  <line x1="432" y1="248" x2="432" y2="292" stroke="#f59e0b" stroke-width="5"/>')
-    parts.append('  <text x="432" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">Stop D</text>')
+    # Right sub-diagram: Multi-element lens barrel
+    parts.append(f'  <line x1="455" y1="{ay}" x2="880" y2="{ay}" stroke="#94a3b8" stroke-dasharray="5 3"/>')
+    parts.append('  <rect x="555" y="88" width="145" height="88" rx="8" fill="#e2e8f0" fill-opacity="0.55" stroke="#64748b" stroke-width="1.8"/>')
+    parts.append('  <text x="627" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Physical Lens Housing</text>')
+    # H (x=590) and H' (x=660)
+    parts.append('  <line x1="590" y1="88" x2="590" y2="176" stroke="#4338ca" stroke-width="1.6" stroke-dasharray="3 2"/>')
+    parts.append('  <line x1="660" y1="88" x2="660" y2="176" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="3 2"/>')
+    parts.append('  <text x="590" y="189" text-anchor="middle" font-size="10" font-weight="700" fill="#4338ca">H</text>')
+    parts.append('  <text x="660" y="189" text-anchor="middle" font-size="10" font-weight="700" fill="#6366f1">H\'</text>')
+    # Parallel rays bent at H' to F' (785)
+    parts.append(f'  <polyline fill="none" stroke="#06b6d4" stroke-width="1.8" points="465,102 660,102 785,{ay}"/>')
+    parts.append(f'  <polyline fill="none" stroke="#06b6d4" stroke-width="1.8" points="465,162 660,162 785,{ay}"/>')
+    parts.append(f'  <circle cx="785" cy="{ay}" r="4" fill="#ef4444"/>')
+    parts.append(f'  <text x="785" y="{ay-10}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">F\'</text>')
+    # WD vs u + f dimension bars
+    parts.append('  <line x1="465" y1="200" x2="555" y2="200" stroke="#0284c7" stroke-width="1.8"/>')
+    parts.append('  <text x="510" y="214" text-anchor="middle" font-size="10" font-weight="700" fill="#0284c7">WD (Front → Obj)</text>')
+    parts.append('  <line x1="660" y1="200" x2="785" y2="200" stroke="#dc2626" stroke-width="1.8"/>')
+    parts.append('  <text x="722" y="214" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">f (H\' → F\', NOT housing!)</text>')
+    parts.append('  <text x="840" y="122" text-anchor="middle" font-size="10" fill="#475569">Sensor at F\'</text>')
+    parts.append('  <text x="840" y="136" text-anchor="middle" font-size="10" fill="#dc2626">ONLY for u → ∞</text>')
 
-    # Object plane (x=95) with full FOV height [130..280]
-    obj_x = 95
-    parts.append(f'  <line x1="{obj_x}" y1="125" x2="{obj_x}" y2="285" stroke="#0f172a" stroke-width="3"/>')
-    parts.append(f'  <polygon points="{obj_x},120 {obj_x-5},130 {obj_x+5},130" fill="#0f172a"/>')
-    parts.append(f'  <polygon points="{obj_x},290 {obj_x-5},280 {obj_x+5},280" fill="#0f172a"/>')
-    parts.append(f'  <text x="{obj_x-12}" y="205" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" transform="rotate(-90 {obj_x-12} 205)">Object FOV Width W</text>')
+    # ---------------- PANEL B (Middle): Why Image Plane v Moves When Object Distance u Changes ----------------
+    parts.append('  <rect x="24" y="250" width="872" height="225" rx="10" fill="#fffbeb" fill-opacity="0.55" stroke="#f59e0b" stroke-width="1.4"/>')
+    parts.append('  <text x="38" y="271" font-size="13" font-weight="700" fill="#b45309">B. Why Does the Image Plane Move When Object Distance u Changes? (Fixed Focusing Power 1/f = 1/u + 1/v)</text>')
 
-    # Focal point F' at h2 + f (f = 135 -> F' at 595), conjugate image plane at v = 230 (x = 690)
-    f_px = 135
-    fp_x = h2 + f_px  # 595
-    img_x = 690
-    parts.append(f'  <circle cx="{fp_x}" cy="{axis_y}" r="4" fill="#ef4444"/>')
-    parts.append(f'  <text x="{fp_x}" y="{axis_y-10}" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">F\' (∞ focus)</text>')
+    # Show lens at x=360, F' fixed at x=500 (f=140px).
+    by = 360
+    lx = 360
+    fp_b = 500
+    parts.append(f'  <line x1="45" y1="{by}" x2="875" y2="{by}" stroke="#94a3b8" stroke-dasharray="5 3"/>')
+    parts.append(f'  <ellipse cx="{lx}" cy="{by}" rx="9" ry="72" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>')
+    parts.append(f'  <line x1="{fp_b}" y1="286" x2="{fp_b}" y2="434" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="4 3"/>')
+    parts.append(f'  <circle cx="{fp_b}" cy="{by}" r="4.5" fill="#ef4444"/>')
+    parts.append(f'  <text x="{fp_b}" y="282" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Fixed Focal Plane F\' (v = f)</text>')
 
-    # Sensor placed at conjugate plane img_x (height [146..264] -> S_w, matching similar-triangle magnification)
-    parts.append(f'  <rect x="{img_x}" y="145" width="8" height="120" rx="2" fill="#10b981" stroke="#065f46"/>')
-    parts.append(f'  <text x="{img_x+16}" y="188" font-size="11" font-weight="700" fill="#065f46">Sensor S_w</text>')
-    # Defocused plane example (shifted right)
-    defoc_x = 760
-    parts.append(f'  <line x1="{defoc_x}" y1="145" x2="{defoc_x}" y2="265" stroke="#ec4899" stroke-width="1.8" stroke-dasharray="3 3"/>')
-    parts.append(f'  <text x="{defoc_x}" y="280" text-anchor="middle" font-size="10" font-weight="700" fill="#db2777">Defocus Blur Spot</text>')
+    # Ray 1 (Top parallel ray from Object tip -> always passes through fixed F'!)
+    # Lens at lx=360, F' at 500 (f=140px). Far u=305 (x=55) -> v=258.8 -> x=618.8; Near u=240 (x=120) -> v=336.0 -> x=696.0
+    u_far_x = 55
+    u_near_x = 120
+    tip_y = 324  # 36px above axis
+    v_far_x = 360 + (140 * 305) / (305 - 140)   # 618.8
+    img_far_y = by + 36 * ((v_far_x - lx) / (lx - u_far_x))
+    v_near_x = 360 + (140 * 240) / (240 - 140)  # 696.0
+    img_near_y = by + 36 * ((v_near_x - lx) / (lx - u_near_x))
 
-    # Marginal rays from on-axis object point (obj_x, axis_y) through aperture edges -> converge at (img_x, axis_y) -> expand to defoc_x
-    parts.append(f'  <polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="{obj_x},{axis_y} {h1},162 {h2},162 {img_x},{axis_y} {defoc_x},218"/>')
-    parts.append(f'  <polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="{obj_x},{axis_y} {h1},248 {h2},248 {img_x},{axis_y} {defoc_x},192"/>')
-    # Parallel ray (for infinity focus illustration, thin cyan)
-    parts.append(f'  <polyline fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="5 3" points="280,145 {h2},145 {fp_x},{axis_y}"/>')
+    # Reference parallel ray (same height y=324) -> crosses F'(500,360) -> passes BOTH sharp intersections!
+    parts.append(f'  <polyline fill="none" stroke="#06b6d4" stroke-width="2.2" points="48,{tip_y} {lx},{tip_y} {fp_b},{by} {v_near_x:.1f},{img_near_y:.1f} 730,{(by + (36/140)*(730-fp_b)):.1f}"/>')
 
-    # Chief rays from FOV top (obj_x, 125) and bottom (obj_x, 285) through Stop/Principal center (H/H', axis_y) to Sensor edges
-    parts.append(f'  <polyline fill="none" stroke="#6366f1" stroke-width="1.8" points="{obj_x},125 {h1},{axis_y} {h2},{axis_y} {img_x},264"/>')
-    parts.append(f'  <polyline fill="none" stroke="#6366f1" stroke-width="1.8" points="{obj_x},285 {h1},{axis_y} {h2},{axis_y} {img_x},146"/>')
+    # Chief ray from Far Object (x=55, 324) through lens center (360, 360) -> meets cyan ray at v_far_x
+    parts.append(f'  <line x1="{u_far_x}" y1="{by}" x2="{u_far_x}" y2="{tip_y}" stroke="#475569" stroke-width="2.6"/>')
+    parts.append(f'  <text x="{u_far_x+4}" y="{by+16}" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Far u</text>')
+    parts.append(f'  <polyline fill="none" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5 3" points="{u_far_x},{tip_y} {lx},{by} {v_far_x:.1f},{img_far_y:.1f}"/>')
+    parts.append(f'  <line x1="{v_far_x:.1f}" y1="305" x2="{v_far_x:.1f}" y2="430" stroke="#10b981" stroke-width="2"/>')
+    parts.append(f'  <circle cx="{v_far_x:.1f}" cy="{img_far_y:.1f}" r="4" fill="#10b981"/>')
+    parts.append(f'  <text x="{v_far_x:.1f}" y="445" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">Image Plane (Far u)</text>')
 
-    # Dimension callout bars at bottom (y=332, 362, 392)
-    def dim_bar(x1: float, x2: float, y: float, col: str, text: str) -> None:
-        parts.append(f'  <line x1="{x1}" y1="{y-6}" x2="{x1}" y2="{y+6}" stroke="{col}" stroke-width="1.5"/>')
-        parts.append(f'  <line x1="{x2}" y1="{y-6}" x2="{x2}" y2="{y+6}" stroke="{col}" stroke-width="1.5"/>')
-        parts.append(f'  <line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" stroke="{col}" stroke-width="1.8"/>')
-        parts.append(f'  <text x="{(x1+x2)/2:.1f}" y="{y-5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="{col}">{text}</text>')
+    # Chief ray from Near Object (x=120, 324) through lens center (360, 360) -> meets SAME cyan ray at v_near_x
+    parts.append(f'  <line x1="{u_near_x}" y1="{by}" x2="{u_near_x}" y2="{tip_y}" stroke="#0f172a" stroke-width="2.8"/>')
+    parts.append(f'  <text x="{u_near_x}" y="{by+16}" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Near u</text>')
+    parts.append(f'  <polyline fill="none" stroke="#6366f1" stroke-width="2" points="{u_near_x},{tip_y} {lx},{by} {v_near_x:.1f},{img_near_y:.1f}"/>')
+    parts.append(f'  <line x1="{v_near_x:.1f}" y1="300" x2="{v_near_x:.1f}" y2="430" stroke="#6366f1" stroke-width="2.2"/>')
+    parts.append(f'  <circle cx="{v_near_x:.1f}" cy="{img_near_y:.1f}" r="4.5" fill="#6366f1"/>')
+    parts.append(f'  <text x="{v_near_x:.1f}" y="294" text-anchor="middle" font-size="10" font-weight="700" fill="#4338ca">Image Plane (Near u)</text>')
 
-    dim_bar(obj_x, lens_x0, 336, "#0284c7", "Working Distance (WD: Object → Front Housing)")
-    dim_bar(obj_x, h1, 372, "#4338ca", "Object Distance (u: Object → Front Principal Plane H)")
-    dim_bar(h2, fp_x, 336, "#dc2626", "Effective Focal Length (f: H\' → F\')")
-    dim_bar(h2, img_x, 372, "#059669", "Image Distance (v = fu / (u - f))")
+    # Shift arrow + explanation callout
+    parts.append(f'  <line x1="{v_far_x+6:.1f}" y1="320" x2="{v_near_x-8:.1f}" y2="320" stroke="#db2777" stroke-width="2"/>')
+    parts.append(f'  <polygon points="{v_near_x-4:.1f},320 {v_near_x-12:.1f},316 {v_near_x-12:.1f},324" fill="#db2777"/>')
+    parts.append(f'  <text x="{(v_far_x+v_near_x)/2:.1f}" y="313" text-anchor="middle" font-size="10" font-weight="700" fill="#db2777">Moves Back!</text>')
+    parts.append('  <rect x="742" y="292" width="144" height="162" rx="8" fill="#ffffff" stroke="#f59e0b"/>')
+    parts.append('  <text x="752" y="314" font-size="10.5" font-weight="700" fill="#b45309">Physical Reason:</text>')
+    parts.append('  <text x="752" y="334" font-size="10" fill="#334155">1) Ray through F\' stays</text>')
+    parts.append('  <text x="752" y="349" font-size="10" fill="#334155">   fixed by lens power 1/f.</text>')
+    parts.append('  <text x="752" y="370" font-size="10" fill="#334155">2) Closer u makes center</text>')
+    parts.append('  <text x="752" y="385" font-size="10" fill="#334155">   chief ray steeper, pushing</text>')
+    parts.append('  <text x="752" y="400" font-size="10" fill="#334155">   the sharp intersection</text>')
+    parts.append('  <text x="752" y="415" font-size="10" fill="#334155">   further right (v &gt; f)!</text>')
+    parts.append('  <text x="752" y="438" font-size="10" font-weight="700" fill="#dc2626">→ Sensor at F\' is blurry</text>')
+    parts.append('  <text x="752" y="451" font-size="10" font-weight="700" fill="#dc2626">   for finite u!</text>')
 
-    # Summary takeaway bar
-    parts.append('  <rect x="35" y="402" width="810" height="50" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>')
-    parts.append('  <text x="50" y="423" font-size="11" font-weight="700" fill="#0f172a">Key Takeaways:</text>')
-    parts.append('  <text x="145" y="423" font-size="11" fill="#334155">1) WD ≠ u (barrel length shifts front face);  2) Finite u focuses at v &gt; f, not at F\';</text>')
-    parts.append('  <text x="145" y="441" font-size="11" fill="#334155">3) Aperture Stop (N = f/D) narrows the yellow marginal ray cone (light &amp; blur), NOT the blue FOV chief-ray bounds (W = S_w / |m|).</text>')
+    # ---------------- PANEL C (Bottom): FOV vs Aperture Stop ----------------
+    parts.append('  <rect x="24" y="490" width="872" height="150" rx="10" fill="#ecfdf5" fill-opacity="0.55" stroke="#10b981" stroke-width="1.4"/>')
+    parts.append('  <text x="38" y="511" font-size="13" font-weight="700" fill="#065f46">C. What Do FOV &amp; Aperture Stop Control? (Stopping Down Shrinks Light Cone &amp; Blur, NOT Geometric FOV)</text>')
+
+    # Left C: Wide Aperture f/2
+    cy = 576
+    parts.append(f'  <line x1="45" y1="{cy}" x2="415" y2="{cy}" stroke="#94a3b8" stroke-dasharray="4 3"/>')
+    parts.append('  <text x="230" y="532" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Large Aperture (e.g., f/2.0): Wide Marginal Cone</text>')
+    parts.append(f'  <line x1="70" y1="538" x2="70" y2="614" stroke="#0f172a" stroke-width="2.5"/>')
+    parts.append('  <line x1="210" y1="534" x2="210" y2="546" stroke="#f59e0b" stroke-width="5"/>')
+    parts.append('  <line x1="210" y1="606" x2="210" y2="618" stroke="#f59e0b" stroke-width="5"/>')
+    parts.append(f'  <polygon points="70,{cy} 210,546 370,{cy} 210,606" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1.6"/>')
+    parts.append(f'  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="70,538 210,{cy} 370,602"/>')
+    parts.append(f'  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="70,614 210,{cy} 370,550"/>')
+    parts.append('  <rect x="370" y="548" width="6" height="56" fill="#10b981"/>')
+
+    # Right C: Small Aperture f/11
+    parts.append(f'  <line x1="485" y1="{cy}" x2="860" y2="{cy}" stroke="#94a3b8" stroke-dasharray="4 3"/>')
+    parts.append('  <text x="672" y="532" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Small Aperture (e.g., f/11): Same Blue FOV, Narrow Cone</text>')
+    parts.append(f'  <line x1="510" y1="538" x2="510" y2="614" stroke="#0f172a" stroke-width="2.5"/>')
+    parts.append('  <line x1="650" y1="534" x2="650" y2="566" stroke="#f59e0b" stroke-width="5"/>')
+    parts.append('  <line x1="650" y1="586" x2="650" y2="618" stroke="#f59e0b" stroke-width="5"/>')
+    parts.append(f'  <polygon points="510,{cy} 650,566 810,{cy} 650,586" fill="#f59e0b" fill-opacity="0.32" stroke="#f59e0b" stroke-width="1.6"/>')
+    parts.append(f'  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="510,538 650,{cy} 810,602"/>')
+    parts.append(f'  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="510,614 650,{cy} 810,550"/>')
+    parts.append('  <rect x="810" y="548" width="6" height="56" fill="#10b981"/>')
+    parts.append('  <text x="672" y="630" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065f46">Blue Chief Rays (FOV W = S_w / |m|) stay identical; Yellow Marginal Cone (∝ 1/N²) shrinks!</text>')
 
     parts.append("</svg>")
     (ASSETS_DIR / "01_geometric_optics_concepts.svg").write_text("\n".join(parts), encoding="utf-8")

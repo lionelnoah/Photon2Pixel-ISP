@@ -115,33 +115,83 @@
     <!-- ==================== LAB 0 ==================== -->
     <section class="lab-panel active" id="lab0">
       <div class="card">
-        <h2>Lab 00A · 几何光学实时光路与模拟相机取景（焦距 / 成像位置 / FOV / WD / 光阑光圈）</h2>
-        <p class="lead">对应 <b>附文 A1.1</b>：拖动任一参数实时观察主光线 FOV 范围、孔径边缘光线汇聚与离焦弥散斑、工作距离 <i>WD</i> 与物距 <i>u</i> 的差异，以及右侧模拟相机实际拍到的视野与清晰度变化。</p>
+        <style>
+          #lab0 .concept-pills { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 12px; }
+          #lab0 .concept-pill { font-size:12px; font-weight:600; padding:5px 10px; border-radius:999px; border:1px solid rgba(99,102,241,0.35); background:rgba(99,102,241,0.08); color:inherit; cursor:pointer; transition:all .15s ease; }
+          #lab0 .concept-pill:hover { border-color:rgba(99,102,241,0.75); background:rgba(99,102,241,0.16); }
+          #lab0 .concept-pill.active { background:#4f46e5; border-color:#4f46e5; color:#fff; box-shadow:0 2px 8px rgba(79,70,229,0.28); }
+          #lab0 .concept-note { padding:10px 12px; border-radius:8px; border-left:4px solid #4f46e5; background:rgba(79,70,229,0.08); font-size:12.5px; line-height:1.6; margin-bottom:12px; }
+          #lab0 .power-box { padding:10px 12px; border-radius:8px; border:1px solid rgba(148,163,184,0.3); background:rgba(148,163,184,0.06); margin-bottom:12px; }
+          #lab0 .power-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:12px; font-weight:700; margin-bottom:6px; }
+          #lab0 .power-track { display:flex; height:18px; border-radius:999px; overflow:hidden; background:rgba(148,163,184,0.18); border:1px solid rgba(148,163,184,0.35); }
+          #lab0 .power-seg-u { background:linear-gradient(90deg,#f59e0b,#fbbf24); color:#1e293b; font-size:10.5px; font-weight:700; display:flex; align-items:center; justify-content:center; white-space:nowrap; overflow:hidden; transition:width .18s ease; }
+          #lab0 .power-seg-v { background:linear-gradient(90deg,#10b981,#059669); color:#fff; font-size:10.5px; font-weight:700; display:flex; align-items:center; justify-content:center; white-space:nowrap; overflow:hidden; transition:width .18s ease; }
+          #lab0 .ctrl-select { width:100%; padding:5px 8px; border-radius:6px; border:1px solid rgba(148,163,184,0.4); background:transparent; color:inherit; font-size:12.5px; font-weight:600; margin-top:4px; }
+        </style>
+        <h2>Lab 00A · 几何光学概念实验室（主平面 H/H' · 焦平面 F' vs 像面 v · 物距变化为何动像面）</h2>
+        <p class="lead">对应 <b>附文 A1.1</b>：围绕「正焦距会聚、平行光聚于 F'、薄透镜 vs 多片镜头主平面、∞ 才落焦平面、为何改物距 u 像面会动」构建动态光路台。点击下方概念标签即可定向高亮演示，或直接拖动参数观察光束几何变化。</p>
+
+        <div class="concept-pills" id="l0ConceptPills">
+          <button type="button" class="concept-pill active" data-concept="all" onclick="setOpticsConcept('all')">🔍 全景总览</button>
+          <button type="button" class="concept-pill" data-concept="converge" onclick="setOpticsConcept('converge')">1. 正焦距与∞平行光聚 F'</button>
+          <button type="button" class="concept-pill" data-concept="efl" onclick="setOpticsConcept('efl')">2. 有效焦距 f (H'→F')</button>
+          <button type="button" class="concept-pill" data-concept="principal" onclick="setOpticsConcept('principal')">3. 薄透镜 vs 多片镜头主平面</button>
+          <button type="button" class="concept-pill" data-concept="focal_vs_img" onclick="setOpticsConcept('focal_vs_img')">4. 像方焦平面 F' vs 像面 v</button>
+          <button type="button" class="concept-pill" data-concept="moving_v" onclick="setOpticsConcept('moving_v')">5. 为何改物距 u 像面会动</button>
+          <button type="button" class="concept-pill" data-concept="wd" onclick="setOpticsConcept('wd')">6. 物距 u vs 工作距离 WD</button>
+          <button type="button" class="concept-pill" data-concept="fov_stop" onclick="setOpticsConcept('fov_stop')">7. FOV 与光阑/光圈</button>
+        </div>
+
+        <div class="concept-note" id="l0ConceptNote"></div>
 
         <div class="ctrl-grid">
-          <div class="ctrl"><label>有效焦距 f <span id="l0FVal">25 mm</span></label><input id="l0F" type="range" min="12" max="85" step="1" value="25" oninput="runLab0Optics()"></div>
-          <div class="ctrl"><label>物距 u（主平面起算） <span id="l0UVal">350 mm</span></label><input id="l0U" type="range" min="110" max="1000" step="10" value="350" oninput="document.getElementById('l0Inf').checked=false;runLab0Optics()"></div>
+          <div class="ctrl">
+            <label>镜头结构模型 <span id="l0ArchVal">多片镜头 (H ≠ H')</span></label>
+            <select id="l0Arch" class="ctrl-select" onchange="runLab0Optics()">
+              <option value="multi" selected>多片镜头（镜内 H / H' 分离）</option>
+              <option value="thin">薄透镜（H = H' 合一于中心）</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <label>传感器对焦模式 <span id="l0SensModeVal">自动合焦于共轭像面 v</span></label>
+            <select id="l0SensMode" class="ctrl-select" onchange="runLab0Optics()">
+              <option value="auto" selected>自动对焦（紧跟共轭像面 v）</option>
+              <option value="focal">锁定像方焦平面 F'（近距必模糊）</option>
+              <option value="manual">手动偏移（由滑块 Δv 控制）</option>
+            </select>
+          </div>
+          <div class="ctrl"><label>有效焦距 f（H' → F'） <span id="l0FVal">40 mm</span></label><input id="l0F" type="range" min="15" max="85" step="1" value="40" oninput="runLab0Optics()"></div>
+          <div class="ctrl"><label>物距 u（物点 → 物方主面 H） <span id="l0UVal">125 mm</span></label><input id="l0U" type="range" min="55" max="1000" step="5" value="125" oninput="document.getElementById('l0Inf').checked=false;runLab0Optics()"></div>
           <div class="ctrl"><label>光圈 F-number <span id="l0NVal">f/2.8</span></label><input id="l0N" type="range" min="1.4" max="16" step="0.2" value="2.8" oninput="runLab0Optics()"></div>
-          <div class="ctrl"><label>传感器宽 S_w <span id="l0SwVal">6.4 mm</span></label><input id="l0Sw" type="range" min="4.0" max="24.0" step="0.4" value="6.4" oninput="runLab0Optics()"></div>
-          <div class="ctrl"><label>镜头外壳长度（控制 WD） <span id="l0BarVal">45 mm</span></label><input id="l0Bar" type="range" min="10" max="90" step="5" value="45" oninput="runLab0Optics()"></div>
-          <div class="ctrl"><label>传感器对焦偏移 Δv <span id="l0DvVal">0.0 mm</span></label><input id="l0Dv" type="range" min="-12" max="12" step="0.5" value="0" oninput="runLab0Optics()"></div>
+          <div class="ctrl"><label>传感器宽 S_w <span id="l0SwVal">12.0 mm</span></label><input id="l0Sw" type="range" min="4.0" max="24.0" step="0.4" value="12.0" oninput="runLab0Optics()"></div>
+          <div class="ctrl"><label>前镜筒突出长度（H 前外壳） <span id="l0BarVal">35 mm</span></label><input id="l0Bar" type="range" min="10" max="85" step="5" value="35" oninput="runLab0Optics()"></div>
+          <div class="ctrl"><label>手动对焦偏移 Δv <span id="l0DvVal">0.0 mm</span></label><input id="l0Dv" type="range" min="-15" max="15" step="0.5" value="0" oninput="document.getElementById('l0SensMode').value='manual';runLab0Optics()"></div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px;">
           <label style="font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-            <input id="l0Inf" type="checkbox" onchange="runLab0Optics()"> 设为无穷远平行光输入（u → ∞，验证“仅此时像面才在焦平面 F' 上”）
+            <input id="l0Inf" type="checkbox" onchange="runLab0Optics()"> 设为无穷远平行光输入（u → ∞，验证像面严格重合于 F'）
           </label>
-          <button class="btn" onclick="document.getElementById('l0Dv').value=0;runLab0Optics()">🎯 自动对焦（Δv = 0）</button>
+          <label style="font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input id="l0ShowInfRef" type="checkbox" checked onchange="runLab0Optics()"> 常驻对比：青色 ∞ 平行参考光（锚定 F' 位置不动）
+          </label>
+          <label style="font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input id="l0ShowCanon" type="checkbox" checked onchange="runLab0Optics()"> 显示规范光线交点（揭示“改 u 为何动 v”）
+          </label>
+          <button type="button" class="btn" onclick="document.getElementById('l0SensMode').value='auto';document.getElementById('l0Dv').value=0;runLab0Optics()">🎯 自动合焦于 v</button>
+          <button type="button" class="btn" onclick="document.getElementById('l0SensMode').value='focal';runLab0Optics()">📌 将传感器锁在 F'</button>
         </div>
+
+        <div class="power-box" id="l0PowerBar"></div>
 
         <div class="kpi-row" id="l0Kpi"></div>
 
-        <div class="grid-2" style="grid-template-columns: minmax(0, 1.85fr) minmax(240px, 1fr);">
+        <div class="grid-2" style="grid-template-columns: minmax(0, 1.9fr) minmax(240px, 1fr);">
           <div class="viz-box">
-            <h4>实时几何光路图（蓝线=FOV 主光线，不随光圈缩窄 ｜ 橙线=孔径边缘光线，决定通光与离焦斑 ｜ 红点=焦点 F'）</h4>
-            <svg id="l0RaySvg" class="plot" viewBox="0 0 660 320"></svg>
+            <h4>实时主平面折光光路图（青线=∞参考光必聚 F' ｜ 红虚线=像方焦平面 F' ｜ 绿线=共轭像面 v ｜ 紫线=FOV 主光线）</h4>
+            <svg id="l0RaySvg" class="plot" viewBox="0 0 700 350"></svg>
           </div>
           <div class="viz-box">
-            <h4>模拟相机实时取景画面（同步反映 FOV 裁切 + 亮度 1/N² + 离焦/衍射模糊）</h4>
+            <h4>模拟传感器实拍取景（精确反映锁定 F' 离焦模糊 + FOV 裁切 + 1/N² 亮度）</h4>
             <canvas id="l0CamCanvas" width="220" height="220"></canvas>
             <p id="l0CamNote" style="font-size:11.5px;color:var(--text-muted);margin:8px 0 0;"></p>
           </div>
@@ -792,174 +842,404 @@
 
     /* ==================== LAB 0 ==================== */
     let currentModelTab = "geo";
+    let currentOpticsConcept = "all";
+
+    function setOpticsConcept(key) {
+      currentOpticsConcept = key;
+      document.querySelectorAll("#l0ConceptPills .concept-pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.concept === key);
+      });
+      runLab0Optics();
+    }
+
+    function applyOpticsDemo(p) {
+      if (p.arch !== undefined) document.getElementById("l0Arch").value = p.arch;
+      if (p.sensMode !== undefined) document.getElementById("l0SensMode").value = p.sensMode;
+      if (p.f !== undefined) document.getElementById("l0F").value = p.f;
+      if (p.u !== undefined) document.getElementById("l0U").value = p.u;
+      if (p.fnum !== undefined) document.getElementById("l0N").value = p.fnum;
+      if (p.bar !== undefined) document.getElementById("l0Bar").value = p.bar;
+      if (p.isInf !== undefined) document.getElementById("l0Inf").checked = p.isInf;
+      if (p.showInfRef !== undefined) document.getElementById("l0ShowInfRef").checked = p.showInfRef;
+      if (p.showCanon !== undefined) document.getElementById("l0ShowCanon").checked = p.showCanon;
+      runLab0Optics();
+    }
+
+    function buildOpticsConceptNote(key, st) {
+      const gapMm = st.isInf ? 0 : (st.isSubFocal ? Infinity : st.vConj - st.f);
+      const btns = {
+        all: `<button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:8px;" onclick="applyOpticsDemo({arch:'multi',sensMode:'auto',f:40,u:125,bar:35,isInf:false,showInfRef:true,showCanon:true})">↺ 复位默认对照态</button>`,
+        converge: `<button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:8px;" onclick="applyOpticsDemo({isInf:true,sensMode:'focal',showInfRef:true})">▶ 切到 ∞ 平行光看聚于 F'</button><button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:6px;" onclick="applyOpticsDemo({isInf:false,u:125,showInfRef:true})">↺ 切回近距对比</button>`,
+        efl: `<button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:8px;" onclick="applyOpticsDemo({arch:'multi',f:25,showInfRef:true})">▶ 短焦 f=25mm</button><button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:6px;" onclick="applyOpticsDemo({arch:'multi',f:65,showInfRef:true})">▶ 长焦 f=65mm</button>`,
+        principal: `<button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:8px;" onclick="applyOpticsDemo({arch:'thin',u:125})">▶ 切薄透镜 (H = H')</button><button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:6px;" onclick="applyOpticsDemo({arch:'multi',u:125,bar:35})">▶ 切多片镜头 (H ≠ H')</button>`,
+        focal_vs_img: `<button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:8px;" onclick="applyOpticsDemo({isInf:false,u:90,sensMode:'focal',f:40})">📌 锁 Sensor 在 F'（近距必模糊）</button><button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:6px;" onclick="applyOpticsDemo({isInf:true,sensMode:'focal'})">✨ 保持锁在 F' 并切 ∞（立刻变清晰！）</button>`,
+        moving_v: `<button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:8px;" onclick="applyOpticsDemo({isInf:false,u:70,f:40,sensMode:'auto',showCanon:true,showInfRef:true})">▶ 拉近物距 u=70mm（看交点 v 猛退）</button><button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:6px;" onclick="applyOpticsDemo({isInf:false,u:300,f:40,sensMode:'auto',showCanon:true,showInfRef:true})">▶ 拉远物距 u=300mm（看 v 逼近 F'）</button>`,
+        wd: `<button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:8px;" onclick="applyOpticsDemo({arch:'multi',isInf:false,u:95,bar:55})">▶ 长前镜筒 (看 WD ≪ u)</button><button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:6px;" onclick="applyOpticsDemo({arch:'multi',isInf:false,u:70,bar:80})">⚠ 撞击前镜片演示 (WD < 0)</button>`,
+        fov_stop: `<button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:8px;" onclick="applyOpticsDemo({fnum:1.4,sensMode:'focal',isInf:false,u:110})">▶ f/1.4 大光圈（暗角小但离焦大）</button><button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:6px;" onclick="applyOpticsDemo({fnum:11,sensMode:'focal',isInf:false,u:110})">▶ f/11 小光圈（FOV 不变，景深变大）</button>`
+      };
+      const text = {
+        all: `<b>全景导览</b>：图中同时保留了三条核心锚线——<span style="color:#0891b2;font-weight:700;">青色 ∞ 平行参考光（永远汇聚于红色焦平面 F'）</span>、<b>红虚线 像方焦平面 F'</b>（固定于 H' 后方 f=${st.f}mm）、以及<b>绿实线 共轭像面 v</b>（随物距 u 实时前后滑动）。${btns.all}`,
+        converge: `<b>1. 正焦距会聚镜头与 ∞ 平行光</b>：正焦距镜头把平行的入射波前向内折弯会聚。远处无穷远物点发出的光线进入镜头时近似互相平行，因此无论你如何调整光圈，它们都会准确汇聚在<b>像方焦点 F'</b> 处。${btns.converge}`,
+        efl: `<b>2. 有效焦距 f（不是镜头长度，也不是像距 v）</b>：有效焦距 <b>f = ${st.f} mm</b> 严格定义为<b>像方主平面 H'</b> 到<b>像方焦点 F'</b> 的距离（图中红色标尺）。即使物理镜筒很长或后镜片很靠前，光学公式中的 f 始终从等效折光面 H' 起算！${btns.efl}`,
+        principal: `<b>3. 薄透镜 vs 多片镜头主平面</b>：理想薄透镜厚度为零，物方与像方主平面合二为一（<b>H = H'</b>）；真实相机镜头由多片凹凸玻璃组成，整体等效为一对分离的虚拟折光平面（当前 <b>H</b> 在前、<b>H'</b> 在后），所有进出角按 H/H' 同高度等价转移！${btns.principal}`,
+        focal_vs_img: `<b>4. 像方焦平面 F' vs 实际像面位置 v</b>：焦平面 F' 固定在 H' 后 ${st.f}mm；实际成像位置 <b>v</b> 满足 1/v = 1/f - 1/u。${st.isInf ? "<b>当前 u→∞：</b>像面 v 与焦平面 F' 完美重合（Δv=0），若传感器锁在 F' 则刚好锐利合焦！" : (st.isSubFocal ? "<b>当前 u≤f：</b>物体已在焦距内，无法在像侧成实像！" : `<b>当前有限物距 u=${st.uRaw}mm：</b>实像面在 v=${st.vConj.toFixed(1)}mm，比焦平面 F' 退后了 <b>+${gapMm.toFixed(1)} mm</b>——这就是为什么镜头拍近处时必须让镜组前伸对焦！`)}${btns.focal_vs_img}`,
+        moving_v: `<b>5. 改物距 u 时，为什么像面 v 会跟着动？</b> 看图中的两条规范光线：<span style="color:#dc2626;font-weight:700;">① 平行光过固定点 F'</span>（斜率固定），<span style="color:#ea580c;font-weight:700;">② 过主平面中心光线</span>（物变近时它向右下斜得更陡，和 ① 号线“斜率变接近”更难追上），交点就被“拖着往后跑”——<b>u 越小，v 退得越远！</b>${btns.moving_v}`,
+        wd: `<b>6. 物距 u vs 工作距离 WD</b>：公式中的物距 <b>u = ${st.isInf ? "∞" : st.uRaw + "mm"}</b> 必须量到隐藏在镜筒内部的<b>物方主平面 H</b>；而机器视觉选型用的工作距离 <b>WD = ${st.isInf ? "∞" : st.wd.toFixed(1) + "mm"}</b> 量到物理最前镜面。多片镜头中 <b>u 与 WD 并不相等</b>！${btns.wd}`,
+        fov_stop: `<b>7. FOV 视野与光阑/光圈职责分离</b>：<b>紫线主光线（过孔径中心）</b>决定传感器 S_w=${st.sw.toFixed(1)}mm 能囊括多少物理视野 FOV；<b>橙线边缘光线</b>被可调光阑 N=f/${st.fnum.toFixed(1)} 裁窄，改变进光量(∝1/N²)与离焦弥散斑大小，<b>但完全不改变视野大小！</b>${btns.fov_stop}`
+      };
+      return text[key] || text.all;
+    }
+
+    function renderOpticsPowerBar(st) {
+      const box = document.getElementById("l0PowerBar");
+      const phiF = 1000 / st.f;
+      const phiU = st.isInf ? 0 : 1000 / st.uRaw;
+      const phiV = phiF - phiU;
+      const pctU = Math.min(100, Math.max(0, (phiU / phiF) * 100));
+      const pctV = Math.max(0, 100 - pctU);
+      const status = st.isInf
+        ? `u→∞：未消耗任何聚光能力 (1/u=0)，<b>100% 焦距光力</b>全部用于汇聚，所以 <b>v = f</b> 严格落回 F'！`
+        : (phiV <= 0
+            ? `<span style="color:#dc2626;">⚠ 物光发散度 1/u=${phiU.toFixed(1)}D ≥ 镜头总光力 ${phiF.toFixed(1)}D：光力已耗尽，出射光仍发散，无法形成实像！</span>`
+            : `物距 u 越近 → 消耗的橙色「拉平发散光力 1/u」越多 → 剩下的绿色「继续汇聚光力 1/v = 1/f - 1/u」越少 → <b>像面 v 不得不更靠后！</b>`);
+      box.innerHTML = `
+        <div class="power-head">
+          <span>⚡ 透镜屈光力实时分配账本：总光力 1/f = ${phiF.toFixed(1)} D &nbsp;=&nbsp; 抵消物光发散 1/u (${phiU.toFixed(1)} D) + 剩余收敛成实像 1/v (${Math.max(0, phiV).toFixed(1)} D)</span>
+          <span style="color:${phiV <= 0 ? "#dc2626" : "#059669"};">${st.isSubFocal ? "无实像 (v → 虚像)" : `v = ${st.vConj.toFixed(1)} mm`}</span>
+        </div>
+        <div class="power-track">
+          <div class="power-seg-u" style="width:${pctU.toFixed(1)}%;">${pctU >= 16 ? `抵消发散 ${pctU.toFixed(0)}%` : ""}</div>
+          <div class="power-seg-v" style="width:${pctV.toFixed(1)}%;">${pctV >= 18 ? `收敛成实像 ${pctV.toFixed(0)}% → v=${st.vConj.toFixed(1)}mm` : ""}</div>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">${status}</div>`;
+    }
 
     function runLab0Optics() {
+      const arch = document.getElementById("l0Arch").value;
+      const sensMode = document.getElementById("l0SensMode").value;
       const f = Number(document.getElementById("l0F").value);
       const uRaw = Number(document.getElementById("l0U").value);
       const isInf = document.getElementById("l0Inf").checked;
+      const showInfRef = document.getElementById("l0ShowInfRef").checked;
+      const showCanon = document.getElementById("l0ShowCanon").checked;
       const u = isInf ? 1e6 : uRaw;
       const fnum = Number(document.getElementById("l0N").value);
       const sw = Number(document.getElementById("l0Sw").value);
       const barrel = Number(document.getElementById("l0Bar").value);
       const dv = Number(document.getElementById("l0Dv").value);
 
+      const isThin = arch === "thin";
+      const isSubFocal = !isInf && (u <= f + 0.5);
+      const vConj = isInf ? f : (isSubFocal ? Infinity : (f * u) / (u - f));
+
+      let vSens;
+      if (sensMode === "auto") vSens = isSubFocal ? f : vConj;
+      else if (sensMode === "focal") vSens = f;
+      else vSens = Math.max(4.0, (isSubFocal ? f : vConj) + dv);
+
+      const mAbs = (isInf || isSubFocal) ? 0 : vConj / u;
+      const fovW = (isInf || isSubFocal) ? Infinity : sw / mAbs;
+      const afovDeg = 2 * Math.atan(sw / (2 * (isSubFocal ? f : vConj))) * 180 / Math.PI;
+      const dPupil = f / fnum;
+      const wd = isInf ? Infinity : (isThin ? uRaw : uRaw - barrel);
+      const defocSpotMm = isSubFocal ? Math.min(25, dPupil * 0.85) : dPupil * Math.abs(vSens - vConj) / vConj;
+      const airyUm = 2.44 * 0.55 * fnum;
+      const relFlux = (2.8 / fnum) ** 2;
+
+      document.getElementById("l0ArchVal").textContent = isThin ? "薄透镜 (H=H')" : "多片镜头 (H≠H')";
+      document.getElementById("l0SensModeVal").textContent =
+        sensMode === "auto" ? "紧跟共轭像面 v" : (sensMode === "focal" ? "锁定焦平面 F'" : `手动偏焦 ${dv >= 0 ? "+" : ""}${dv.toFixed(1)}mm`);
       document.getElementById("l0FVal").textContent = `${f} mm`;
       document.getElementById("l0UVal").textContent = isInf ? "∞ (平行光)" : `${uRaw} mm`;
       document.getElementById("l0NVal").textContent = `f/${fnum.toFixed(1)}`;
       document.getElementById("l0SwVal").textContent = `${sw.toFixed(1)} mm`;
-      document.getElementById("l0BarVal").textContent = `${barrel} mm`;
-      document.getElementById("l0DvVal").textContent = `${dv >= 0 ? "+" : ""}${dv.toFixed(1)} mm`;
+      document.getElementById("l0BarVal").textContent = isThin ? "0 mm (薄透镜≈0)" : `${barrel} mm`;
+      document.getElementById("l0DvVal").textContent =
+        sensMode === "auto" ? "0.0 mm (自动)" : (sensMode === "focal" ? `${isSubFocal ? "0" : (f - vConj).toFixed(1)} mm (锁F')` : `${dv >= 0 ? "+" : ""}${dv.toFixed(1)} mm`);
 
-      // Thin/Thick lens equations (effective front principal plane offset inside barrel = 0.30 * barrel)
-      const vConj = isInf ? f : (f * u) / Math.max(1e-3, u - f);
-      const vSens = Math.max(4.0, vConj + dv);
-      const mAbs = isInf ? 0 : vConj / u;
-      const fovW = isInf ? Infinity : sw / mAbs;
-      const afovDeg = 2 * Math.atan(sw / (2 * vConj)) * 180 / Math.PI;
-      const dPupil = f / fnum;
-      const wd = isInf ? Infinity : (uRaw - 0.30 * barrel);
-      const defocSpotMm = dPupil * Math.abs(vSens - vConj) / vConj;
-      const airyUm = 2.44 * 0.55 * fnum;
-      const relFlux = (2.8 / fnum) ** 2;
+      const st = {
+        arch, isThin, sensMode, f, uRaw, isInf, isSubFocal, showInfRef, showCanon, u,
+        fnum, sw, barrel, dv, vConj, vSens, mAbs, fovW, afovDeg, dPupil, wd, defocSpotMm, airyUm, relFlux
+      };
+
+      document.getElementById("l0ConceptNote").innerHTML = buildOpticsConceptNote(currentOpticsConcept, st);
+      renderOpticsPowerBar(st);
 
       document.getElementById("l0Kpi").innerHTML = `
-        <div class="kpi">共轭像距 v: <b>${vConj.toFixed(2)} mm</b> ${isInf ? "(正好在 F' 焦平面)" : "(> f)"}</div>
-        <div class="kpi">实际工作距离 WD: <b>${isInf ? "∞" : (wd > 0 ? wd.toFixed(1) + " mm" : "⚠ 撞击外壳")}</b> (u=${isInf ? "∞" : uRaw + " mm"})</div>
-        <div class="kpi">物方 FOV 宽 W: <b>${isInf ? "视角 " + afovDeg.toFixed(1) + "°" : fovW.toFixed(1) + " mm"}</b> (AFOV ${afovDeg.toFixed(1)}°)</div>
-        <div class="kpi">入瞳 D = f/N: <b>${dPupil.toFixed(1)} mm</b> (相对进光 ${relFlux.toFixed(2)}×)</div>
-        <div class="kpi">几何离焦斑: <b>${(defocSpotMm*1000).toFixed(0)} μm</b> | Airy 衍射斑: <b>${airyUm.toFixed(1)} μm</b></div>`;
+        <div class="kpi">焦平面 F': <b>${f.toFixed(1)} mm</b> (距 H')</div>
+        <div class="kpi">共轭像距 v: <b>${isSubFocal ? "无实像 (u≤f)" : vConj.toFixed(2) + " mm"}</b> ${isInf ? "(重合 F'!)" : (isSubFocal ? "" : `(退后 +${(vConj - f).toFixed(1)}mm)`)}</div>
+        <div class="kpi">物距 u / WD: <b>${isInf ? "∞" : uRaw + "mm"}</b> / <b>${isInf ? "∞" : (wd > 0 ? wd.toFixed(0) + "mm" : "⚠ 撞筒")}</b></div>
+        <div class="kpi">FOV / AFOV: <b>${isInf || isSubFocal ? afovDeg.toFixed(1) + "°" : fovW.toFixed(1) + "mm"}</b> (${afovDeg.toFixed(1)}°)</div>
+        <div class="kpi">通光孔 D / 离焦斑: <b>${dPupil.toFixed(1)}mm</b> (${relFlux.toFixed(2)}×) ｜ <b>${(defocSpotMm * 1000).toFixed(0)} μm</b></div>`;
 
-      // Draw Interactive Ray Tracing SVG (660 x 320)
+      renderOpticsSvg(st);
+      renderOpticsCam(st);
+    }
+
+    function renderOpticsSvg(st) {
       const svg = document.getElementById("l0RaySvg");
+      const { isThin, f, uRaw, isInf, isSubFocal, showInfRef, showCanon, u, sw, barrel, vConj, vSens, dPupil, wd } = st;
       const axisY = 152;
-      const h1X = 290, h2X = 335; // Principal planes H and H'
-      const barFrontX = h1X - 0.30 * Math.min(90, barrel) * 1.4;
-      const barBackX = barFrontX + barrel * 1.4;
-      // Map object position cleanly on left [40 .. barFrontX-10], sensor & F' on right [h2X+15 .. 635]
-      const objX = isInf ? 45 : Math.max(42, h1X - Math.min(245, uRaw * 0.24));
-      const scaleR = 1.9; // mm -> px for image side (clamped to viewport)
-      const fpX = Math.min(625, h2X + f * scaleR);
-      const imgX = Math.min(635, h2X + vConj * scaleR);
-      const sensX = Math.max(h2X + 12, Math.min(642, imgX + dv * scaleR));
+      const h1X = isThin ? 326 : 296;
+      const h2X = isThin ? 326 : 356;
+      const scale = Math.min(1.85, 130 / Math.max(f, 40)); // fixed wrt u so F' NEVER shifts when u changes!
+      const fpX = h2X + f * scale;
+      const rawImgX = isSubFocal ? 780 : h2X + vConj * scale;
+      const imgClipped = !isSubFocal && rawImgX > 662;
+      const imgDrawX = isInf ? fpX : Math.min(662, rawImgX);
+      const sensX = Math.max(h2X + 12, Math.min(668, h2X + vSens * scale));
 
-      // Aperture stop opening height (in px, proportional to D clamped for clean viz)
-      const stopHalfPx = Math.max(6, Math.min(68, dPupil * 2.1));
-      const barHalfH = 78;
-      // Sensor half height in px
-      const sensHalfPx = Math.max(12, Math.min(62, sw * 2.4));
-      // Object FOV half height mapped onto left viewport
-      const objFovHalfPx = isInf ? 48 : Math.min(92, sensHalfPx * (h1X - objX) / Math.max(15, imgX - h2X));
+      const barHalfH = 72;
+      const stopHalfPx = Math.max(7, Math.min(58, dPupil * 1.9));
+      const sensHalfPx = Math.max(12, Math.min(56, sw * 2.1));
+      const barFrontX = isThin ? h1X - 6 : Math.max(198, h1X - barrel * 0.72);
+      const barBackX = isThin ? h2X + 6 : Math.min(390, h2X + 16 + barrel * 0.2);
 
+      const objBroken = !isInf && (uRaw * scale > (h1X - 64));
+      const breakX = 114;
+      const objX = isInf ? 38 : (objBroken ? 52 : Math.max(52, h1X - uRaw * scale));
+
+      const hl = k => (currentOpticsConcept === "all" || currentOpticsConcept === k);
       const parts = [];
-      parts.push(`<line x1="25" y1="${axisY}" x2="648" y2="${axisY}" stroke="#94a3b8" stroke-dasharray="6 4"/>`);
-      // Barrel & Principal planes
-      parts.push(`<rect x="${barFrontX.toFixed(1)}" y="${axisY-barHalfH}" width="${(barBackX-barFrontX).toFixed(1)}" height="${barHalfH*2}" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>`);
-      parts.push(`<line x1="${h1X}" y1="${axisY-barHalfH}" x2="${h1X}" y2="${axisY+barHalfH}" stroke="#6366f1" stroke-dasharray="4 3" stroke-width="1.4"/>`);
-      parts.push(`<line x1="${h2X}" y1="${axisY-barHalfH}" x2="${h2X}" y2="${axisY+barHalfH}" stroke="#6366f1" stroke-dasharray="4 3" stroke-width="1.4"/>`);
-      parts.push(`<text x="${h1X}" y="${axisY-barHalfH-6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca">H</text>`);
-      parts.push(`<text x="${h2X}" y="${axisY-barHalfH-6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca">H'</text>`);
 
-      // Aperture blades
+      // Optical axis & background reference
+      parts.push(`<line x1="20" y1="${axisY}" x2="682" y2="${axisY}" stroke="#94a3b8" stroke-dasharray="6 4"/>`);
+
+      // Top concept callout banner
+      const topHints = {
+        all: "全景对照：青虚线=∞平行光锚定 F' ｜ 橙红规范线交点=像面 v ｜ 绿块=Sensor",
+        converge: "重点观察：∞平行入射光无论孔径大小，永远折向红点 F'",
+        efl: `重点观察：有效焦距 f = ${f}mm 严格从【像方主平面 H'】量到【焦点 F'】`,
+        principal: isThin ? "薄透镜模式：厚度≈0，物方 H 与像方 H' 重合于镜中心 (WD = u)" : "多片镜头模式：镜筒内折射等价为分离的双主平面 H (物侧) 与 H' (像侧)",
+        focal_vs_img: isInf ? "当前 u→∞：像面 v 与焦平面 F' 精确重合！" : `焦平面 F' 不动，实像面 v 已后退 ${(vConj - f).toFixed(1)}mm（若 Sensor 锁在 F' 则出现粉红离焦斑）`,
+        moving_v: "重点观察：①线过 F' 斜率固定；u↓ 时 ②过心线变陡逃逸 → 交点像面 v 被拖向更右侧！",
+        wd: isThin ? "薄透镜无前镜筒：WD = u" : `物距 u 量到镜内主面 H；工作距离 WD 量到物理前玻璃（相差 ${barrel}mm）`,
+        fov_stop: "重点观察：改变 F-number 仅裁切橙色光锥，紫色 FOV 主光线视角保持纹丝不变！"
+      };
+      parts.push(`<text x="350" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">${topHints[currentOpticsConcept] || topHints.all}</text>`);
+
+      // Lens Architecture Visualization
+      if (isThin) {
+        parts.push(`<path d="M ${h1X} ${axisY - barHalfH} Q ${h1X + 14} ${axisY} ${h1X} ${axisY + barHalfH} Q ${h1X - 14} ${axisY} ${h1X} ${axisY - barHalfH} Z" fill="#e0e7ff" fill-opacity="0.72" stroke="#4f46e5" stroke-width="${hl("principal") ? 2.4 : 1.7}"/>`);
+        parts.push(`<line x1="${h1X}" y1="${axisY - barHalfH - 4}" x2="${h1X}" y2="${axisY + barHalfH + 4}" stroke="#4338ca" stroke-dasharray="4 3" stroke-width="1.5"/>`);
+        parts.push(`<text x="${h1X}" y="${axisY - barHalfH - 10}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4338ca">H = H' (薄透镜中心)</text>`);
+      } else {
+        parts.push(`<rect x="${barFrontX.toFixed(1)}" y="${axisY - barHalfH}" width="${(barBackX - barFrontX).toFixed(1)}" height="${barHalfH * 2}" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>`);
+        // Suggestive internal lens elements so user visually understands multi-element housing
+        const g1x = barFrontX + 10, g2x = barBackX - 10;
+        parts.push(`<path d="M ${g1x} ${axisY - barHalfH + 8} Q ${g1x + 11} ${axisY} ${g1x} ${axisY + barHalfH - 8} L ${g1x - 5} ${axisY + barHalfH - 8} Q ${g1x + 3} ${axisY} ${g1x - 5} ${axisY - barHalfH + 8} Z" fill="#bfdbfe" fill-opacity="0.65" stroke="#60a5fa" stroke-width="1"/>`);
+        parts.push(`<path d="M ${g2x} ${axisY - barHalfH + 10} Q ${g2x - 10} ${axisY} ${g2x} ${axisY + barHalfH - 10} L ${g2x + 4} ${axisY + barHalfH - 10} Q ${g2x - 3} ${axisY} ${g2x + 4} ${axisY - barHalfH + 10} Z" fill="#bfdbfe" fill-opacity="0.65" stroke="#60a5fa" stroke-width="1"/>`);
+        // H & H' principal planes
+        parts.push(`<line x1="${h1X}" y1="${axisY - barHalfH - 2}" x2="${h1X}" y2="${axisY + barHalfH + 2}" stroke="#4338ca" stroke-dasharray="4 3" stroke-width="${hl("principal") ? 2.2 : 1.5}"/>`);
+        parts.push(`<line x1="${h2X}" y1="${axisY - barHalfH - 2}" x2="${h2X}" y2="${axisY + barHalfH + 2}" stroke="#1d4ed8" stroke-dasharray="4 3" stroke-width="${hl("principal") || hl("efl") ? 2.2 : 1.5}"/>`);
+        parts.push(`<text x="${h1X}" y="${axisY - barHalfH - 9}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4338ca">物方 H</text>`);
+        parts.push(`<text x="${h2X}" y="${axisY - barHalfH - 9}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">像方 H'</text>`);
+      }
+
+      // Aperture stop blades
       const stopX = (h1X + h2X) / 2;
-      parts.push(`<line x1="${stopX}" y1="${axisY-barHalfH+4}" x2="${stopX}" y2="${axisY-stopHalfPx}" stroke="#f59e0b" stroke-width="5"/>`);
-      parts.push(`<line x1="${stopX}" y1="${axisY+stopHalfPx}" x2="${stopX}" y2="${axisY+barHalfH-4}" stroke="#f59e0b" stroke-width="5"/>`);
+      parts.push(`<line x1="${stopX}" y1="${axisY - barHalfH + 4}" x2="${stopX}" y2="${axisY - stopHalfPx}" stroke="#f59e0b" stroke-width="5"/>`);
+      parts.push(`<line x1="${stopX}" y1="${axisY + stopHalfPx}" x2="${stopX}" y2="${axisY + barHalfH - 4}" stroke="#f59e0b" stroke-width="5"/>`);
 
-      // Focal point F'
-      parts.push(`<circle cx="${fpX.toFixed(1)}" cy="${axisY}" r="4.2" fill="#ef4444"/>`);
-      parts.push(`<text x="${fpX.toFixed(1)}" y="${axisY-10}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">F'</text>`);
+      // Axis-break indicator if object distance is folded visually
+      if (objBroken) {
+        parts.push(`<rect x="${breakX - 10}" y="${axisY - 48}" width="20" height="96" fill="rgba(248,250,252,0.88)"/>`);
+        parts.push(`<path d="M ${breakX - 5} ${axisY - 46} l 8 16 l -10 16 l 10 16 l -10 16 l 10 16 l -6 14" fill="none" stroke="#94a3b8" stroke-width="1.6"/>`);
+        parts.push(`<text x="${breakX}" y="${axisY + 60}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">远距比例折叠</text>`);
+      }
 
-      // Marginal rays (Amber)
+      // Focal plane F' (Red vertical anchor line - FIXED wrt u!)
+      parts.push(`<line x1="${fpX.toFixed(1)}" y1="44" x2="${fpX.toFixed(1)}" y2="246" stroke="#ef4444" stroke-width="${hl("focal_vs_img") || hl("converge") ? 2 : 1.4}" stroke-dasharray="5 3"/>`);
+      parts.push(`<circle cx="${fpX.toFixed(1)}" cy="${axisY}" r="4.5" fill="#ef4444"/>`);
+      const sameFV = !isSubFocal && Math.abs(imgDrawX - fpX) < 38;
+      parts.push(`<text x="${fpX.toFixed(1)}" y="56" text-anchor="${sameFV ? "end" : "middle"}" dx="${sameFV ? -4 : 0}" font-size="10.5" font-weight="800" fill="#dc2626">焦平面 F'</text>`);
+
+      // Permanent Cyan ∞ parallel reference rays converging strictly onto F'
+      if (showInfRef) {
+        const refH = Math.max(14, Math.min(44, stopHalfPx * 0.85));
+        const op = hl("converge") || hl("efl") || hl("focal_vs_img") ? "0.9" : "0.52";
+        const extX = Math.min(674, fpX + 75);
+        const slopeRef = refH / Math.max(10, fpX - h2X);
+        const extDY = (extX - fpX) * slopeRef;
+        parts.push(`<polyline fill="none" stroke="#06b6d4" stroke-width="1.6" stroke-dasharray="5 3" opacity="${op}" points="24,${axisY - refH} ${h1X},${axisY - refH} ${h2X},${axisY - refH} ${fpX.toFixed(1)},${axisY} ${extX.toFixed(1)},${(axisY + extDY).toFixed(1)}"/>`);
+        parts.push(`<polyline fill="none" stroke="#06b6d4" stroke-width="1.6" stroke-dasharray="5 3" opacity="${op}" points="24,${axisY + refH} ${h1X},${axisY + refH} ${h2X},${axisY + refH} ${fpX.toFixed(1)},${axisY} ${extX.toFixed(1)},${(axisY - extDY).toFixed(1)}"/>`);
+      }
+
+      // Axial Marginal Cone (Amber) -> defines light flux & defocus spot
       if (isInf) {
-        parts.push(`<polyline fill="none" stroke="#f59e0b" stroke-width="1.9" points="35,${axisY-stopHalfPx} ${h2X},${axisY-stopHalfPx} ${imgX.toFixed(1)},${axisY} ${(sensX+15).toFixed(1)},${(axisY + (sensX+15-imgX)*(stopHalfPx/(imgX-h2X))).toFixed(1)}"/>`);
-        parts.push(`<polyline fill="none" stroke="#f59e0b" stroke-width="1.9" points="35,${axisY+stopHalfPx} ${h2X},${axisY+stopHalfPx} ${imgX.toFixed(1)},${axisY} ${(sensX+15).toFixed(1)},${(axisY - (sensX+15-imgX)*(stopHalfPx/(imgX-h2X))).toFixed(1)}"/>`);
+        const slopeR = stopHalfPx / Math.max(10, fpX - h2X);
+        const endX = Math.max(fpX + 16, sensX + 18);
+        const endDY = (endX - fpX) * slopeR;
+        parts.push(`<polygon fill="#f59e0b" fill-opacity="0.10" points="28,${axisY - stopHalfPx} ${h2X},${axisY - stopHalfPx} ${fpX.toFixed(1)},${axisY} ${h2X},${axisY + stopHalfPx} 28,${axisY + stopHalfPx}"/>`);
+        parts.push(`<polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="28,${axisY - stopHalfPx} ${h1X},${axisY - stopHalfPx} ${h2X},${axisY - stopHalfPx} ${fpX.toFixed(1)},${axisY} ${endX.toFixed(1)},${(axisY + endDY).toFixed(1)}"/>`);
+        parts.push(`<polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="28,${axisY + stopHalfPx} ${h1X},${axisY + stopHalfPx} ${h2X},${axisY + stopHalfPx} ${fpX.toFixed(1)},${axisY} ${endX.toFixed(1)},${(axisY - endDY).toFixed(1)}"/>`);
+      } else if (isSubFocal) {
+        // u <= f: diverging after lens!
+        const divSlope = (stopHalfPx / Math.max(12, f * scale)) - (stopHalfPx / Math.max(12, u * scale));
+        const endX = 664;
+        const endH = stopHalfPx - divSlope * (endX - h2X); // negative divSlope => expands outward!
+        const startXRay = objBroken ? breakX : objX;
+        const hBreak = objBroken ? stopHalfPx * (h1X - breakX) / (u * scale) : 0;
+        if (objBroken) {
+          parts.push(`<line x1="${objX}" y1="${axisY}" x2="${breakX}" y2="${axisY - hBreak}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3"/>`);
+          parts.push(`<line x1="${objX}" y1="${axisY}" x2="${breakX}" y2="${axisY + hBreak}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3"/>`);
+        }
+        parts.push(`<polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="${startXRay.toFixed(1)},${(axisY - hBreak).toFixed(1)} ${h1X},${axisY - stopHalfPx} ${h2X},${axisY - stopHalfPx} ${endX},${(axisY - endH).toFixed(1)}"/>`);
+        parts.push(`<polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="${startXRay.toFixed(1)},${(axisY + hBreak).toFixed(1)} ${h1X},${axisY + stopHalfPx} ${h2X},${axisY + stopHalfPx} ${endX},${(axisY + endH).toFixed(1)}"/>`);
+        parts.push(`<text x="530" y="95" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">⚠ u ≤ f：出射光仍发散，无法汇交实像！</text>`);
       } else {
-        const slopeR = stopHalfPx / Math.max(10, imgX - h2X);
-        const endX = Math.max(imgX, sensX) + 12;
-        const endDY = (endX - imgX) * slopeR;
-        parts.push(`<polyline fill="none" stroke="#f59e0b" stroke-width="1.9" points="${objX.toFixed(1)},${axisY} ${h1X},${axisY-stopHalfPx} ${h2X},${axisY-stopHalfPx} ${imgX.toFixed(1)},${axisY} ${endX.toFixed(1)},${(axisY+endDY).toFixed(1)}"/>`);
-        parts.push(`<polyline fill="none" stroke="#f59e0b" stroke-width="1.9" points="${objX.toFixed(1)},${axisY} ${h1X},${axisY+stopHalfPx} ${h2X},${axisY+stopHalfPx} ${imgX.toFixed(1)},${axisY} ${endX.toFixed(1)},${(axisY-endDY).toFixed(1)}"/>`);
+        const slopeR = stopHalfPx / Math.max(10, rawImgX - h2X);
+        const endX = Math.min(676, Math.max(imgDrawX, sensX) + 14);
+        const endDY = (endX - rawImgX) * slopeR;
+        const startXRay = objBroken ? breakX : objX;
+        const hBreak = objBroken ? stopHalfPx * (h1X - breakX) / (u * scale) : 0;
+        if (objBroken) {
+          parts.push(`<line x1="${objX}" y1="${axisY}" x2="${breakX}" y2="${axisY - hBreak}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3"/>`);
+          parts.push(`<line x1="${objX}" y1="${axisY}" x2="${breakX}" y2="${axisY + hBreak}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3"/>`);
+        }
+        parts.push(`<polygon fill="#f59e0b" fill-opacity="0.11" points="${h2X},${axisY - stopHalfPx} ${imgDrawX.toFixed(1)},${(axisY - Math.max(0, (rawImgX - imgDrawX)*slopeR)).toFixed(1)} ${imgDrawX.toFixed(1)},${(axisY + Math.max(0, (rawImgX - imgDrawX)*slopeR)).toFixed(1)} ${h2X},${axisY + stopHalfPx}"/>`);
+        parts.push(`<polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="${startXRay.toFixed(1)},${(axisY - hBreak).toFixed(1)} ${h1X},${axisY - stopHalfPx} ${h2X},${axisY - stopHalfPx} ${endX.toFixed(1)},${(axisY - stopHalfPx + (endX - h2X)*slopeR).toFixed(1)}"/>`);
+        parts.push(`<polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="${startXRay.toFixed(1)},${(axisY + hBreak).toFixed(1)} ${h1X},${axisY + stopHalfPx} ${h2X},${axisY + stopHalfPx} ${endX.toFixed(1)},${(axisY + stopHalfPx - (endX - h2X)*slopeR).toFixed(1)}"/>`);
       }
 
-      // FOV Chief rays (Blue) - passes through center of stop/principal planes!
-      if (!isInf) {
-        parts.push(`<line x1="${objX.toFixed(1)}" y1="${(axisY-objFovHalfPx).toFixed(1)}" x2="${objX.toFixed(1)}" y2="${(axisY+objFovHalfPx).toFixed(1)}" stroke="#0f172a" stroke-width="3"/>`);
-        parts.push(`<polyline fill="none" stroke="#6366f1" stroke-width="1.8" points="${objX.toFixed(1)},${(axisY-objFovHalfPx).toFixed(1)} ${h1X},${axisY} ${h2X},${axisY} ${sensX.toFixed(1)},${(axisY + sensHalfPx*(sensX-h2X)/Math.max(10,imgX-h2X)).toFixed(1)}"/>`);
-        parts.push(`<polyline fill="none" stroke="#6366f1" stroke-width="1.8" points="${objX.toFixed(1)},${(axisY+objFovHalfPx).toFixed(1)} ${h1X},${axisY} ${h2X},${axisY} ${sensX.toFixed(1)},${(axisY - sensHalfPx*(sensX-h2X)/Math.max(10,imgX-h2X)).toFixed(1)}"/>`);
-      } else {
-        const angRad = Math.atan(sensHalfPx / Math.max(10, imgX - h2X));
-        const dyLeft = Math.tan(angRad) * (h1X - 35);
-        parts.push(`<polyline fill="none" stroke="#6366f1" stroke-width="1.8" points="35,${(axisY-dyLeft).toFixed(1)} ${h1X},${axisY} ${h2X},${axisY} ${sensX.toFixed(1)},${(axisY+sensHalfPx).toFixed(1)}"/>`);
-        parts.push(`<polyline fill="none" stroke="#6366f1" stroke-width="1.8" points="35,${(axisY+dyLeft).toFixed(1)} ${h1X},${axisY} ${h2X},${axisY} ${sensX.toFixed(1)},${(axisY-sensHalfPx).toFixed(1)}"/>`);
+      // Canonical Object-Tip Rays (proves geometrically why v slides back as u shrinks!)
+      if (showCanon && !isInf && !isSubFocal) {
+        const objTipPx = Math.min(34, 86 / Math.max(0.45, st.mAbs));
+        const imgTipAtDraw = objTipPx * (imgDrawX - h2X) / Math.max(10, rawImgX - h2X) * st.mAbs;
+        const s2 = objTipPx / (u * scale);
+        const yB2 = objBroken ? axisY - s2 * (h1X - breakX) : axisY - objTipPx;
+        const objWarn = !isThin && wd <= 0;
+
+        // Object upright arrow
+        parts.push(`<line x1="${objX.toFixed(1)}" y1="${axisY}" x2="${objX.toFixed(1)}" y2="${(axisY - objTipPx).toFixed(1)}" stroke="${objWarn ? "#dc2626" : "#0f172a"}" stroke-width="2.8" ${objWarn ? 'stroke-dasharray="4 2"' : ""}/>`);
+        parts.push(`<polygon points="${objX.toFixed(1)},${(axisY - objTipPx - 5).toFixed(1)} ${(objX - 4).toFixed(1)},${(axisY - objTipPx + 3).toFixed(1)} ${(objX + 4).toFixed(1)},${(axisY - objTipPx + 3).toFixed(1)}" fill="${objWarn ? "#dc2626" : "#0f172a"}"/>`);
+        parts.push(`<text x="${objX.toFixed(1)}" y="${(axisY - objTipPx - 9).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="${objWarn ? "#dc2626" : "#0f172a"}">${objWarn ? "⚠物撞镜" : "物点"}</text>`);
+
+        // Ray 1: Parallel to axis -> bends at H' straight through fixed F'
+        if (objBroken) {
+          parts.push(`<line x1="${objX}" y1="${axisY - objTipPx}" x2="${breakX}" y2="${axisY - objTipPx}" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="3 3"/>`);
+        }
+        const ray1StartX = objBroken ? breakX : objX;
+        const yRay1AtDraw = axisY - objTipPx + (imgDrawX - h2X) * (objTipPx / Math.max(8, fpX - h2X));
+        parts.push(`<polyline fill="none" stroke="#e11d48" stroke-width="${hl("moving_v") ? 2.4 : 1.7}" points="${ray1StartX.toFixed(1)},${axisY - objTipPx} ${h1X},${axisY - objTipPx} ${h2X},${axisY - objTipPx} ${imgDrawX.toFixed(1)},${yRay1AtDraw.toFixed(1)}"/>`);
+
+        // Ray 2: Aiming at center of H -> exits center of H' with identical slope s2
+        if (objBroken) {
+          parts.push(`<line x1="${objX}" y1="${axisY - objTipPx}" x2="${breakX}" y2="${yB2.toFixed(1)}" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="3 3"/>`);
+        }
+        const yRay2AtDraw = axisY + s2 * (imgDrawX - h2X);
+        parts.push(`<polyline fill="none" stroke="#ea580c" stroke-width="${hl("moving_v") ? 2.4 : 1.7}" points="${(objBroken ? breakX : objX).toFixed(1)},${yB2.toFixed(1)} ${h1X},${axisY} ${h2X},${axisY} ${imgDrawX.toFixed(1)},${yRay2AtDraw.toFixed(1)}"/>`);
+
+        // Conjugate Real Image Plane line + Inverted Real Image Arrow
+        parts.push(`<line x1="${imgDrawX.toFixed(1)}" y1="36" x2="${imgDrawX.toFixed(1)}" y2="246" stroke="#059669" stroke-width="1.6" stroke-dasharray="3 3"/>`);
+        parts.push(`<text x="${imgDrawX.toFixed(1)}" y="34" text-anchor="${sameFV ? "start" : "middle"}" dx="${sameFV ? 4 : 0}" font-size="10.5" font-weight="800" fill="#059669">${imgClipped ? `像面 v=${vConj.toFixed(0)}mm→` : "共轭像面 v"}</text>`);
+        if (!imgClipped) {
+          parts.push(`<line x1="${imgDrawX.toFixed(1)}" y1="${axisY}" x2="${imgDrawX.toFixed(1)}" y2="${(axisY + imgTipAtDraw).toFixed(1)}" stroke="#059669" stroke-width="2.8"/>`);
+          parts.push(`<circle cx="${imgDrawX.toFixed(1)}" cy="${(axisY + imgTipAtDraw).toFixed(1)}" r="3.8" fill="#059669"/>`);
+        }
+      } else if (isInf) {
+        parts.push(`<line x1="${fpX.toFixed(1)}" y1="36" x2="${fpX.toFixed(1)}" y2="246" stroke="#059669" stroke-width="1.6" stroke-dasharray="3 3"/>`);
+        parts.push(`<text x="${fpX.toFixed(1)}" y="34" text-anchor="start" dx="4" font-size="10.5" font-weight="800" fill="#059669">像面 v = F' (重合!)</text>`);
       }
 
-      // Sensor plane (Green) + Blur circle indicator if defocused
-      parts.push(`<rect x="${(sensX-3).toFixed(1)}" y="${(axisY-sensHalfPx).toFixed(1)}" width="6" height="${(sensHalfPx*2).toFixed(1)}" rx="2" fill="#10b981" stroke="#065f46"/>`);
-      parts.push(`<text x="${sensX.toFixed(1)}" y="${(axisY-sensHalfPx-8).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Sensor</text>`);
-      const spotHalfPx = Math.abs(sensX - imgX) * (stopHalfPx / Math.max(10, imgX - h2X));
-      if (spotHalfPx > 1.2) {
-        parts.push(`<line x1="${sensX.toFixed(1)}" y1="${(axisY-spotHalfPx).toFixed(1)}" x2="${sensX.toFixed(1)}" y2="${(axisY+spotHalfPx).toFixed(1)}" stroke="#ec4899" stroke-width="4.5"/>`);
+      // FOV Chief Rays (Indigo/Purple) -> passes centers H->H' (never blocked by aperture stop!)
+      if (!isInf && !isSubFocal) {
+        const yChiefEnd = axisY + sensHalfPx * (sensX - h2X) / Math.max(10, rawImgX - h2X);
+        const slopeC = (sensHalfPx / Math.max(10, rawImgX - h2X));
+        const objC_H = slopeC * (h1X - (objBroken ? breakX : objX));
+        const fovLeftX = objBroken ? breakX : objX;
+        parts.push(`<polyline fill="none" stroke="#6366f1" stroke-width="${hl("fov_stop") ? 2.2 : 1.4}" opacity="${hl("fov_stop") ? 0.95 : 0.65}" points="${fovLeftX.toFixed(1)},${(axisY - objC_H).toFixed(1)} ${h1X},${axisY} ${h2X},${axisY} ${sensX.toFixed(1)},${Math.max(25, Math.min(245, axisY + (sensX - h2X)*slopeC)).toFixed(1)}"/>`);
+        parts.push(`<polyline fill="none" stroke="#6366f1" stroke-width="${hl("fov_stop") ? 2.2 : 1.4}" opacity="${hl("fov_stop") ? 0.95 : 0.65}" points="${fovLeftX.toFixed(1)},${(axisY + objC_H).toFixed(1)} ${h1X},${axisY} ${h2X},${axisY} ${sensX.toFixed(1)},${Math.max(25, Math.min(245, axisY - (sensX - h2X)*slopeC)).toFixed(1)}"/>`);
       }
 
-      // Bottom dimension bars: WD vs u, f vs v
+      // Physical Sensor Bar + Blur Spot Circle if off-conjugate!
+      parts.push(`<rect x="${(sensX - 3.5).toFixed(1)}" y="${(axisY - sensHalfPx).toFixed(1)}" width="7" height="${(sensHalfPx * 2).toFixed(1)}" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.4"/>`);
+      parts.push(`<text x="${sensX.toFixed(1)}" y="${Math.max(82, axisY - sensHalfPx - 8).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46" paint-order="stroke" stroke="#ffffff" stroke-width="3">Sensor</text>`);
+
+      const spotHalfPx = isSubFocal ? 22 : Math.abs(sensX - rawImgX) * (stopHalfPx / Math.max(10, rawImgX - h2X));
+      if (spotHalfPx > 1.3) {
+        const clampedSpot = Math.min(sensHalfPx, spotHalfPx);
+        parts.push(`<line x1="${sensX.toFixed(1)}" y1="${(axisY - clampedSpot).toFixed(1)}" x2="${sensX.toFixed(1)}" y2="${(axisY + clampedSpot).toFixed(1)}" stroke="#ec4899" stroke-width="5"/>`);
+        parts.push(`<text x="${sensX.toFixed(1)}" y="${Math.min(248, axisY + Math.max(sensHalfPx, clampedSpot) + 14).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="#db2777" paint-order="stroke" stroke="#ffffff" stroke-width="3">离焦斑</text>`);
+      }
+
+      // Bottom Dimension Rulers (3 vertically non-overlapping rows: y=268, y=298, y=328)
       const dim = (x1, x2, y, col, txt) => {
-        if (x2 - x1 < 8) return "";
-        return `<line x1="${x1.toFixed(1)}" y1="${y-5}" x2="${x1.toFixed(1)}" y2="${y+5}" stroke="${col}" stroke-width="1.4"/>`
-             + `<line x1="${x2.toFixed(1)}" y1="${y-5}" x2="${x2.toFixed(1)}" y2="${y+5}" stroke="${col}" stroke-width="1.4"/>`
+        if (x2 - x1 < 10) return "";
+        return `<line x1="${x1.toFixed(1)}" y1="${y - 4}" x2="${x1.toFixed(1)}" y2="${y + 4}" stroke="${col}" stroke-width="1.4"/>`
+             + `<line x1="${x2.toFixed(1)}" y1="${y - 4}" x2="${x2.toFixed(1)}" y2="${y + 4}" stroke="${col}" stroke-width="1.4"/>`
              + `<line x1="${x1.toFixed(1)}" y1="${y}" x2="${x2.toFixed(1)}" y2="${y}" stroke="${col}" stroke-width="1.6"/>`
-             + `<text x="${((x1+x2)/2).toFixed(1)}" y="${y-4}" text-anchor="middle" font-size="10" font-weight="700" fill="${col}">${txt}</text>`;
+             + `<text x="${((x1 + x2) / 2).toFixed(1)}" y="${y - 4}" text-anchor="middle" font-size="10" font-weight="700" fill="${col}">${txt}</text>`;
       };
       if (!isInf) {
-        parts.push(dim(objX, barFrontX, 260, "#0284c7", `WD=${wd.toFixed(0)}mm`));
-        parts.push(dim(objX, h1X, 290, "#4338ca", `物距 u=${uRaw}mm`));
+        if (!isThin && barFrontX - objX > 14) {
+          parts.push(dim(objX, barFrontX, 268, "#0284c7", `WD = ${wd.toFixed(0)}mm`));
+        } else if (isThin) {
+          parts.push(`<text x="${((objX + h1X)/2).toFixed(1)}" y="264" text-anchor="middle" font-size="10" font-weight="700" fill="#0284c7">薄透镜厚≈0 → WD = u</text>`);
+        }
+        parts.push(dim(objX, h1X, 298, "#4338ca", `物距 u = ${uRaw}mm (物→H)`));
+      } else {
+        parts.push(`<text x="165" y="284" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0891b2">u → ∞（平行光从极远物点射入）</text>`);
       }
-      parts.push(dim(h2X, fpX, 260, "#dc2626", `f=${f}mm`));
-      parts.push(dim(h2X, sensX, 290, "#059669", `像平面 ${vSens.toFixed(1)}mm`));
+      parts.push(dim(h2X, fpX, 268, "#dc2626", `f = ${f}mm (H'→F')`));
+      if (!isSubFocal) {
+        parts.push(dim(h2X, imgDrawX, 298, "#059669", `共轭像距 v = ${vConj.toFixed(1)}mm (H'→像面)`));
+        if (!isInf && imgDrawX - fpX > 14) {
+          parts.push(dim(fpX, imgDrawX, 328, "#be185d", `像面比 F' 后退 Δv = +${(vConj - f).toFixed(1)}mm`));
+        } else if (isInf) {
+          parts.push(`<text x="${fpX.toFixed(1)}" y="328" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">✓ 仅在 ∞ 时 v = f，像面精确落于 F' 上</text>`);
+        }
+      }
 
       svg.innerHTML = parts.join("");
+    }
 
-      // Draw Simulated Camera Viewfinder Canvas (220x220)
+    function renderOpticsCam(st) {
       const cam = document.getElementById("l0CamCanvas"), cctx = cam.getContext("2d");
+      const { isInf, isSubFocal, fovW, sw, fnum, defocSpotMm, airyUm, afovDeg, sensMode } = st;
       cctx.save();
       cctx.fillStyle = "#1e293b";
       cctx.fillRect(0, 0, 220, 220);
 
-      // Total visual blur radius (pixels) combining geometric defocus + Airy diffraction
       const pixelPitchMm = sw / 220;
       const totalSpotMm = Math.hypot(defocSpotMm, airyUm * 1e-3);
-      const blurPx = Math.min(12, Math.max(0, (totalSpotMm / Math.max(1e-4, pixelPitchMm)) * 0.45));
-      // Exposure brightness scaling (kept readable)
+      const blurPx = Math.min(14, Math.max(0, (totalSpotMm / Math.max(1e-4, pixelPitchMm)) * 0.45));
       const bright = Math.min(1.25, Math.max(0.32, Math.pow(2.8 / fnum, 0.55)));
       cctx.filter = `blur(${blurPx.toFixed(1)}px) brightness(${bright.toFixed(2)})`;
 
-      // Reference target chart of physical width = 120 mm centered in scene
-      const pxPerMm = isInf ? 0.5 : 220 / Math.max(12, fovW);
+      const pxPerMm = isInf ? Math.max(0.35, 1.35 * (40 / Math.max(15, afovDeg))) : (isSubFocal ? 0.5 : 220 / Math.max(12, fovW));
       cctx.translate(110, 110);
-      // Background ruler grid every 20 mm
       cctx.strokeStyle = "#475569"; cctx.lineWidth = 1;
       for (let mm = -200; mm <= 200; mm += 20) {
         const p = mm * pxPerMm;
         cctx.beginPath(); cctx.moveTo(p, -110); cctx.lineTo(p, 110); cctx.stroke();
         cctx.beginPath(); cctx.moveTo(-110, p); cctx.lineTo(110, p); cctx.stroke();
       }
-      // 60 mm target card + resolution bars + precision circles
       const cw = 60 * pxPerMm, ch = 44 * pxPerMm;
       cctx.fillStyle = "#f8fafc";
-      cctx.fillRect(-cw/2, -ch/2, cw, ch);
+      cctx.fillRect(-cw / 2, -ch / 2, cw, ch);
       cctx.strokeStyle = "#6366f1"; cctx.lineWidth = Math.max(1, 1.5 * pxPerMm / 2);
-      cctx.strokeRect(-cw/2, -ch/2, cw, ch);
-      // Resolution stripes on card
+      cctx.strokeRect(-cw / 2, -ch / 2, cw, ch);
       cctx.fillStyle = "#0f172a";
       for (let i = -3; i <= 3; i++) {
         cctx.fillRect(i * (4 * pxPerMm) - pxPerMm, -ch * 0.3, 1.8 * pxPerMm, ch * 0.6);
       }
-      // Colored reference circle
       cctx.fillStyle = "#10b981";
       cctx.beginPath(); cctx.arc(cw * 0.32, 0, Math.max(2, 6 * pxPerMm), 0, Math.PI * 2); cctx.fill();
       cctx.restore();
 
+      const statusBadge = isSubFocal
+        ? "⚠ u ≤ f 无法聚焦"
+        : (sensMode === "focal" && !isInf ? `📌 锁在 F' → 近距离焦! (${(defocSpotMm * 1000).toFixed(0)}μm)`
+          : (defocSpotMm < 0.015 ? "✓ 合焦清晰" : `偏焦 (${(defocSpotMm * 1000).toFixed(0)}μm)`));
+      cctx.fillStyle = defocSpotMm > 0.04 || isSubFocal ? "rgba(225,29,72,0.86)" : "rgba(5,150,105,0.86)";
+      cctx.fillRect(6, 192, 208, 22);
+      cctx.fillStyle = "#fff"; cctx.font = "bold 11px sans-serif";
+      cctx.fillText(statusBadge, 12, 207);
+
       document.getElementById("l0CamNote").textContent =
-        isInf ? `无穷远模式：AFOV ${afovDeg.toFixed(1)}°｜离焦斑 ${(defocSpotMm*1000).toFixed(0)} μm`
-              : `FOV=${fovW.toFixed(1)}mm｜图中白卡实宽 60mm｜离焦+衍射模糊≈${blurPx.toFixed(1)}px`;
+        isInf ? `无穷远模式：AFOV ${afovDeg.toFixed(1)}°｜像面重合 F'｜离焦斑 ${(defocSpotMm * 1000).toFixed(0)} μm`
+              : (isSubFocal ? `u ≤ f 虚像区：无法实像合焦` : `FOV=${fovW.toFixed(1)}mm｜白卡实宽60mm｜离焦+衍射≈${blurPx.toFixed(1)}px`);
     }
 
     function selectModelTab(m) {

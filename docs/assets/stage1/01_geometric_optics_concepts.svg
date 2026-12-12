@@ -1,51 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" font-family="Segoe UI, Arial, sans-serif">
-  <title>Geometric Optics Concepts: f, u, v, WD, FOV, and Aperture Stop</title>
-  <rect width="880" height="470" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="660" viewBox="0 0 920 660" font-family="Segoe UI, Arial, sans-serif">
+  <title>Geometric Optics Deep Visual Guide</title>
+  <rect width="920" height="660" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
 
-  <text x="440" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Geometric Optics: Focal Length (f), Principal Planes (H/H'), u vs WD, FOV (W/S_w) &amp; Aperture (N=f/D)</text>
-  <line x1="35" y1="205" x2="845" y2="205" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <rect x="365" y="112" width="130" height="186" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
-  <text x="430" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Multi-Element Lens Barrel</text>
-  <line x1="405" y1="118" x2="405" y2="292" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="4 3"/>
-  <line x1="460" y1="118" x2="460" y2="292" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="4 3"/>
-  <text x="405" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">H</text>
-  <text x="460" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">H'</text>
-  <line x1="432" y1="118" x2="432" y2="162" stroke="#f59e0b" stroke-width="5"/>
-  <line x1="432" y1="248" x2="432" y2="292" stroke="#f59e0b" stroke-width="5"/>
-  <text x="432" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">Stop D</text>
-  <line x1="95" y1="125" x2="95" y2="285" stroke="#0f172a" stroke-width="3"/>
-  <polygon points="95,120 90,130 100,130" fill="#0f172a"/>
-  <polygon points="95,290 90,280 100,280" fill="#0f172a"/>
-  <text x="83" y="205" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" transform="rotate(-90 83 205)">Object FOV Width W</text>
-  <circle cx="595" cy="205" r="4" fill="#ef4444"/>
-  <text x="595" y="195" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">F' (∞ focus)</text>
-  <rect x="690" y="145" width="8" height="120" rx="2" fill="#10b981" stroke="#065f46"/>
-  <text x="706" y="188" font-size="11" font-weight="700" fill="#065f46">Sensor S_w</text>
-  <line x1="760" y1="145" x2="760" y2="265" stroke="#ec4899" stroke-width="1.8" stroke-dasharray="3 3"/>
-  <text x="760" y="280" text-anchor="middle" font-size="10" font-weight="700" fill="#db2777">Defocus Blur Spot</text>
-  <polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="95,205 405,162 460,162 690,205 760,218"/>
-  <polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="95,205 405,248 460,248 690,205 760,192"/>
-  <polyline fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="5 3" points="280,145 460,145 595,205"/>
-  <polyline fill="none" stroke="#6366f1" stroke-width="1.8" points="95,125 405,205 460,205 690,264"/>
-  <polyline fill="none" stroke="#6366f1" stroke-width="1.8" points="95,285 405,205 460,205 690,146"/>
-  <line x1="95" y1="330" x2="95" y2="342" stroke="#0284c7" stroke-width="1.5"/>
-  <line x1="365" y1="330" x2="365" y2="342" stroke="#0284c7" stroke-width="1.5"/>
-  <line x1="95" y1="336" x2="365" y2="336" stroke="#0284c7" stroke-width="1.8"/>
-  <text x="230.0" y="331" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284c7">Working Distance (WD: Object → Front Housing)</text>
-  <line x1="95" y1="366" x2="95" y2="378" stroke="#4338ca" stroke-width="1.5"/>
-  <line x1="405" y1="366" x2="405" y2="378" stroke="#4338ca" stroke-width="1.5"/>
-  <line x1="95" y1="372" x2="405" y2="372" stroke="#4338ca" stroke-width="1.8"/>
-  <text x="250.0" y="367" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca">Object Distance (u: Object → Front Principal Plane H)</text>
-  <line x1="460" y1="330" x2="460" y2="342" stroke="#dc2626" stroke-width="1.5"/>
-  <line x1="595" y1="330" x2="595" y2="342" stroke="#dc2626" stroke-width="1.5"/>
-  <line x1="460" y1="336" x2="595" y2="336" stroke="#dc2626" stroke-width="1.8"/>
-  <text x="527.5" y="331" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Effective Focal Length (f: H' → F')</text>
-  <line x1="460" y1="366" x2="460" y2="378" stroke="#059669" stroke-width="1.5"/>
-  <line x1="690" y1="366" x2="690" y2="378" stroke="#059669" stroke-width="1.5"/>
-  <line x1="460" y1="372" x2="690" y2="372" stroke="#059669" stroke-width="1.8"/>
-  <text x="575.0" y="367" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">Image Distance (v = fu / (u - f))</text>
-  <rect x="35" y="402" width="810" height="50" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="50" y="423" font-size="11" font-weight="700" fill="#0f172a">Key Takeaways:</text>
-  <text x="145" y="423" font-size="11" fill="#334155">1) WD ≠ u (barrel length shifts front face);  2) Finite u focuses at v &gt; f, not at F';</text>
-  <text x="145" y="441" font-size="11" fill="#334155">3) Aperture Stop (N = f/D) narrows the yellow marginal ray cone (light &amp; blur), NOT the blue FOV chief-ray bounds (W = S_w / |m|).</text>
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Geometric Optics Visual Guide: Principal Planes, Focal Plane F' vs Image Plane v, &amp; Why v Moves</text>
+  <rect x="24" y="44" width="872" height="192" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="38" y="65" font-size="13" font-weight="700" fill="#4338ca">A. Thin Lens (H = H' at Center) vs Multi-Element Lens (Separated H, H' inside Barrel) &amp; Effective Focal Length f</text>
+  <line x1="40" y1="132" x2="415" y2="132" stroke="#94a3b8" stroke-dasharray="5 3"/>
+  <ellipse cx="190" cy="132" rx="8" ry="44" fill="#c7d2fe" stroke="#6366f1" stroke-width="1.8"/>
+  <line x1="190" y1="80" x2="190" y2="184" stroke="#4338ca" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <text x="190" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca">H = H'</text>
+  <polyline fill="none" stroke="#06b6d4" stroke-width="1.8" points="48,100 190,100 315,132 375,154"/>
+  <polyline fill="none" stroke="#06b6d4" stroke-width="1.8" points="48,164 190,164 315,132 375,110"/>
+  <circle cx="315" cy="132" r="4" fill="#ef4444"/>
+  <text x="315" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">F' (∞ Focus)</text>
+  <line x1="190" y1="198" x2="315" y2="198" stroke="#dc2626" stroke-width="1.8"/>
+  <line x1="190" y1="192" x2="190" y2="204" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="315" y1="192" x2="315" y2="204" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="252" y="214" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Effective f (H' → F')</text>
+  <text x="115" y="94" text-anchor="middle" font-size="10" fill="#0e7490">Parallel Rays (from ∞)</text>
+  <line x1="435" y1="74" x2="435" y2="224" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <line x1="455" y1="132" x2="880" y2="132" stroke="#94a3b8" stroke-dasharray="5 3"/>
+  <rect x="555" y="88" width="145" height="88" rx="8" fill="#e2e8f0" fill-opacity="0.55" stroke="#64748b" stroke-width="1.8"/>
+  <text x="627" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Physical Lens Housing</text>
+  <line x1="590" y1="88" x2="590" y2="176" stroke="#4338ca" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <line x1="660" y1="88" x2="660" y2="176" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <text x="590" y="189" text-anchor="middle" font-size="10" font-weight="700" fill="#4338ca">H</text>
+  <text x="660" y="189" text-anchor="middle" font-size="10" font-weight="700" fill="#6366f1">H'</text>
+  <polyline fill="none" stroke="#06b6d4" stroke-width="1.8" points="465,102 660,102 785,132"/>
+  <polyline fill="none" stroke="#06b6d4" stroke-width="1.8" points="465,162 660,162 785,132"/>
+  <circle cx="785" cy="132" r="4" fill="#ef4444"/>
+  <text x="785" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">F'</text>
+  <line x1="465" y1="200" x2="555" y2="200" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="510" y="214" text-anchor="middle" font-size="10" font-weight="700" fill="#0284c7">WD (Front → Obj)</text>
+  <line x1="660" y1="200" x2="785" y2="200" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="722" y="214" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">f (H' → F', NOT housing!)</text>
+  <text x="840" y="122" text-anchor="middle" font-size="10" fill="#475569">Sensor at F'</text>
+  <text x="840" y="136" text-anchor="middle" font-size="10" fill="#dc2626">ONLY for u → ∞</text>
+  <rect x="24" y="250" width="872" height="225" rx="10" fill="#fffbeb" fill-opacity="0.55" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="38" y="271" font-size="13" font-weight="700" fill="#b45309">B. Why Does the Image Plane Move When Object Distance u Changes? (Fixed Focusing Power 1/f = 1/u + 1/v)</text>
+  <line x1="45" y1="360" x2="875" y2="360" stroke="#94a3b8" stroke-dasharray="5 3"/>
+  <ellipse cx="360" cy="360" rx="9" ry="72" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+  <line x1="500" y1="286" x2="500" y2="434" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <circle cx="500" cy="360" r="4.5" fill="#ef4444"/>
+  <text x="500" y="282" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Fixed Focal Plane F' (v = f)</text>
+  <polyline fill="none" stroke="#06b6d4" stroke-width="2.2" points="48,324 360,324 500,360 696.0,410.4 730,419.1"/>
+  <line x1="55" y1="360" x2="55" y2="324" stroke="#475569" stroke-width="2.6"/>
+  <text x="59" y="376" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Far u</text>
+  <polyline fill="none" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5 3" points="55,324 360,360 618.8,390.5"/>
+  <line x1="618.8" y1="305" x2="618.8" y2="430" stroke="#10b981" stroke-width="2"/>
+  <circle cx="618.8" cy="390.5" r="4" fill="#10b981"/>
+  <text x="618.8" y="445" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">Image Plane (Far u)</text>
+  <line x1="120" y1="360" x2="120" y2="324" stroke="#0f172a" stroke-width="2.8"/>
+  <text x="120" y="376" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Near u</text>
+  <polyline fill="none" stroke="#6366f1" stroke-width="2" points="120,324 360,360 696.0,410.4"/>
+  <line x1="696.0" y1="300" x2="696.0" y2="430" stroke="#6366f1" stroke-width="2.2"/>
+  <circle cx="696.0" cy="410.4" r="4.5" fill="#6366f1"/>
+  <text x="696.0" y="294" text-anchor="middle" font-size="10" font-weight="700" fill="#4338ca">Image Plane (Near u)</text>
+  <line x1="624.8" y1="320" x2="688.0" y2="320" stroke="#db2777" stroke-width="2"/>
+  <polygon points="692.0,320 684.0,316 684.0,324" fill="#db2777"/>
+  <text x="657.4" y="313" text-anchor="middle" font-size="10" font-weight="700" fill="#db2777">Moves Back!</text>
+  <rect x="742" y="292" width="144" height="162" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="752" y="314" font-size="10.5" font-weight="700" fill="#b45309">Physical Reason:</text>
+  <text x="752" y="334" font-size="10" fill="#334155">1) Ray through F' stays</text>
+  <text x="752" y="349" font-size="10" fill="#334155">   fixed by lens power 1/f.</text>
+  <text x="752" y="370" font-size="10" fill="#334155">2) Closer u makes center</text>
+  <text x="752" y="385" font-size="10" fill="#334155">   chief ray steeper, pushing</text>
+  <text x="752" y="400" font-size="10" fill="#334155">   the sharp intersection</text>
+  <text x="752" y="415" font-size="10" fill="#334155">   further right (v &gt; f)!</text>
+  <text x="752" y="438" font-size="10" font-weight="700" fill="#dc2626">→ Sensor at F' is blurry</text>
+  <text x="752" y="451" font-size="10" font-weight="700" fill="#dc2626">   for finite u!</text>
+  <rect x="24" y="490" width="872" height="150" rx="10" fill="#ecfdf5" fill-opacity="0.55" stroke="#10b981" stroke-width="1.4"/>
+  <text x="38" y="511" font-size="13" font-weight="700" fill="#065f46">C. What Do FOV &amp; Aperture Stop Control? (Stopping Down Shrinks Light Cone &amp; Blur, NOT Geometric FOV)</text>
+  <line x1="45" y1="576" x2="415" y2="576" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text x="230" y="532" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Large Aperture (e.g., f/2.0): Wide Marginal Cone</text>
+  <line x1="70" y1="538" x2="70" y2="614" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="210" y1="534" x2="210" y2="546" stroke="#f59e0b" stroke-width="5"/>
+  <line x1="210" y1="606" x2="210" y2="618" stroke="#f59e0b" stroke-width="5"/>
+  <polygon points="70,576 210,546 370,576 210,606" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1.6"/>
+  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="70,538 210,576 370,602"/>
+  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="70,614 210,576 370,550"/>
+  <rect x="370" y="548" width="6" height="56" fill="#10b981"/>
+  <line x1="485" y1="576" x2="860" y2="576" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text x="672" y="532" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Small Aperture (e.g., f/11): Same Blue FOV, Narrow Cone</text>
+  <line x1="510" y1="538" x2="510" y2="614" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="650" y1="534" x2="650" y2="566" stroke="#f59e0b" stroke-width="5"/>
+  <line x1="650" y1="586" x2="650" y2="618" stroke="#f59e0b" stroke-width="5"/>
+  <polygon points="510,576 650,566 810,576 650,586" fill="#f59e0b" fill-opacity="0.32" stroke="#f59e0b" stroke-width="1.6"/>
+  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="510,538 650,576 810,602"/>
+  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="510,614 650,576 810,550"/>
+  <rect x="810" y="548" width="6" height="56" fill="#10b981"/>
+  <text x="672" y="630" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065f46">Blue Chief Rays (FOV W = S_w / |m|) stay identical; Yellow Marginal Cone (∝ 1/N²) shrinks!</text>
 </svg>
