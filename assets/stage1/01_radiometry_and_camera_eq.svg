@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
+  <title>辐射度量与相机方程直觉：立体角 Ω、Lambertian 为何除以 π、以及距离悖论</title>
+  <defs>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#475569"/></marker>
+    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f46e5"/></marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0891b2"/></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#d97706"/></marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#059669"/></marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+    <marker id="arr-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="920" height="460" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="460.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">辐射度量与相机方程直觉：立体角 Ω、Lambertian 为何除以 π、以及距离悖论</text>
+  <text x="460.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">回答两个高频困惑：为什么漫反射辐亮度 L = ρE/π？为什么相机离白墙退后两倍，单像素并不暗 4 倍？</text>
+  <rect x="24" y="64" width="424" height="186" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="38" y="86" font-size="12.5" font-weight="800" fill="#b45309">A. 立体角 Ω = A/r² 与漫反射分母 π 的几何由来</text>
+  <path d="M 135 215 A 75 75 0 0 1 285 215 Z" fill="#fde68a" fill-opacity="0.55" stroke="#d97706" stroke-width="1.6"/>
+  <line x1="210" y1="215" x2="210" y2="128" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <line x1="210" y1="215" x2="255" y2="154" stroke="#b45309" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <rect x="195" y="213" width="30" height="6" fill="#0f172a"/>
+  <text x="210" y="233" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">微面元 dA</text>
+  <text x="242" y="182" font-size="10.5" font-weight="800" fill="#b45309">θ</text>
+  <text x="348" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">法线方向最亮</text>
+  <text x="348" y="148" text-anchor="middle" font-size="10" fill="#334155">斜看投影缩成 cosθ</text>
+  <text x="348" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">∫ cosθ dΩ = π</text>
+  <text x="348" y="190" text-anchor="middle" font-size="10" fill="#334155">不是 2π！整个半球投影</text>
+  <text x="348" y="205" text-anchor="middle" font-size="10" fill="#334155">积分恰等于圆面积 π</text>
+  <text x="348" y="226" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">→ L = ρE / π</text>
+  <rect x="470" y="64" width="426" height="186" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="484" y="86" font-size="12.5" font-weight="800" fill="#0e7490">B. 相机方程：入瞳光锥决定像面辐照度 E_img ∝ 1/N²</text>
+  <rect x="498" y="130" width="8" height="66" fill="#475569"/>
+  <text x="502" y="212" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">物面 ΔA_obj</text>
+  <ellipse cx="660" cy="163" rx="10" ry="48" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+  <text x="660" y="225" text-anchor="middle" font-size="10" font-weight="700" fill="#0e7490">入瞳 D (光锥半角 α')</text>
+  <polygon points="506,163 660,122 810,163 660,204" fill="#06b6d4" fill-opacity="0.18" stroke="#0891b2" stroke-width="1.6"/>
+  <rect x="810" y="142" width="7" height="42" fill="#059669"/>
+  <text x="814" y="200" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">像元 A_pix</text>
+  <text x="683" y="242" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0e7490">E_image,λ ≈ τ_lens · L_obj,λ · π sin²α' ≈ τ_lens · L_obj,λ · π / (4 N_work²)</text>
+  <rect x="24" y="266" width="872" height="174" rx="10" fill="#f8fafc" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="38" y="288" font-size="12.5" font-weight="800" fill="#4338ca">C. 距离规律辨析：为何“灯退后两倍”目标暗 4 倍，而“相机退后两倍”拍白墙却几乎一样亮？</text>
+  <rect x="42" y="302" width="405" height="124" rx="8" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="244" y="322" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">情况 1：点光源照明离目标距离 r 翻倍 → 辐照度暴跌至 1/4</text>
+  <circle cx="80" cy="364" r="9" fill="#f59e0b"/>
+  <polygon points="89,364 210,334 210,394" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b"/>
+  <line x1="145" y1="348" x2="145" y2="380" stroke="#0f172a" stroke-width="3"/>
+  <line x1="210" y1="334" x2="210" y2="394" stroke="#64748b" stroke-width="2" stroke-dasharray="3 2"/>
+  <text x="318" y="352" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">同一小块固定物体面积</text>
+  <text x="318" y="370" text-anchor="middle" font-size="10.5" fill="#334155">接住的立体角随 1/r² 缩小</text>
+  <text x="318" y="392" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">E_obj ≈ (I_e / r²) cosθ_i</text>
+  <rect x="468" y="302" width="410" height="124" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="673" y="322" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">情况 2：扩展均匀白墙固定打光，相机退后 2 倍 → 单像素亮度几乎不变!</text>
+  <line x1="504" y1="334" x2="504" y2="412" stroke="#059669" stroke-width="4"/>
+  <polygon points="506,356 610,373 506,390" fill="#10b981" fill-opacity="0.28" stroke="#059669"/>
+  <text x="724" y="348" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">精妙的双向抵消：</text>
+  <text x="724" y="368" text-anchor="middle" font-size="10.5" fill="#1e293b">① 物面每点进镜头的立体角 ∝ 1/d² 缩小</text>
+  <text x="724" y="387" text-anchor="middle" font-size="10.5" fill="#1e293b">② 单个像素视野覆盖的墙面面积 ∝ d² 变大</text>
+  <text x="724" y="408" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">(1/d²) × d² 抵消 → 固定 F-number 下像面照度恒定！</text>
+</svg>

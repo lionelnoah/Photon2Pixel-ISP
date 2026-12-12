@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="450" viewBox="0 0 920 450" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
+  <title>第七站微观奇迹：4T PPD 势阱电荷转移与 True CDS（真相关双采样）消 kTC 噪声</title>
+  <defs>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#475569"/></marker>
+    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f46e5"/></marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0891b2"/></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#d97706"/></marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#059669"/></marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+    <marker id="arr-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="920" height="450" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="460.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">第七站微观奇迹：4T PPD 势阱电荷转移与 True CDS（真相关双采样）消 kTC 噪声</text>
+  <text x="460.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">用“水坝倒水 + 先量空桶随机底数再量倒水后总额做减法”，直观看懂 CMOS 为何能把读出噪声压到 1–3 e⁻</text>
+  <rect x="24" y="62" width="872" height="224" rx="10" fill="#f8fafc" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="38" y="84" font-size="12.5" font-weight="800" fill="#4338ca">A. 4T PPD 像素工作四步曲：势阱电荷完全转移与相关双采样差分</text>
+  <rect x="40" y="94" width="198" height="176" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="139" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#f59e0b">① 积分期：PPD 攒电子</text>
+  <rect x="58" y="132" width="58" height="62" rx="4" fill="#ecfdf5" stroke="#059669"/>
+  <text x="87" y="208" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">PPD</text>
+  <rect x="61" y="160" width="52" height="31" rx="2" fill="#3b82f6" opacity="0.75"/>
+  <text x="87" y="180" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">N_e e⁻</text>
+  <rect x="121" y="148" width="26" height="16" rx="3" fill="#f59e0b"/>
+  <text x="134" y="159" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">TG</text>
+  <rect x="152" y="132" width="66" height="62" rx="4" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="185" y="208" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4338ca">FD 节点</text>
+  <text x="139" y="230" text-anchor="middle" font-size="9.5" fill="#334155">TG 闸门关闭</text>
+  <text x="139" y="246" text-anchor="middle" font-size="9.5" fill="#334155">光生电子乖乖存进 PPD 深井</text>
+  <rect x="254" y="94" width="198" height="176" rx="8" fill="#ffffff" stroke="#e11d48" stroke-width="1.6"/>
+  <text x="353" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#e11d48">② 复位 FD：留随机 kTC 水位</text>
+  <rect x="272" y="132" width="58" height="62" rx="4" fill="#ecfdf5" stroke="#059669"/>
+  <text x="301" y="208" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">PPD</text>
+  <rect x="275" y="160" width="52" height="31" rx="2" fill="#3b82f6" opacity="0.75"/>
+  <text x="301" y="180" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">N_e e⁻</text>
+  <rect x="335" y="148" width="26" height="16" rx="3" fill="#f59e0b"/>
+  <text x="348" y="159" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">TG</text>
+  <rect x="366" y="132" width="66" height="62" rx="4" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="399" y="208" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4338ca">FD 节点</text>
+  <rect x="369" y="176" width="60" height="15" fill="#fda4af"/>
+  <text x="399" y="187" text-anchor="middle" font-size="8.5" font-weight="700" fill="#be123c">kTC 偏置</text>
+  <text x="353" y="230" text-anchor="middle" font-size="9.5" fill="#334155">RST 断开产生随机 kTC 偏置</text>
+  <text x="353" y="246" text-anchor="middle" font-size="9.5" fill="#334155">立即采样记住基准 V_rst</text>
+  <rect x="468" y="94" width="198" height="176" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="1.6"/>
+  <text x="567" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0891b2">③ TG 开闸：电荷完全倒进 FD</text>
+  <rect x="486" y="132" width="58" height="62" rx="4" fill="#ecfdf5" stroke="#059669"/>
+  <text x="515" y="208" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">PPD</text>
+  <rect x="549" y="174" width="26" height="16" rx="3" fill="#f59e0b"/>
+  <text x="562" y="185" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">TG</text>
+  <line x1="542" y1="168" x2="584" y2="168" stroke="#0891b2" stroke-width="2" marker-end="url(#arr-cyan)"/>
+  <rect x="580" y="132" width="66" height="62" rx="4" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="613" y="208" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4338ca">FD 节点</text>
+  <rect x="583" y="176" width="60" height="15" fill="#fda4af"/>
+  <text x="613" y="187" text-anchor="middle" font-size="8.5" font-weight="700" fill="#be123c">kTC 偏置</text>
+  <rect x="583" y="144" width="60" height="30" fill="#3b82f6" opacity="0.8"/>
+  <text x="613" y="163" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">+ 光生 N_e</text>
+  <text x="567" y="230" text-anchor="middle" font-size="9.5" fill="#334155">TG 拉高，PPD 电子全滑入 FD</text>
+  <text x="567" y="246" text-anchor="middle" font-size="9.5" fill="#334155">FD 节点电压随 N_e·q/C_FD 下降</text>
+  <rect x="682" y="94" width="198" height="176" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <text x="781" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">④ 差分相减：kTC 完美抵消！</text>
+  <rect x="700" y="132" width="58" height="62" rx="4" fill="#ecfdf5" stroke="#059669"/>
+  <text x="729" y="208" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">PPD</text>
+  <rect x="763" y="148" width="26" height="16" rx="3" fill="#f59e0b"/>
+  <text x="776" y="159" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">TG</text>
+  <rect x="794" y="132" width="66" height="62" rx="4" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="827" y="208" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4338ca">FD 节点</text>
+  <rect x="797" y="176" width="60" height="15" fill="#fda4af"/>
+  <text x="827" y="187" text-anchor="middle" font-size="8.5" font-weight="700" fill="#be123c">kTC 偏置</text>
+  <rect x="797" y="144" width="60" height="30" fill="#3b82f6" opacity="0.8"/>
+  <text x="827" y="163" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">+ 光生 N_e</text>
+  <text x="781" y="230" text-anchor="middle" font-size="9.5" fill="#334155">立即采样 V_sig</text>
+  <text x="781" y="246" text-anchor="middle" font-size="9.5" fill="#334155">(V_sig − V_rst) 仅剩真实光生信号！</text>
+  <rect x="24" y="300" width="872" height="130" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="38" y="322" font-size="12.5" font-weight="800" fill="#065f46">B. 像素家族三代演进对照：为何 4T PPD 是绝对主流，而工业高速需要 5T/8T 全局快门？</text>
+  <rect x="40" y="334" width="266" height="82" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="173" y="354" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">3T APS（RST+SF+SEL）</text>
+  <text x="173" y="378" text-anchor="middle" font-size="9.5" fill="#1e293b">无 TG 与独立存储：复位跨越整帧曝光</text>
+  <text x="173" y="396" text-anchor="middle" font-size="9.5" fill="#1e293b">只能做 DDS，留 ~28 e⁻ kTC 噪声</text>
+  <rect x="324" y="334" width="266" height="82" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="457" y="354" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">4T PPD（+ TG + 表面 p⁺ 钉扎）</text>
+  <text x="457" y="378" text-anchor="middle" font-size="9.5" fill="#1e293b">V_rst 与 V_sig 间隔仅微秒！True CDS</text>
+  <text x="457" y="396" text-anchor="middle" font-size="9.5" fill="#1e293b">消 kTC（1–3 e⁻），且钉扎层大幅降暗电流</text>
+  <rect x="608" y="334" width="266" height="82" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="741" y="354" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0891b2">5T / 8T 全局快门（增设 SD 遮光区）</text>
+  <text x="741" y="378" text-anchor="middle" font-size="9.5" fill="#1e293b">曝光结束全阵列同时把电荷锁入遮光 SD</text>
+  <text x="741" y="396" text-anchor="middle" font-size="9.5" fill="#1e293b">再逐行读出，彻底消灭果冻歪斜（谨防 PLS）</text>
+</svg>

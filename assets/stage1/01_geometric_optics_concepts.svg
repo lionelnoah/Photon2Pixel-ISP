@@ -1,93 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="660" viewBox="0 0 920 660" font-family="Segoe UI, Arial, sans-serif">
-  <title>Geometric Optics Deep Visual Guide</title>
-  <rect width="920" height="660" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-
-  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Geometric Optics Visual Guide: Principal Planes, Focal Plane F' vs Image Plane v, &amp; Why v Moves</text>
-  <rect x="24" y="44" width="872" height="192" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
-  <text x="38" y="65" font-size="13" font-weight="700" fill="#4338ca">A. Thin Lens (H = H' at Center) vs Multi-Element Lens (Separated H, H' inside Barrel) &amp; Effective Focal Length f</text>
-  <line x1="40" y1="132" x2="415" y2="132" stroke="#94a3b8" stroke-dasharray="5 3"/>
-  <ellipse cx="190" cy="132" rx="8" ry="44" fill="#c7d2fe" stroke="#6366f1" stroke-width="1.8"/>
-  <line x1="190" y1="80" x2="190" y2="184" stroke="#4338ca" stroke-width="1.4" stroke-dasharray="3 2"/>
-  <text x="190" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca">H = H'</text>
-  <polyline fill="none" stroke="#06b6d4" stroke-width="1.8" points="48,100 190,100 315,132 375,154"/>
-  <polyline fill="none" stroke="#06b6d4" stroke-width="1.8" points="48,164 190,164 315,132 375,110"/>
-  <circle cx="315" cy="132" r="4" fill="#ef4444"/>
-  <text x="315" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">F' (∞ Focus)</text>
-  <line x1="190" y1="198" x2="315" y2="198" stroke="#dc2626" stroke-width="1.8"/>
-  <line x1="190" y1="192" x2="190" y2="204" stroke="#dc2626" stroke-width="1.5"/>
-  <line x1="315" y1="192" x2="315" y2="204" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="252" y="214" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Effective f (H' → F')</text>
-  <text x="115" y="94" text-anchor="middle" font-size="10" fill="#0e7490">Parallel Rays (from ∞)</text>
-  <line x1="435" y1="74" x2="435" y2="224" stroke="#cbd5e1" stroke-dasharray="4 4"/>
-  <line x1="455" y1="132" x2="880" y2="132" stroke="#94a3b8" stroke-dasharray="5 3"/>
-  <rect x="555" y="88" width="145" height="88" rx="8" fill="#e2e8f0" fill-opacity="0.55" stroke="#64748b" stroke-width="1.8"/>
-  <text x="627" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Physical Lens Housing</text>
-  <line x1="590" y1="88" x2="590" y2="176" stroke="#4338ca" stroke-width="1.6" stroke-dasharray="3 2"/>
-  <line x1="660" y1="88" x2="660" y2="176" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="3 2"/>
-  <text x="590" y="189" text-anchor="middle" font-size="10" font-weight="700" fill="#4338ca">H</text>
-  <text x="660" y="189" text-anchor="middle" font-size="10" font-weight="700" fill="#6366f1">H'</text>
-  <polyline fill="none" stroke="#06b6d4" stroke-width="1.8" points="465,102 660,102 785,132"/>
-  <polyline fill="none" stroke="#06b6d4" stroke-width="1.8" points="465,162 660,162 785,132"/>
-  <circle cx="785" cy="132" r="4" fill="#ef4444"/>
-  <text x="785" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">F'</text>
-  <line x1="465" y1="200" x2="555" y2="200" stroke="#0284c7" stroke-width="1.8"/>
-  <text x="510" y="214" text-anchor="middle" font-size="10" font-weight="700" fill="#0284c7">WD (Front → Obj)</text>
-  <line x1="660" y1="200" x2="785" y2="200" stroke="#dc2626" stroke-width="1.8"/>
-  <text x="722" y="214" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">f (H' → F', NOT housing!)</text>
-  <text x="840" y="122" text-anchor="middle" font-size="10" fill="#475569">Sensor at F'</text>
-  <text x="840" y="136" text-anchor="middle" font-size="10" fill="#dc2626">ONLY for u → ∞</text>
-  <rect x="24" y="250" width="872" height="225" rx="10" fill="#fffbeb" fill-opacity="0.55" stroke="#f59e0b" stroke-width="1.4"/>
-  <text x="38" y="271" font-size="13" font-weight="700" fill="#b45309">B. Why Does the Image Plane Move When Object Distance u Changes? (Fixed Focusing Power 1/f = 1/u + 1/v)</text>
-  <line x1="45" y1="360" x2="875" y2="360" stroke="#94a3b8" stroke-dasharray="5 3"/>
-  <ellipse cx="360" cy="360" rx="9" ry="72" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
-  <line x1="500" y1="286" x2="500" y2="434" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="4 3"/>
-  <circle cx="500" cy="360" r="4.5" fill="#ef4444"/>
-  <text x="500" y="282" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Fixed Focal Plane F' (v = f)</text>
-  <polyline fill="none" stroke="#06b6d4" stroke-width="2.2" points="48,324 360,324 500,360 696.0,410.4 730,419.1"/>
-  <line x1="55" y1="360" x2="55" y2="324" stroke="#475569" stroke-width="2.6"/>
-  <text x="59" y="376" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Far u</text>
-  <polyline fill="none" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5 3" points="55,324 360,360 618.8,390.5"/>
-  <line x1="618.8" y1="305" x2="618.8" y2="430" stroke="#10b981" stroke-width="2"/>
-  <circle cx="618.8" cy="390.5" r="4" fill="#10b981"/>
-  <text x="618.8" y="445" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">Image Plane (Far u)</text>
-  <line x1="120" y1="360" x2="120" y2="324" stroke="#0f172a" stroke-width="2.8"/>
-  <text x="120" y="376" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Near u</text>
-  <polyline fill="none" stroke="#6366f1" stroke-width="2" points="120,324 360,360 696.0,410.4"/>
-  <line x1="696.0" y1="300" x2="696.0" y2="430" stroke="#6366f1" stroke-width="2.2"/>
-  <circle cx="696.0" cy="410.4" r="4.5" fill="#6366f1"/>
-  <text x="696.0" y="294" text-anchor="middle" font-size="10" font-weight="700" fill="#4338ca">Image Plane (Near u)</text>
-  <line x1="624.8" y1="320" x2="688.0" y2="320" stroke="#db2777" stroke-width="2"/>
-  <polygon points="692.0,320 684.0,316 684.0,324" fill="#db2777"/>
-  <text x="657.4" y="313" text-anchor="middle" font-size="10" font-weight="700" fill="#db2777">Moves Back!</text>
-  <rect x="742" y="292" width="144" height="162" rx="8" fill="#ffffff" stroke="#f59e0b"/>
-  <text x="752" y="314" font-size="10.5" font-weight="700" fill="#b45309">Physical Reason:</text>
-  <text x="752" y="334" font-size="10" fill="#334155">1) Ray through F' stays</text>
-  <text x="752" y="349" font-size="10" fill="#334155">   fixed by lens power 1/f.</text>
-  <text x="752" y="370" font-size="10" fill="#334155">2) Closer u makes center</text>
-  <text x="752" y="385" font-size="10" fill="#334155">   chief ray steeper, pushing</text>
-  <text x="752" y="400" font-size="10" fill="#334155">   the sharp intersection</text>
-  <text x="752" y="415" font-size="10" fill="#334155">   further right (v &gt; f)!</text>
-  <text x="752" y="438" font-size="10" font-weight="700" fill="#dc2626">→ Sensor at F' is blurry</text>
-  <text x="752" y="451" font-size="10" font-weight="700" fill="#dc2626">   for finite u!</text>
-  <rect x="24" y="490" width="872" height="150" rx="10" fill="#ecfdf5" fill-opacity="0.55" stroke="#10b981" stroke-width="1.4"/>
-  <text x="38" y="511" font-size="13" font-weight="700" fill="#065f46">C. What Do FOV &amp; Aperture Stop Control? (Stopping Down Shrinks Light Cone &amp; Blur, NOT Geometric FOV)</text>
-  <line x1="45" y1="576" x2="415" y2="576" stroke="#94a3b8" stroke-dasharray="4 3"/>
-  <text x="230" y="532" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Large Aperture (e.g., f/2.0): Wide Marginal Cone</text>
-  <line x1="70" y1="538" x2="70" y2="614" stroke="#0f172a" stroke-width="2.5"/>
-  <line x1="210" y1="534" x2="210" y2="546" stroke="#f59e0b" stroke-width="5"/>
-  <line x1="210" y1="606" x2="210" y2="618" stroke="#f59e0b" stroke-width="5"/>
-  <polygon points="70,576 210,546 370,576 210,606" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1.6"/>
-  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="70,538 210,576 370,602"/>
-  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="70,614 210,576 370,550"/>
-  <rect x="370" y="548" width="6" height="56" fill="#10b981"/>
-  <line x1="485" y1="576" x2="860" y2="576" stroke="#94a3b8" stroke-dasharray="4 3"/>
-  <text x="672" y="532" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Small Aperture (e.g., f/11): Same Blue FOV, Narrow Cone</text>
-  <line x1="510" y1="538" x2="510" y2="614" stroke="#0f172a" stroke-width="2.5"/>
-  <line x1="650" y1="534" x2="650" y2="566" stroke="#f59e0b" stroke-width="5"/>
-  <line x1="650" y1="586" x2="650" y2="618" stroke="#f59e0b" stroke-width="5"/>
-  <polygon points="510,576 650,566 810,576 650,586" fill="#f59e0b" fill-opacity="0.32" stroke="#f59e0b" stroke-width="1.6"/>
-  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="510,538 650,576 810,602"/>
-  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="510,614 650,576 810,550"/>
-  <rect x="810" y="548" width="6" height="56" fill="#10b981"/>
-  <text x="672" y="630" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065f46">Blue Chief Rays (FOV W = S_w / |m|) stay identical; Yellow Marginal Cone (∝ 1/N²) shrinks!</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="680" viewBox="0 0 920 680" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
+  <title>几何光学深度图解：主平面 H/H&#x27;、焦平面 F&#x27; vs 像面 v、为何改物距 u 像面会动</title>
+  <defs>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#475569"/></marker>
+    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f46e5"/></marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0891b2"/></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#d97706"/></marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#059669"/></marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+    <marker id="arr-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="920" height="680" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="460.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">几何光学深度图解：主平面 H/H&#x27;、焦平面 F&#x27; vs 像面 v、为何改物距 u 像面会动</text>
+  <text x="460.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">澄清三大经典直觉误区：焦距 ≠ 镜筒长度 · F&#x27; ≠ 万能清晰像面 · 光圈只调进光锥不改 FOV</text>
+  <rect x="24" y="62" width="872" height="194" rx="10" fill="#f8fafc" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="38" y="84" font-size="12.5" font-weight="800" fill="#4338ca">A. 薄透镜（H = H&#x27; 合一）vs 多片镜头（H 与 H&#x27; 分离于镜筒内）与有效焦距 f（H&#x27; → F&#x27;）</text>
+  <line x1="40" y1="152" x2="415" y2="152" stroke="#94a3b8" stroke-dasharray="5 3"/>
+  <ellipse cx="190" cy="152" rx="8" ry="44" fill="#c7d2fe" stroke="#4f46e5" stroke-width="1.8"/>
+  <line x1="190" y1="100" x2="190" y2="204" stroke="#4338ca" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <text x="190" y="96" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4338ca">H = H'</text>
+  <polyline fill="none" stroke="#0891b2" stroke-width="1.8" points="48,120 190,120 315,152 375,174"/>
+  <polyline fill="none" stroke="#0891b2" stroke-width="1.8" points="48,184 190,184 315,152 375,130"/>
+  <circle cx="315" cy="152" r="4" fill="#e11d48"/>
+  <text x="315" y="142" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">F' (∞ 焦点)</text>
+  <line x1="190.0" y1="218" x2="190.0" y2="226" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="315.0" y1="218" x2="315.0" y2="226" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="190.0" y1="222" x2="315.0" y2="222" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="252.5" y="237" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">有效焦距 f (H&#x27; → F&#x27;)</text>
+  <text x="115" y="113" text-anchor="middle" font-size="10" font-weight="700" fill="#0e7490">∞ 平行入射光</text>
+  <line x1="435" y1="92" x2="435" y2="244" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <line x1="455" y1="152" x2="880" y2="152" stroke="#94a3b8" stroke-dasharray="5 3"/>
+  <rect x="555" y="108" width="145" height="88" rx="8" fill="#e2e8f0" fill-opacity="0.55" stroke="#64748b" stroke-width="1.8"/>
+  <text x="627" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">物理镜筒外壳 (前镜面→后座)</text>
+  <line x1="590" y1="108" x2="590" y2="196" stroke="#4338ca" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <line x1="660" y1="108" x2="660" y2="196" stroke="#4f46e5" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <text x="590" y="209" text-anchor="middle" font-size="10" font-weight="800" fill="#4338ca">物方 H</text>
+  <text x="660" y="209" text-anchor="middle" font-size="10" font-weight="800" fill="#4f46e5">像方 H'</text>
+  <polyline fill="none" stroke="#0891b2" stroke-width="1.8" points="465,122 660,122 785,152"/>
+  <polyline fill="none" stroke="#0891b2" stroke-width="1.8" points="465,182 660,182 785,152"/>
+  <circle cx="785" cy="152" r="4" fill="#e11d48"/>
+  <text x="785" y="142" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">F'</text>
+  <line x1="465.0" y1="220" x2="465.0" y2="228" stroke="#0284c7" stroke-width="1.5"/>
+  <line x1="555.0" y1="220" x2="555.0" y2="228" stroke="#0284c7" stroke-width="1.5"/>
+  <line x1="465.0" y1="224" x2="555.0" y2="224" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="510.0" y="239" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284c7">WD (前外壳→物)</text>
+  <line x1="660.0" y1="220" x2="660.0" y2="228" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="785.0" y1="220" x2="785.0" y2="228" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="660.0" y1="224" x2="785.0" y2="224" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="722.5" y="239" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">f (H&#x27;→F&#x27;, 非镜筒长)</text>
+  <text x="842" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Sensor 放 F'</text>
+  <text x="842" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">仅 u→∞ 时清晰</text>
+  <rect x="24" y="270" width="872" height="228" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="38" y="292" font-size="12.5" font-weight="800" fill="#b45309">B. 为什么物距 u 越近，清晰像面 v 会被推得越靠后？（透镜折光本领 1/f 恒定 = 1/u + 1/v）</text>
+  <line x1="45" y1="382" x2="875" y2="382" stroke="#94a3b8" stroke-dasharray="5 3"/>
+  <ellipse cx="360" cy="382" rx="9" ry="72" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <line x1="500" y1="306" x2="500" y2="456" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <circle cx="500" cy="382" r="4.5" fill="#e11d48"/>
+  <text x="500" y="302" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">固定焦平面 F' (v = f)</text>
+  <polyline fill="none" stroke="#0891b2" stroke-width="2.2" points="48,346 360,346 500,382 696.0,432.4 730,441.1"/>
+  <line x1="55" y1="382" x2="55" y2="346" stroke="#475569" stroke-width="2.6"/>
+  <text x="59" y="398" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">远物 u</text>
+  <polyline fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="5 3" points="55,346 360,382 618.8,412.5"/>
+  <line x1="618.8" y1="326" x2="618.8" y2="452" stroke="#059669" stroke-width="2"/>
+  <circle cx="618.8" cy="412.5" r="4" fill="#059669"/>
+  <text x="618.8" y="468" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">远物像面 v</text>
+  <line x1="120" y1="382" x2="120" y2="346" stroke="#0f172a" stroke-width="2.8"/>
+  <text x="120" y="398" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">近物 u</text>
+  <polyline fill="none" stroke="#4f46e5" stroke-width="2" points="120,346 360,382 696.0,432.4"/>
+  <line x1="696.0" y1="322" x2="696.0" y2="452" stroke="#4f46e5" stroke-width="2.2"/>
+  <circle cx="696.0" cy="432.4" r="4.5" fill="#4f46e5"/>
+  <text x="696.0" y="316" text-anchor="middle" font-size="10" font-weight="800" fill="#4338ca">近物像面 (更靠后!)</text>
+  <line x1="624.8" y1="340" x2="688.0" y2="340" stroke="#db2777" stroke-width="2" marker-end="url(#arr-rose)"/>
+  <text x="657.4" y="332" text-anchor="middle" font-size="10" font-weight="800" fill="#db2777">后退!</text>
+  <rect x="738" y="308" width="146" height="170" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="748" y="328" font-size="10" font-weight="700" fill="#b45309">几何因果链：</text>
+  <text x="748" y="345" font-size="10" font-weight="400" fill="#334155">① 平行光线必过固定 F&#x27;</text>
+  <text x="748" y="362" font-size="10" font-weight="400" fill="#334155">   其出射斜率恒定不变</text>
+  <text x="748" y="379" font-size="10" font-weight="400" fill="#334155">② 物点靠前时，过镜心</text>
+  <text x="748" y="396" font-size="10" font-weight="400" fill="#334155">   主光线向下倾斜更陡</text>
+  <text x="748" y="413" font-size="10" font-weight="400" fill="#334155">③ 两线斜率更接近，</text>
+  <text x="748" y="430" font-size="10" font-weight="700" fill="#4338ca">   交点 v 被拖得更靠后!</text>
+  <text x="748" y="447" font-size="10" font-weight="700" fill="#dc2626">→ 拍近物若仍停在 F&#x27;</text>
+  <text x="748" y="464" font-size="10" font-weight="700" fill="#dc2626">   必然发生离焦模糊!</text>
+  <rect x="24" y="512" width="872" height="152" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="38" y="534" font-size="12.5" font-weight="800" fill="#065f46">C. FOV 与光阑职责分离：缩光圈裁窄进光锥（控亮度和景深 ∝ 1/N²），完全不改变几何视野 FOV</text>
+  <line x1="45" y1="598" x2="415" y2="598" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text x="230" y="554" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">大光圈 (如 f/2.0)：宽敞的边缘光锥</text>
+  <line x1="70" y1="560" x2="70" y2="636" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="210" y1="556" x2="210" y2="568" stroke="#f59e0b" stroke-width="5"/>
+  <line x1="210" y1="628" x2="210" y2="640" stroke="#f59e0b" stroke-width="5"/>
+  <polygon points="70,598 210,568 370,598 210,628" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1.6"/>
+  <polyline fill="none" stroke="#4f46e5" stroke-width="1.7" points="70,560 210,598 370,624"/>
+  <polyline fill="none" stroke="#4f46e5" stroke-width="1.7" points="70,636 210,598 370,572"/>
+  <rect x="370" y="570" width="6" height="56" fill="#059669"/>
+  <line x1="485" y1="598" x2="860" y2="598" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text x="672" y="554" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">小光圈 (如 f/11)：紫线 FOV 不变，黄锥变窄</text>
+  <line x1="510" y1="560" x2="510" y2="636" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="650" y1="556" x2="650" y2="588" stroke="#f59e0b" stroke-width="5"/>
+  <line x1="650" y1="608" x2="650" y2="640" stroke="#f59e0b" stroke-width="5"/>
+  <polygon points="510,598 650,588 810,598 650,608" fill="#f59e0b" fill-opacity="0.32" stroke="#f59e0b" stroke-width="1.6"/>
+  <polyline fill="none" stroke="#4f46e5" stroke-width="1.7" points="510,560 650,598 810,624"/>
+  <polyline fill="none" stroke="#4f46e5" stroke-width="1.7" points="510,636 650,598 810,572"/>
+  <rect x="810" y="570" width="6" height="56" fill="#059669"/>
+  <text x="460" y="654" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">紫线主光线决定视野宽度 W = S_w / |m|（收光圈不改 W）；黄锥决定进光量（∝ 1/N²）与离焦斑大小</text>
 </svg>

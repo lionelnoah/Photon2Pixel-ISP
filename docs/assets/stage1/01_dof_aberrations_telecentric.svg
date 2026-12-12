@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="560" viewBox="0 0 920 560" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
+  <title>第四站光学高阶图解：景深 DoF/CoC、七类经典像差与远心镜头消透视</title>
+  <defs>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#475569"/></marker>
+    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f46e5"/></marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0891b2"/></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#d97706"/></marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#059669"/></marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+    <marker id="arr-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="920" height="560" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="460.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">第四站光学高阶图解：景深 DoF/CoC、七类经典像差与远心镜头消透视</text>
+  <text x="460.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">为何“收光圈拉景深”会撞上衍射墙？为何普通镜头拍不同高度零件会“近大远小”失准？</text>
+  <rect x="24" y="62" width="872" height="148" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="38" y="84" font-size="12.5" font-weight="800" fill="#065f46">A. 景深（DoF）物理本质：只要传感器上的几何离焦斑 ≤ 容许弥散圆直径 c（如 1–2 个像元），画面仍可算“清晰”</text>
+  <line x1="48" y1="146" x2="860" y2="146" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <circle cx="96" cy="146" r="4.5" fill="#d97706"/><text x="96" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">近景深 u_near</text>
+  <circle cx="195" cy="146" r="5" fill="#059669"/><text x="195" y="124" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">合焦面 u</text>
+  <circle cx="315" cy="146" r="4.5" fill="#d97706"/><text x="315" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">远景深 u_far</text>
+  <line x1="96.0" y1="174" x2="96.0" y2="182" stroke="#059669" stroke-width="1.5"/>
+  <line x1="315.0" y1="174" x2="315.0" y2="182" stroke="#059669" stroke-width="1.5"/>
+  <line x1="96.0" y1="178" x2="315.0" y2="178" stroke="#059669" stroke-width="1.8"/>
+  <text x="205.5" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">DoF ≈ 2 N c / m²（微距高倍率 |m| 下景深急剧缩窄！）</text>
+  <ellipse cx="450" cy="146" rx="9" ry="44" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <polygon points="450,104 710,146 450,188" fill="#10b981" fill-opacity="0.16" stroke="#059669"/>
+  <line x1="710" y1="108" x2="710" y2="184" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="710" y="102" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">Sensor</text>
+  <rect x="738" y="102" width="144" height="90" rx="6" fill="#ffffff" stroke="#10b981"/>
+  <text x="748" y="122" font-size="10" font-weight="800" fill="#065f46">联合矛盾：</text>
+  <text x="748" y="139" font-size="9.5" fill="#334155">收小光圈(N↑) → 景深变大</text>
+  <text x="748" y="155" font-size="9.5" fill="#dc2626">但 Airy斑 2.44λN 也变大!</text>
+  <text x="748" y="171" font-size="9.5" fill="#dc2626">当 d_Airy &gt; c 时，焦内</text>
+  <text x="748" y="185" font-size="9.5" fill="#dc2626">全图整体被衍射糊掉</text>
+  <rect x="24" y="224" width="872" height="148" rx="10" fill="#fdf2f8" stroke="#db2777" stroke-width="1.5"/>
+  <text x="38" y="246" font-size="12.5" font-weight="800" fill="#be185d">B. 五大单色初级像差 + 两类跨波长色差（为何光圈能修球差/彗差，却修不掉倍率色差 TCA？）</text>
+  <rect x="36" y="256" width="114" height="104" rx="7" fill="#ffffff" stroke="#f9a8d4"/>
+  <text x="93" y="274" text-anchor="middle" font-size="10" font-weight="800" fill="#be185d">球差 Spherical</text>
+  <circle cx="93" cy="302" r="11" fill="#ec4899" fill-opacity="0.25" stroke="#db2777"/>
+  <circle cx="93" cy="302" r="4" fill="#be185d"/>
+  <text x="93" y="336" text-anchor="middle" font-size="9" fill="#334155">边缘折光太狠</text>
+  <text x="93" y="350" text-anchor="middle" font-size="9" fill="#334155">全屏柔焦 · 收光圈√</text>
+  <rect x="158" y="256" width="114" height="104" rx="7" fill="#ffffff" stroke="#f9a8d4"/>
+  <text x="215" y="274" text-anchor="middle" font-size="10" font-weight="800" fill="#be185d">彗差 Coma</text>
+  <polygon points="203,302 227,293 227,311" fill="#ec4899" fill-opacity="0.45"/>
+  <text x="215" y="336" text-anchor="middle" font-size="9" fill="#334155">边缘呈彗星拖尾</text>
+  <text x="215" y="350" text-anchor="middle" font-size="9" fill="#334155">收光圈明显改善 √</text>
+  <rect x="280" y="256" width="114" height="104" rx="7" fill="#ffffff" stroke="#f9a8d4"/>
+  <text x="337" y="274" text-anchor="middle" font-size="10" font-weight="800" fill="#be185d">像散 Astigmatism</text>
+  <ellipse cx="337" cy="302" rx="14" ry="5" fill="#ec4899" fill-opacity="0.4" stroke="#db2777"/>
+  <text x="337" y="336" text-anchor="middle" font-size="9" fill="#334155">S/T 焦面劈叉</text>
+  <text x="337" y="350" text-anchor="middle" font-size="9" fill="#334155">同心圆vs辐射线异糊</text>
+  <rect x="402" y="256" width="114" height="104" rx="7" fill="#ffffff" stroke="#f9a8d4"/>
+  <text x="459" y="274" text-anchor="middle" font-size="10" font-weight="800" fill="#be185d">场曲 Field Curv.</text>
+  <path d="M 441 310 Q 459 290 477 310" fill="none" stroke="#db2777" stroke-width="2.2"/>
+  <text x="459" y="336" text-anchor="middle" font-size="9" fill="#334155">焦面是碗状曲面</text>
+  <text x="459" y="350" text-anchor="middle" font-size="9" fill="#334155">中心锐时四角糊</text>
+  <rect x="524" y="256" width="114" height="104" rx="7" fill="#ffffff" stroke="#f9a8d4"/>
+  <text x="581" y="274" text-anchor="middle" font-size="10" font-weight="800" fill="#be185d">畸变 Distortion</text>
+  <rect x="569" y="292" width="24" height="20" rx="5" fill="none" stroke="#db2777" stroke-width="2"/>
+  <text x="581" y="336" text-anchor="middle" font-size="9" fill="#334155">放大率随半径变</text>
+  <text x="581" y="350" text-anchor="middle" font-size="9" fill="#334155">桶形/枕形弯曲</text>
+  <rect x="646" y="256" width="114" height="104" rx="7" fill="#ffffff" stroke="#f9a8d4"/>
+  <text x="703" y="274" text-anchor="middle" font-size="10" font-weight="800" fill="#be185d">轴向色差 LCA</text>
+  <circle cx="703" cy="302" r="11" fill="none" stroke="#8b5cf6" stroke-width="3"/>
+  <circle cx="703" cy="302" r="5" fill="#10b981"/>
+  <text x="703" y="336" text-anchor="middle" font-size="9" fill="#334155">RGB 沿光轴前后分离</text>
+  <text x="703" y="350" text-anchor="middle" font-size="9" fill="#334155">焦前后紫绿晕 √</text>
+  <rect x="768" y="256" width="114" height="104" rx="7" fill="#ffffff" stroke="#f9a8d4"/>
+  <text x="825" y="274" text-anchor="middle" font-size="10" font-weight="800" fill="#be185d">倍率色差 TCA</text>
+  <line x1="813" y1="294" x2="813" y2="310" stroke="#dc2626" stroke-width="3"/>
+  <line x1="817" y1="294" x2="817" y2="310" stroke="#0f172a" stroke-width="4"/>
+  <line x1="822" y1="294" x2="822" y2="310" stroke="#06b6d4" stroke-width="3"/>
+  <text x="825" y="336" text-anchor="middle" font-size="9" fill="#334155">边缘 RGB 放大率不同</text>
+  <text x="825" y="350" text-anchor="middle" font-size="9" fill="#334155">黑白边出红青镶边 ✗</text>
+  <rect x="24" y="386" width="872" height="156" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="38" y="408" font-size="12.5" font-weight="800" fill="#4338ca">C. 精密视觉测量的杀手锏：普通透视镜头（高度差近大远小）vs 物方远心镜头（光阑锁在像方焦面 F&#x27;）</text>
+  <rect x="40" y="418" width="404" height="112" rx="7" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="242" y="436" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">普通透视镜头：主光线呈辐射扇形，物近一截像高猛增！</text>
+  <line x1="78" y1="448" x2="78" y2="516" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="128" y1="448" x2="128" y2="516" stroke="#0f172a" stroke-width="3"/>
+  <ellipse cx="260" cy="482" rx="7" ry="34" fill="#c7d2fe" stroke="#4f46e5"/>
+  <polyline fill="none" stroke="#94a3b8" stroke-width="1.5" points="78,448 260,482 396,506"/>
+  <polyline fill="none" stroke="#dc2626" stroke-width="1.8" points="128,448 260,482 396,518"/>
+  <line x1="396" y1="444" x2="396" y2="522" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="348" y="458" font-size="9.5" font-weight="700" fill="#dc2626">高度 Δu → 尺寸误差!</text>
+  <rect x="464" y="418" width="414" height="112" rx="7" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="671" y="436" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">物方远心镜头：光阑置于像方焦面 F'，所有主光线平行光轴！</text>
+  <line x1="496" y1="454" x2="496" y2="510" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="546" y1="454" x2="546" y2="510" stroke="#0f172a" stroke-width="3"/>
+  <ellipse cx="645" cy="482" rx="8" ry="38" fill="#d1fae5" stroke="#059669"/>
+  <line x1="735" y1="444" x2="735" y2="473" stroke="#f59e0b" stroke-width="4.5"/>
+  <line x1="735" y1="491" x2="735" y2="520" stroke="#f59e0b" stroke-width="4.5"/>
+  <text x="735" y="442" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">光阑在 F'</text>
+  <polyline fill="none" stroke="#059669" stroke-width="2" points="496,454 645,454 735,482 830,510"/>
+  <polyline fill="none" stroke="#059669" stroke-width="2" points="496,510 645,510 735,482 830,454"/>
+  <line x1="830" y1="444" x2="830" y2="522" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="580" y="524" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">物体前后移动，成像尺寸纹丝不动！(代价：镜径≥FOV)</text>
+</svg>

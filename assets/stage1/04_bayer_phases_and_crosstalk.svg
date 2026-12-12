@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
+  <title>Bayer CFA 工程排雷：四相位排列、奇偶裁剪跳变与 Gr/Gb 绿通道不平衡</title>
+  <defs>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#475569"/></marker>
+    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f46e5"/></marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0891b2"/></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#d97706"/></marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#059669"/></marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+    <marker id="arr-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="920" height="440" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="460.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Bayer CFA 工程排雷：四相位排列、奇偶裁剪跳变与 Gr/Gb 绿通道不平衡</text>
+  <text x="460.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">为何裁剪奇数行坐标就会让整张图瞬间变洋红？为何平平无奇的天空会被插值出细密迷宫纹？</text>
+  <rect x="24" y="62" width="872" height="184" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="38" y="84" font-size="12.5" font-weight="800" fill="#065f46">A. 四种标准 Bayer 相位与 ROI 奇偶裁剪 / 镜像翻转跳变规律</text>
+  <rect x="46" y="94" width="194" height="140" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="143" y="112" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">RGGB（标准）</text>
+  <rect x="108" y="122" width="32" height="32" rx="5" fill="#ef4444"/>
+  <text x="124" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">R</text>
+  <rect x="144" y="122" width="32" height="32" rx="5" fill="#10b981"/>
+  <text x="160" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">Gr</text>
+  <rect x="108" y="158" width="32" height="32" rx="5" fill="#059669"/>
+  <text x="124" y="179" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">Gb</text>
+  <rect x="144" y="158" width="32" height="32" rx="5" fill="#3b82f6"/>
+  <text x="160" y="179" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">B</text>
+  <text x="143" y="216" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">原始参考相位</text>
+  <rect x="258" y="94" width="194" height="140" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="355" y="112" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">GRBG（左移1列 / 水平镜像）</text>
+  <rect x="320" y="122" width="32" height="32" rx="5" fill="#10b981"/>
+  <text x="336" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">Gr</text>
+  <rect x="356" y="122" width="32" height="32" rx="5" fill="#ef4444"/>
+  <text x="372" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">R</text>
+  <rect x="320" y="158" width="32" height="32" rx="5" fill="#3b82f6"/>
+  <text x="336" y="179" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">B</text>
+  <rect x="356" y="158" width="32" height="32" rx="5" fill="#059669"/>
+  <text x="372" y="179" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">Gb</text>
+  <text x="355" y="216" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">错当RGGB→全图偏绿/紫!</text>
+  <rect x="470" y="94" width="194" height="140" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="567" y="112" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">GBRG（下移1行 / 垂直翻转）</text>
+  <rect x="532" y="122" width="32" height="32" rx="5" fill="#059669"/>
+  <text x="548" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">Gb</text>
+  <rect x="568" y="122" width="32" height="32" rx="5" fill="#3b82f6"/>
+  <text x="584" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">B</text>
+  <rect x="532" y="158" width="32" height="32" rx="5" fill="#ef4444"/>
+  <text x="548" y="179" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">R</text>
+  <rect x="568" y="158" width="32" height="32" rx="5" fill="#10b981"/>
+  <text x="584" y="179" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">Gr</text>
+  <text x="567" y="216" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">错当RGGB→斜边伪纹!</text>
+  <rect x="682" y="94" width="194" height="140" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="779" y="112" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">BGGR（斜移1,1 / 旋转180°）</text>
+  <rect x="744" y="122" width="32" height="32" rx="5" fill="#3b82f6"/>
+  <text x="760" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">B</text>
+  <rect x="780" y="122" width="32" height="32" rx="5" fill="#059669"/>
+  <text x="796" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">Gb</text>
+  <rect x="744" y="158" width="32" height="32" rx="5" fill="#10b981"/>
+  <text x="760" y="179" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">Gr</text>
+  <rect x="780" y="158" width="32" height="32" rx="5" fill="#ef4444"/>
+  <text x="796" y="179" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">R</text>
+  <text x="779" y="216" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">错当RGGB→红蓝彻底互换!</text>
+  <rect x="24" y="260" width="872" height="162" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="38" y="282" font-size="12.5" font-weight="800" fill="#4338ca">B. Gr vs Gb 绿通道不平衡（Green Imbalance）：同一颗“绿滤光片”为什么测出两种亮度？</text>
+  <rect x="44" y="294" width="280" height="114" rx="8" fill="#ffffff" stroke="#c7d2fe"/>
+  <rect x="74" y="314" width="38" height="38" rx="4" fill="#ef4444"/><text x="93" y="338" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">R</text>
+  <rect x="116" y="314" width="38" height="38" rx="4" fill="#10b981" stroke="#0f172a" stroke-width="2"/><text x="135" y="338" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Gr</text>
+  <rect x="158" y="314" width="38" height="38" rx="4" fill="#ef4444"/><text x="177" y="338" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">R</text>
+  <rect x="74" y="356" width="38" height="38" rx="4" fill="#3b82f6"/><text x="93" y="380" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">B</text>
+  <rect x="116" y="356" width="38" height="38" rx="4" fill="#059669" stroke="#0f172a" stroke-width="2"/><text x="135" y="380" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Gb</text>
+  <rect x="158" y="356" width="38" height="38" rx="4" fill="#3b82f6"/><text x="177" y="380" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">B</text>
+  <text x="260" y="336" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">← 邻 R（深渗透易窜出电子）</text>
+  <text x="260" y="378" text-anchor="middle" font-size="10" font-weight="700" fill="#2563eb">← 邻 B（浅表吸收串扰少）</text>
+  <rect x="342" y="294" width="534" height="114" rx="8" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="360" y="318" font-size="11" font-weight="800" fill="#4338ca">物理诱因与致命后果：</text>
+  <text x="360" y="340" font-size="10" fill="#1e293b">1. Gr 左右被“红格子”夹击，Gb 左右被“蓝格子”夹击；斜入射 CRA 与电子扩散导致两者差 1%~5%！</text>
+  <text x="360" y="360" font-size="10" fill="#1e293b">2. 奇偶行读出总线微小耦合也会拉偏 Gr/Gb 均值。</text>
+  <text x="360" y="384" font-size="10.5" font-weight="800" fill="#dc2626">3. 若未经 GIC（绿平衡校正）直接进方向性去马赛克，平滑天空会被插值出细密“迷宫伪纹 (Maze)”！</text>
+</svg>

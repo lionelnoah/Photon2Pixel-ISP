@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="470" viewBox="0 0 920 470" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
+  <title>现代 CMOS 三大片上硬件绝技：DCG/LOFIC 扩动态、DOL-HDR 时序与片上 PDAF 像素</title>
+  <defs>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#475569"/></marker>
+    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f46e5"/></marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0891b2"/></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#d97706"/></marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#059669"/></marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+    <marker id="arr-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="920" height="470" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="460.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">现代 CMOS 三大片上硬件绝技：DCG/LOFIC 扩动态、DOL-HDR 时序与片上 PDAF 像素</text>
+  <text x="460.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">明晰硬件与算法的“软硬解耦边界”：Sensor 只管把光生电荷或视差无损打包进 RAW，对齐与对焦搜索交给下游 ISP</text>
+  <rect x="24" y="62" width="426" height="198" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="38" y="84" font-size="12.5" font-weight="800" fill="#4338ca">A. DCG（双转换增益开关）与 LOFIC（横向溢流积分电容）</text>
+  <rect x="40" y="96" width="186" height="90" rx="7" fill="#ffffff" stroke="#818cf8"/>
+  <text x="133" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4338ca">HCG（开关断开 · 小 C_FD）</text>
+  <text x="133" y="134" text-anchor="middle" font-size="10" fill="#1e293b">1 个电子电压摆幅很大！</text>
+  <text x="133" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">✓ 暗光压低读出噪声至 ~1.1 e⁻</text>
+  <text x="133" y="170" text-anchor="middle" font-size="10" fill="#dc2626">✗ 缺点：高光容易提早撞饱和</text>
+  <rect x="242" y="96" width="192" height="90" rx="7" fill="#ffffff" stroke="#0891b2"/>
+  <text x="338" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0e7490">LCG（开关闭合并联 C_ext）</text>
+  <text x="338" y="134" text-anchor="middle" font-size="10" fill="#1e293b">水桶骤然变胖，电压爬得慢</text>
+  <text x="338" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">✓ 容纳海量电子防高光死白</text>
+  <text x="338" y="170" text-anchor="middle" font-size="10" fill="#0e7490">LOFIC：更直接在旁接巨型电容</text>
+  <text x="237" y="212" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4338ca">单帧双读出（iDCG / LOFIC）→ 单次曝光零运动鬼影突破 100–120 dB！</text>
+  <text x="237" y="232" text-anchor="middle" font-size="9.5" fill="#475569">物理公式矛盾根源：转换增益 CG = q / C_FD（灵敏度与容量天然跷跷板）</text>
+  <rect x="470" y="62" width="426" height="198" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="484" y="84" font-size="12.5" font-weight="800" fill="#b45309">B. DOL-HDR / Staggered HDR：长短曝光交错输出边界</text>
+  <rect x="492" y="102" width="240" height="22" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="612" y="117" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">第 y 行：长曝光 t_L（拍暗部细节）</text>
+  <rect x="742" y="102" width="52" height="22" rx="4" fill="#4f46e5"/>
+  <text x="768" y="117" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">读 L</text>
+  <rect x="752" y="136" width="56" height="22" rx="4" fill="#cffafe" stroke="#0891b2"/>
+  <text x="780" y="151" text-anchor="middle" font-size="10" font-weight="700" fill="#0e7490">短 t_S</text>
+  <rect x="814" y="136" width="52" height="22" rx="4" fill="#0891b2"/>
+  <text x="840" y="151" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">读 S</text>
+  <text x="683" y="190" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">⚠ 运动鬼影与频闪根源：t_L 与 t_S 起止时刻错开！</text>
+  <text x="683" y="212" text-anchor="middle" font-size="10" fill="#334155">MIPI 交错吐出 L/S 行流 → 如何做运动对齐、去鬼影</text>
+  <text x="683" y="230" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">与无接缝融合，属于下游「09 HDR」算法职责边界</text>
+  <rect x="24" y="274" width="872" height="180" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="38" y="296" font-size="12.5" font-weight="800" fill="#065f46">C. 片上相位对焦（PDAF）三种硬件物理架构与对 RAW 画质的副作用</text>
+  <rect x="40" y="308" width="266" height="132" rx="8" fill="#ffffff" stroke="#10b981"/>
+  <text x="173" y="326" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">1. Shielded 掩膜像素（左右半遮金属）</text>
+  <path d="M 135 348 Q 173 330 211 348 Z" fill="#c7d2fe" stroke="#4f46e5"/>
+  <rect x="137" y="350" width="36" height="6" fill="#0f172a"/>
+  <rect x="137" y="358" width="72" height="18" fill="#a7f3d0" stroke="#059669"/>
+  <text x="173" y="394" text-anchor="middle" font-size="9.5" fill="#334155">一半感光区被金属挡死以分左右光瞳</text>
+  <text x="173" y="409" text-anchor="middle" font-size="9.5" fill="#334155">→ 损失 ≥50% 光量！必须在 RAW 早期</text>
+  <text x="173" y="424" text-anchor="middle" font-size="9.5" fill="#334155">像“准坏点”一样插值抹平</text>
+  <rect x="324" y="308" width="266" height="132" rx="8" fill="#ffffff" stroke="#10b981"/>
+  <text x="457" y="326" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">2. 2×1 OCL 共顶一颗大微透镜</text>
+  <path d="M 419 348 Q 457 330 495 348 Z" fill="#c7d2fe" stroke="#4f46e5"/>
+  <rect x="421" y="352" width="34" height="22" fill="#a7f3d0" stroke="#059669"/>
+  <rect x="459" y="352" width="34" height="22" fill="#a7f3d0" stroke="#059669"/>
+  <text x="457" y="394" text-anchor="middle" font-size="9.5" fill="#334155">左右两相邻像素共享微透镜，几乎无损</text>
+  <text x="457" y="409" text-anchor="middle" font-size="9.5" fill="#334155">→ 边缘大 CRA 存在左右不对称增益差，</text>
+  <text x="457" y="424" text-anchor="middle" font-size="9.5" fill="#334155">需出厂标定 PD Gain Map 校准</text>
+  <rect x="608" y="308" width="266" height="132" rx="8" fill="#ffffff" stroke="#10b981"/>
+  <text x="741" y="326" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">3. Dual-PD 全像素双核（100% 像素切分）</text>
+  <path d="M 703 348 Q 741 330 779 348 Z" fill="#c7d2fe" stroke="#4f46e5"/>
+  <rect x="705" y="352" width="35" height="22" fill="#6ee7b7" stroke="#059669"/>
+  <rect x="742" y="352" width="35" height="22" fill="#6ee7b7" stroke="#059669"/>
+  <line x1="741" y1="352" x2="741" y2="374" stroke="#0f172a" stroke-width="2"/>
+  <text x="741" y="394" text-anchor="middle" font-size="9.5" fill="#334155">每个像素内部纵切 L/R 两个独立 PD！</text>
+  <text x="741" y="409" text-anchor="middle" font-size="9.5" fill="#334155">→ 暗光超稳；成像时 L+R 电荷相加</text>
+  <text x="741" y="424" text-anchor="middle" font-size="9.5" fill="#334155">不损画质，代价是面积与读出翻倍</text>
+</svg>

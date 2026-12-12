@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="470" viewBox="0 0 940 470" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
+  <title>“光子接力棒”全链路全景图：八站如何把物理世界变成 RAW</title>
+  <defs>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#475569"/></marker>
+    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f46e5"/></marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0891b2"/></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#d97706"/></marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#059669"/></marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+    <marker id="arr-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="940" height="470" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="470.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">“光子接力棒”全链路全景图：八站如何把物理世界变成 RAW</text>
+  <text x="470.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">核心法则：光子在第六站被硅吸收时传播即告终结，场景信息由电子→电压→数字编码接力传递</text>
+  <rect x="24" y="62" width="560" height="26" rx="6" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="304" y="79" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4338ca">光学与电磁场段（信息载体：光子流率 · 光谱 · 偏振 · 波前相位）</text>
+  <rect x="594" y="62" width="106" height="26" rx="6" fill="#fef2f2" stroke="#e11d48"/>
+  <text x="647" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">🔥 交棒瞬间</text>
+  <rect x="708" y="62" width="208" height="26" rx="6" fill="#ecfdf5" stroke="#059669"/>
+  <text x="812" y="79" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">电荷与数字段（电子→电压→DN）</text>
+  <rect x="26" y="104" width="204" height="140" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="26" y="104" width="204" height="28" rx="10" fill="#f59e0b"/>
+  <rect x="26" y="120" width="204" height="12" fill="#f59e0b"/>
+  <text x="128.0" y="123" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">第一站 · 光源</text>
+  <text x="128.0" y="151" text-anchor="middle" font-size="11.5" font-weight="800" fill="#f59e0b">能量生光</text>
+  <text x="128.0" y="170" text-anchor="middle" font-size="10.5" fill="#1e293b">电/热/光→光子</text>
+  <text x="128.0" y="186" text-anchor="middle" font-size="10.5" fill="#1e293b">输出 SPD 光谱</text>
+  <rect x="36" y="198" width="184" height="38" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="128.0" y="213" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">⚠ 限制：效率损耗</text>
+  <text x="128.0" y="227" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">⚠ 限制：频闪/线宽</text>
+  <line x1="232" y1="174.0" x2="251" y2="174.0" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <rect x="254" y="104" width="204" height="140" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.8"/>
+  <rect x="254" y="104" width="204" height="28" rx="10" fill="#eab308"/>
+  <rect x="254" y="120" width="204" height="12" fill="#eab308"/>
+  <text x="356.0" y="123" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">第二站 · 传播</text>
+  <text x="356.0" y="151" text-anchor="middle" font-size="11.5" font-weight="800" fill="#eab308">形成照明</text>
+  <text x="356.0" y="170" text-anchor="middle" font-size="10.5" fill="#1e293b">到达物体表面</text>
+  <text x="356.0" y="186" text-anchor="middle" font-size="10.5" fill="#1e293b">辐照度 E_obj</text>
+  <rect x="264" y="198" width="184" height="38" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="356.0" y="213" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">⚠ 限制：距离衰减</text>
+  <text x="356.0" y="227" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">⚠ 限制：非目标杂光</text>
+  <line x1="460" y1="174.0" x2="479" y2="174.0" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <rect x="482" y="104" width="204" height="140" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="482" y="104" width="204" height="28" rx="10" fill="#10b981"/>
+  <rect x="482" y="120" width="204" height="12" fill="#10b981"/>
+  <text x="584.0" y="123" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">第三站 · 物体</text>
+  <text x="584.0" y="151" text-anchor="middle" font-size="11.5" font-weight="800" fill="#10b981">调制光谱/方向</text>
+  <text x="584.0" y="170" text-anchor="middle" font-size="10.5" fill="#1e293b">选择反射/荧光</text>
+  <text x="584.0" y="186" text-anchor="middle" font-size="10.5" fill="#1e293b">出射 L_obj(ω)</text>
+  <rect x="492" y="198" width="184" height="38" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="584.0" y="213" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">⚠ 限制：镜面眩光</text>
+  <text x="584.0" y="227" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">⚠ 限制：对比度不足</text>
+  <line x1="688" y1="174.0" x2="707" y2="174.0" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <rect x="710" y="104" width="204" height="140" rx="10" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.8"/>
+  <rect x="710" y="104" width="204" height="28" rx="10" fill="#06b6d4"/>
+  <rect x="710" y="120" width="204" height="12" fill="#06b6d4"/>
+  <text x="812.0" y="123" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">第四站 · 镜头</text>
+  <text x="812.0" y="151" text-anchor="middle" font-size="11.5" font-weight="800" fill="#06b6d4">空间映射</text>
+  <text x="812.0" y="170" text-anchor="middle" font-size="10.5" fill="#1e293b">入瞳聚光成像</text>
+  <text x="812.0" y="186" text-anchor="middle" font-size="10.5" fill="#1e293b">E_img ∝ 1/N²</text>
+  <rect x="720" y="198" width="184" height="38" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="812.0" y="213" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">⚠ 限制：PSF 模糊</text>
+  <text x="812.0" y="227" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">⚠ 限制：像差/渐晕</text>
+  <rect x="26" y="278" width="204" height="140" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+  <rect x="26" y="278" width="204" height="28" rx="10" fill="#3b82f6"/>
+  <rect x="26" y="294" width="204" height="12" fill="#3b82f6"/>
+  <text x="128.0" y="297" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">第五站 · 滤光</text>
+  <text x="128.0" y="325" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b82f6">筛选进硅光子</text>
+  <text x="128.0" y="344" text-anchor="middle" font-size="10.5" fill="#1e293b">IR-cut / OLPF</text>
+  <text x="128.0" y="360" text-anchor="middle" font-size="10.5" fill="#1e293b">微透镜 + CFA</text>
+  <rect x="36" y="372" width="184" height="38" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="128.0" y="387" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">⚠ 限制：CRA 偏色</text>
+  <text x="128.0" y="401" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">⚠ 限制：IR 污染</text>
+  <line x1="232" y1="348.0" x2="251" y2="348.0" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <rect x="254" y="278" width="204" height="140" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <rect x="254" y="278" width="204" height="28" rx="10" fill="#e11d48"/>
+  <rect x="254" y="294" width="204" height="12" fill="#e11d48"/>
+  <text x="356.0" y="297" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">第六站 · 硅芯</text>
+  <text x="356.0" y="325" text-anchor="middle" font-size="11.5" font-weight="800" fill="#e11d48">光子消亡·电子接棒</text>
+  <text x="356.0" y="344" text-anchor="middle" font-size="10.5" fill="#1e293b">hν≥1.12eV 激发</text>
+  <text x="356.0" y="360" text-anchor="middle" font-size="10.5" fill="#1e293b">e⁻/h⁺ 对与收集</text>
+  <rect x="264" y="372" width="184" height="38" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="356.0" y="387" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">⚠ 限制：吸收深度串扰</text>
+  <text x="356.0" y="401" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">⚠ 限制：复合损失</text>
+  <line x1="460" y1="348.0" x2="479" y2="348.0" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <rect x="482" y="278" width="204" height="140" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8"/>
+  <rect x="482" y="278" width="204" height="28" rx="10" fill="#8b5cf6"/>
+  <rect x="482" y="294" width="204" height="12" fill="#8b5cf6"/>
+  <text x="584.0" y="297" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">第七站 · 读出</text>
+  <text x="584.0" y="325" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8b5cf6">电荷→电压→ADC</text>
+  <text x="584.0" y="344" text-anchor="middle" font-size="10.5" fill="#1e293b">PPD→FD→CDS</text>
+  <text x="584.0" y="360" text-anchor="middle" font-size="10.5" fill="#1e293b">K=q/(C·ΔV)</text>
+  <rect x="492" y="372" width="184" height="38" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="584.0" y="387" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">⚠ 限制：kTC / Read 噪声</text>
+  <text x="584.0" y="401" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">⚠ 限制：满阱 FWC 饱和</text>
+  <line x1="688" y1="348.0" x2="707" y2="348.0" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <rect x="710" y="278" width="204" height="140" rx="10" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.8"/>
+  <rect x="710" y="278" width="204" height="28" rx="10" fill="#0f172a"/>
+  <rect x="710" y="294" width="204" height="12" fill="#0f172a"/>
+  <text x="812.0" y="297" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">第八站 · RAW/ISP</text>
+  <text x="812.0" y="325" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">数字编码→重建</text>
+  <text x="812.0" y="344" text-anchor="middle" font-size="10.5" fill="#1e293b">Bayer RAW+元数据</text>
+  <text x="812.0" y="360" text-anchor="middle" font-size="10.5" fill="#1e293b">进入 ISP 管线</text>
+  <rect x="720" y="372" width="184" height="38" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="812.0" y="387" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">⚠ 限制：位序/Stride错</text>
+  <text x="812.0" y="401" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">⚠ 限制：混叠伪彩</text>
+  <path d="M 812 244 L 812 260 L 128 260 L 128 274" fill="none" stroke="#475569" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-slate)"/>
+  <rect x="355" y="250" width="230" height="20" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="470" y="264" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">穿过镜头出瞳，进入像素微光学世界 ↓</text>
+  <rect x="26" y="428" width="888" height="28" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="470" y="446" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">排障铁律：当图像异常（偏色/模糊/噪点/条纹）时，必须逆着接力链追问“信息在哪一站已经丢失”，而非期待下游 ISP 凭空变魔术。</text>
+</svg>

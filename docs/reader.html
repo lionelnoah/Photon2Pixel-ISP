@@ -235,6 +235,21 @@
       border-radius: 6px; font-weight: 800; color: #fff; font-size: 12px;
     }
 
+    /* Inline In-Flow Interactive Cards */
+    .inline-lab-card {
+      margin: 16px 0; border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 12px; background: var(--surface-alt); padding: 12px 15px; box-shadow: var(--shadow);
+    }
+    .il-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 8px;
+    }
+    .il-badge { font-size: 12px; font-weight: 800; color: var(--accent); }
+    .il-actions { display: flex; gap: 6px; align-items: center; }
+    .btn-xs { padding: 3px 9px; font-size: 11px; }
+    .il-body canvas { image-rendering: pixelated; border-radius: 6px; border: 1px solid var(--border); background: #0f172a; }
+    .il-body svg.plot { width: 100%; max-width: 640px; height: auto; background: #fff; border-radius: 8px; border: 1px solid var(--border); display: block; }
+
     .mobile-toc-btn { display: none; }
     @media (max-width: 960px) {
       .layout { grid-template-columns: 1fr; padding: 14px; }
@@ -286,14 +301,16 @@
   <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script src="./js/stage1_sim_core.js"></script>
+  <script src="./js/reader_widgets.js"></script>
   <script>
     const DOCS = [
       { id: "main", file: "01_一个光子的旅行.md", label: "📖 01 主文", lab: "labs.html#lab0" },
       { id: "app", file: "01_一个光子的旅行_附.md", label: "📐 附文 A0–A14", lab: "labs.html#lab0" },
-      { id: "att01", file: "01_一个光子的旅行_附_附件01.md", label: "🌡️ 附件 01 · 红外", lab: "labs.html#lab1" },
-      { id: "att02", file: "01_一个光子的旅行_附_附件02.md", label: "📡 附件 02 · CMOS", lab: "labs.html#lab2" },
-      { id: "att03", file: "01_一个光子的旅行_附_附件03.md", label: "📸 附件 03 · RAW", lab: "labs.html#lab3" },
-      { id: "att04", file: "01_一个光子的旅行_附_附件04.md", label: "🟩 附件 04 · Bayer", lab: "labs.html#lab4" }
+      { id: "att01", file: "01_一个光子的旅行_附_附件01.md", label: "🌡️ 附件 01 · 红外", lab: "labs.html#lab3:thermal_nir" },
+      { id: "att02", file: "01_一个光子的旅行_附_附件02.md", label: "📡 附件 02 · CMOS", lab: "labs.html#lab4" },
+      { id: "att03", file: "01_一个光子的旅行_附_附件03.md", label: "📸 附件 03 · RAW", lab: "labs.html#lab6" },
+      { id: "att04", file: "01_一个光子的旅行_附_附件04.md", label: "🟩 附件 04 · Bayer", lab: "labs.html#lab7" }
     ];
 
     const FILE_TO_ID = Object.fromEntries(DOCS.map(d => [d.file, d.id]));
@@ -355,6 +372,13 @@
         mathTokens.push({ display: false, tex: tex.trim() });
         return key;
       });
+      // Protect inline lab widget markers
+      const labMarkers = [];
+      protectedMd = protectedMd.replace(/<!--\s*lab-widget:\s*([a-z0-9-]+)\s*-->/gi, (_, wid) => {
+        const key = `@@LABWIDGET_${labMarkers.length}@@`;
+        labMarkers.push(wid);
+        return `\n\n${key}\n\n`;
+      });
       // Restore code blocks & inline code before marked
       protectedMd = protectedMd.replace(/@@INLINECODE_(\d+)@@/g, (_, i) => inlineCodes[Number(i)]);
       protectedMd = protectedMd.replace(/@@CODEBLOCK_(\d+)@@/g, (_, i) => codeBlocks[Number(i)]);
@@ -362,6 +386,12 @@
       let html = window.marked
         ? window.marked.parse(protectedMd, { gfm: true, breaks: false })
         : `<pre style="white-space:pre-wrap">${protectedMd.replace(/</g, "&lt;")}</pre>`;
+
+      html = html.replace(/<p>@@LABWIDGET_(\d+)@@<\/p>|@@LABWIDGET_(\d+)@@/g, (_, a, b) => {
+        const idx = Number(a !== undefined ? a : b);
+        const wid = labMarkers[idx];
+        return `<div class="inline-lab-anchor" data-widget="${wid}"></div>`;
+      });
 
       // 4. Restore and render math with KaTeX
       html = html.replace(/@@MATH_(DISP|INL)_(\d+)@@/g, (_, kind, idxStr) => {
@@ -406,6 +436,11 @@
           document.getElementById("lightbox").classList.add("open");
         });
       });
+
+      // Mount inline interactive micro-labs
+      if (window.ReaderWidgets) {
+        window.ReaderWidgets.mountAll(container);
+      }
 
       // Intercept internal doc links so navigation stays inside reader.html
       container.querySelectorAll("a").forEach(a => {
@@ -501,7 +536,7 @@
         box.innerHTML = `
           <div class="widget-header">
             <span class="widget-badge">⚡ 本章微交互 · 单色光子预算与 Airy 斑速算器</span>
-            <a class="btn" href="labs.html#lab1">进入完整 Lab 01 →</a>
+            <a class="btn" href="labs.html#lab2:budget">进入完整光子预算与 MTF 台 →</a>
           </div>
           <div class="widget-grid">
             <div class="ctrl"><label>波长 λ <span id="wLamVal">550 nm</span></label><input id="wLam" type="range" min="400" max="940" step="10" value="550" oninput="updPhysWidget()"></div>
@@ -515,7 +550,7 @@
         box.innerHTML = `
           <div class="widget-header">
             <span class="widget-badge">⚡ 附件 01 微交互 · Wien 热辐射峰值 vs 硅 1.12 eV 带隙判据</span>
-            <a class="btn" href="labs.html#lab1">查看光热对照实验 →</a>
+            <a class="btn" href="labs.html#lab3:thermal_nir">查看光热对照实验 →</a>
           </div>
           <div class="widget-grid">
             <div class="ctrl"><label>物体绝对温度 T <span id="wTempVal">300 K (27 °C)</span></label><input id="wTemp" type="range" min="250" max="6000" step="50" value="300" oninput="updThermWidget()"></div>
@@ -526,7 +561,7 @@
         box.innerHTML = `
           <div class="widget-header">
             <span class="widget-badge">⚡ 附件 02 微交互 · 频闪条带周期 &amp; 传感器动态范围计算器</span>
-            <a class="btn" href="labs.html#lab2">打开 EMVA 1288 PTC 标定台 →</a>
+            <a class="btn" href="labs.html#lab4:ptc">打开 EMVA 1288 PTC 标定台 →</a>
           </div>
           <div class="widget-grid">
             <div class="ctrl"><label>照明闪烁频率 <span id="wFlkVal">100 Hz</span></label><input id="wFlk" type="range" min="50" max="400" step="10" value="100" oninput="updCmosWidget()"></div>
@@ -540,7 +575,7 @@
         box.innerHTML = `
           <div class="widget-header">
             <span class="widget-badge">⚡ 附件 03 微交互 · MIPI CSI-2 RAW10 (4px → 5 Bytes) 实时位打包器</span>
-            <a class="btn" href="labs.html#lab3">打开 BLC 截断偏差与 PWL 实验室 →</a>
+            <a class="btn" href="labs.html#lab6:blc_pwl">打开 RAW 解码与 BLC/PWL 实验室 →</a>
           </div>
           <div class="widget-grid">
             <div class="ctrl"><label>P0 (0–1023)</label><input id="rp0" type="number" min="0" max="1023" value="515" oninput="updMipiWidget()"></div>
@@ -554,7 +589,7 @@
         box.innerHTML = `
           <div class="widget-header">
             <span class="widget-badge">⚡ 附件 04 微交互 · Bayer ROI 奇数裁剪与翻转相位模拟器</span>
-            <a class="btn" href="labs.html#lab4">打开 Bayer 2D FFT 混叠与偏振实验室 →</a>
+            <a class="btn" href="labs.html#lab7:fft_moire">打开 Bayer 2D FFT 混叠与偏振实验室 →</a>
           </div>
           <div class="widget-grid">
             <div class="ctrl"><label>原始 CFA</label><select id="cfaInit" onchange="updCfaWidget()"><option>RGGB</option><option>BGGR</option><option>GRBG</option><option>GBRG</option></select></div>

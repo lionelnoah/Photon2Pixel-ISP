@@ -1,69 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="460" viewBox="0 0 860 460" font-family="Segoe UI, Arial, sans-serif">
-  <title>Four Physical Models of Light in Camera Imaging</title>
-  <rect width="860" height="460" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-
-  <text x="430" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Four Complementary Models of Light Along the Same Imaging Chain</text>
-  <rect x="26" y="48" width="394" height="185" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
-  <text x="40" y="72" font-size="13" font-weight="700" fill="#6366f1">1. Geometric Optics (Where Rays Go)</text>
-  <rect x="440" y="48" width="394" height="185" rx="10" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.8"/>
-  <text x="454" y="72" font-size="13" font-weight="700" fill="#06b6d4">2. Wave / EM Optics (Phase, Diffraction, Polarization)</text>
-  <rect x="26" y="250" width="394" height="185" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
-  <text x="40" y="274" font-size="13" font-weight="700" fill="#f59e0b">3. Quantum Description (Photons &amp; Shot Noise)</text>
-  <rect x="440" y="250" width="394" height="185" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
-  <text x="454" y="274" font-size="13" font-weight="700" fill="#10b981">4. Semiconductor Physics (Absorption → e⁻/h⁺ Pair)</text>
-  <line x1="65" y1="185" x2="395" y2="185" stroke="#94a3b8" stroke-dasharray="4 3"/>
-  <line x1="85" y1="185" x2="85" y2="112" stroke="#1e293b" stroke-width="2.5"/>
-  <polygon points="85,105 80,115 90,115" fill="#1e293b"/>
-  <text x="85" y="203" text-anchor="middle" font-size="10.5" fill="#334155">Object (u)</text>
-  <ellipse cx="220" cy="145" rx="11" ry="52" fill="#c7d2fe" stroke="#6366f1" stroke-width="2"/>
-  <text x="220" y="212" text-anchor="middle" font-size="10.5" fill="#4338ca">Lens (f, D)</text>
-  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="85,112 220,112 340,175"/>
-  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="85,112 220,145 340,175"/>
-  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="85,112 220,178 340,175"/>
-  <line x1="340" y1="100" x2="340" y2="195" stroke="#0f172a" stroke-width="2"/>
-  <circle cx="282" cy="145" r="3" fill="#ef4444"/>
-  <text x="282" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">F'</text>
-  <text x="340" y="212" text-anchor="middle" font-size="10.5" fill="#0f172a">Sensor (v)</text>
-  <polyline fill="none" stroke="#0891b2" stroke-width="2.2" points="465.0,148.0 467.0,150.0 469.0,152.0 471.0,153.8 473.0,155.0 475.0,155.4 477.0,154.9 479.0,153.4 481.0,151.0 483.0,147.9 485.0,144.5 487.0,141.1 489.0,138.2 491.0,136.4 493.0,135.8 495.0,136.8 497.0,139.4 499.0,143.4 501.0,148.2 503.0,153.5 505.0,158.5 507.0,162.6 509.0,165.1 511.0,165.6 513.0,163.8 515.0,159.9 517.0,154.3 519.0,147.5 521.0,140.4 523.0,133.8 525.0,128.8 527.0,125.9 529.0,125.7 531.0,128.2 533.0,133.4 535.0,140.5 537.0,148.8 539.0,157.3 541.0,164.8 543.0,170.3 545.0,173.3 547.0,173.1 549.0,169.8 551.0,163.9 553.0,155.9 555.0,146.9 557.0,138.1 559.0,130.5 561.0,125.1 563.0,122.5 565.0,123.1 567.0,126.7 569.0,132.9 571.0,140.7 573.0,149.2 575.0,157.4 577.0,164.2 579.0,168.7 581.0,170.7 583.0,169.8 585.0,166.3 587.0,160.8 589.0,154.0 591.0,146.8 593.0,140.2 595.0,134.9 597.0,131.4 599.0,130.2 601.0,131.2 603.0,134.1 605.0,138.5 607.0,143.7 609.0,149.0 611.0,153.8 613.0,157.4 615.0,159.7 617.0,160.3 619.0,159.4 621.0,157.3 623.0,154.2 625.0,150.7 627.0,147.3 629.0,144.3 631.0,142.0 633.0,140.7 635.0,140.5 637.0,141.1 639.0,142.5 641.0,144.4 643.0,146.5"/>
-  <line x1="665" y1="92" x2="665" y2="132" stroke="#0f172a" stroke-width="4"/>
-  <line x1="665" y1="164" x2="665" y2="205" stroke="#0f172a" stroke-width="4"/>
-  <line x1="795" y1="94" x2="795" y2="206" stroke="#94a3b8"/>
-  <polyline fill="none" stroke="#0284c7" stroke-width="2.2" points="794.9,96.0 794.7,97.3 794.6,98.7 794.6,100.0 794.7,101.4 794.8,102.8 795.0,104.1 795.0,105.5 794.9,106.8 794.6,108.2 794.4,109.5 794.3,110.8 794.4,112.2 794.6,113.5 794.9,114.9 795.0,116.2 794.9,117.6 794.5,119.0 794.0,120.3 793.6,121.7 793.6,123.0 794.0,124.3 794.6,125.7 795.0,127.0 794.9,128.4 794.1,129.8 792.8,131.1 791.6,132.4 791.0,133.8 791.5,135.2 792.9,136.5 794.5,137.8 794.9,139.2 792.2,140.6 785.1,141.9 773.4,143.2 757.8,144.6 740.6,145.9 724.9,147.3 714.0,148.7 710.0,150.0 714.0,151.3 724.9,152.7 740.6,154.1 757.8,155.4 773.4,156.8 785.1,158.1 792.2,159.4 794.9,160.8 794.5,162.2 792.9,163.5 791.5,164.9 791.0,166.2 791.6,167.6 792.8,168.9 794.1,170.2 794.9,171.6 795.0,172.9 794.6,174.3 794.0,175.7 793.6,177.0 793.6,178.4 794.0,179.7 794.5,181.1 794.9,182.4 795.0,183.8 794.9,185.1 794.6,186.4 794.4,187.8 794.3,189.2 794.4,190.5 794.6,191.9 794.9,193.2 795.0,194.6 795.0,195.9 794.8,197.2 794.7,198.6 794.6,199.9 794.6,201.3 794.7,202.7 794.9,204.0"/>
-  <text x="555" y="214" text-anchor="middle" font-size="10.5" fill="#0e7490">Phase Δφ, Polarization</text>
-  <text x="745" y="221" text-anchor="middle" font-size="10.5" fill="#0e7490">Airy PSF (2.44λN)</text>
-  <circle cx="62" cy="315" r="5.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
-  <line x1="38" y1="315" x2="54" y2="315" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>
-  <circle cx="95" cy="338" r="5.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
-  <line x1="71" y1="338" x2="87" y2="338" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>
-  <circle cx="128" cy="305" r="5.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
-  <line x1="104" y1="305" x2="120" y2="305" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>
-  <circle cx="160" cy="345" r="5.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
-  <line x1="136" y1="345" x2="152" y2="345" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>
-  <circle cx="192" cy="325" r="5.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
-  <line x1="168" y1="325" x2="184" y2="325" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>
-  <text x="128" y="388" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">Discrete Photons: E_γ = hν = hc/λ₀</text>
-  <rect x="248" y="379.0" width="13" height="16.0" rx="2" fill="#f59e0b" opacity="0.85"/>
-  <rect x="266" y="359.0" width="13" height="36.0" rx="2" fill="#f59e0b" opacity="0.85"/>
-  <rect x="284" y="335.0" width="13" height="60.0" rx="2" fill="#f59e0b" opacity="0.85"/>
-  <rect x="302" y="319.0" width="13" height="76.0" rx="2" fill="#f59e0b" opacity="0.85"/>
-  <rect x="320" y="323.0" width="13" height="72.0" rx="2" fill="#f59e0b" opacity="0.85"/>
-  <rect x="338" y="345.0" width="13" height="50.0" rx="2" fill="#f59e0b" opacity="0.85"/>
-  <rect x="356" y="367.0" width="13" height="28.0" rx="2" fill="#f59e0b" opacity="0.85"/>
-  <rect x="374" y="383.0" width="13" height="12.0" rx="2" fill="#f59e0b" opacity="0.85"/>
-  <text x="320" y="418" text-anchor="middle" font-size="10.5" fill="#92400e">Poisson(μ_γ) → Shot Noise √μ</text>
-  <rect x="468" y="294" width="215" height="24" rx="4" fill="#a7f3d0" stroke="#059669"/>
-  <text x="592" y="310" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Conduction Band (E_c)</text>
-  <rect x="468" y="368" width="215" height="24" rx="4" fill="#d1fae5" stroke="#059669"/>
-  <text x="592" y="384" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Valence Band (E_v)</text>
-  <line x1="560" y1="366" x2="560" y2="322" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
-  <polygon points="560,319 556,327 564,327" fill="#dc2626"/>
-  <text x="570" y="348" font-size="10.5" font-weight="700" fill="#dc2626">hν ≥ E_g (1.12 eV)</text>
-  <circle cx="486" cy="306" r="7" fill="#2563eb"/><text x="486" y="309.5" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">e⁻</text>
-  <circle cx="486" cy="380" r="7" fill="#fff" stroke="#dc2626" stroke-width="1.8"/><text x="486" y="383.5" text-anchor="middle" font-size="9" font-weight="700" fill="#dc2626">h⁺</text>
-  <rect x="705" y="295" width="110" height="96" rx="6" fill="#ffffff" stroke="#10b981"/>
-  <text x="760" y="320" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Collection (QE)</text>
-  <text x="760" y="340" text-anchor="middle" font-size="10" fill="#334155">Drift / Diffusion</text>
-  <text x="760" y="358" text-anchor="middle" font-size="10" fill="#334155">− Recombination</text>
-  <text x="760" y="378" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">→ Charge Q → RAW</text>
-  <text x="637" y="418" text-anchor="middle" font-size="10.5" fill="#065f46">Absorption depth α(λ) &amp; photodiode depletion collection</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
+  <title>光的四种互补物理模型：同一束光在成像链路上的四个侧面</title>
+  <defs>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#475569"/></marker>
+    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f46e5"/></marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0891b2"/></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#d97706"/></marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#059669"/></marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+    <marker id="arr-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="880" height="470" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="440.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">光的四种互补物理模型：同一束光在成像链路上的四个侧面</text>
+  <text x="440.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">它们不是四种不同的光，而是解决不同工程问题时选用的四副物理学“眼镜”</text>
+  <rect x="24" y="62" width="408" height="186" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="38" y="84" font-size="12.5" font-weight="800" fill="#4f46e5">1. 几何光学（Geometric Optics · 光往哪里走？）</text>
+  <rect x="448" y="62" width="408" height="186" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="462" y="84" font-size="12.5" font-weight="800" fill="#0891b2">2. 波动光学（Wave Optics · 相位 · 衍射 · 偏振）</text>
+  <rect x="24" y="264" width="408" height="186" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="38" y="286" font-size="12.5" font-weight="800" fill="#d97706">3. 量子描述（Quantum · 离散光子与散粒起伏）</text>
+  <rect x="448" y="264" width="408" height="186" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="462" y="286" font-size="12.5" font-weight="800" fill="#059669">4. 半导体物理（Semiconductor · 吸光生成电信号）</text>
+  <line x1="58" y1="192" x2="404" y2="192" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <line x1="82" y1="192" x2="82" y2="118" stroke="#0f172a" stroke-width="2.8"/>
+  <polygon points="82,110 77,120 87,120" fill="#0f172a"/>
+  <text x="82" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">物体 (u)</text>
+  <ellipse cx="222" cy="152" rx="11" ry="50" fill="#c7d2fe" stroke="#4f46e5" stroke-width="2"/>
+  <text x="222" y="218" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca">镜头 (f, D)</text>
+  <polyline fill="none" stroke="#4f46e5" stroke-width="1.6" points="82,118 222,118 348,182"/>
+  <polyline fill="none" stroke="#4f46e5" stroke-width="1.6" points="82,118 222,152 348,182"/>
+  <polyline fill="none" stroke="#4f46e5" stroke-width="1.6" points="82,118 222,184 348,182"/>
+  <line x1="348" y1="106" x2="348" y2="202" stroke="#0f172a" stroke-width="2.4"/>
+  <circle cx="286" cy="152" r="3.5" fill="#e11d48"/>
+  <text x="286" y="143" text-anchor="middle" font-size="10.5" font-weight="800" fill="#e11d48">F'</text>
+  <text x="348" y="218" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">像面 (v) · FOV</text>
+  <text x="228" y="238" text-anchor="middle" font-size="10" fill="#4338ca">管：焦距 f、对焦位置 v、视野 FOV 与光圈光锥</text>
+  <polyline fill="none" stroke="#0891b2" stroke-width="2.2" points="468.0,155.0 470.0,156.8 472.0,158.7 474.0,160.3 476.0,161.5 478.0,161.9 480.0,161.4 482.0,160.0 484.0,157.8 486.0,154.9 488.0,151.7 490.0,148.6 492.0,146.0 494.0,144.3 496.0,143.8 498.0,144.7 500.0,147.1 502.0,150.7 504.0,155.2 506.0,160.1 508.0,164.7 510.0,168.5 512.0,170.8 514.0,171.2 516.0,169.6 518.0,166.0 520.0,160.8 522.0,154.5 524.0,148.0 526.0,141.9 528.0,137.3 530.0,134.6 532.0,134.4 534.0,136.7 536.0,141.5 538.0,148.1 540.0,155.8 542.0,163.6 544.0,170.5 546.0,175.6 548.0,178.3 550.0,178.2 552.0,175.2 554.0,169.6 556.0,162.3 558.0,154.0 560.0,145.8 562.0,138.8 564.0,133.8 566.0,131.5 568.0,132.0 570.0,135.4 572.0,141.0 574.0,148.3 576.0,156.1 578.0,163.7 580.0,169.9 582.0,174.1 584.0,175.9 586.0,175.1 588.0,171.9 590.0,166.8 592.0,160.5 594.0,153.9 596.0,147.8 598.0,142.9 600.0,139.7 602.0,138.6 604.0,139.5 606.0,142.2 608.0,146.2 610.0,151.0 612.0,155.9 614.0,160.3 616.0,163.7 618.0,165.8 620.0,166.4 622.0,165.6 624.0,163.6 626.0,160.7 628.0,157.5 630.0,154.3 632.0,151.6 634.0,149.5 636.0,148.3 638.0,148.0 640.0,148.7 642.0,149.9 644.0,151.7 646.0,153.6"/>
+  <line x1="674" y1="100" x2="674" y2="140" stroke="#0f172a" stroke-width="4.5"/>
+  <line x1="674" y1="170" x2="674" y2="210" stroke="#0f172a" stroke-width="4.5"/>
+  <line x1="815" y1="100" x2="815" y2="210" stroke="#94a3b8"/>
+  <polyline fill="none" stroke="#0284c7" stroke-width="2.2" points="814.9,102.0 814.7,103.3 814.6,104.6 814.6,106.0 814.7,107.3 814.8,108.6 815.0,109.9 815.0,111.2 814.9,112.6 814.6,113.9 814.4,115.2 814.2,116.5 814.3,117.8 814.6,119.2 814.9,120.5 815.0,121.8 814.9,123.1 814.4,124.4 813.9,125.8 813.6,127.1 813.6,128.4 814.0,129.7 814.5,131.0 815.0,132.4 814.8,133.7 814.0,135.0 812.7,136.3 811.4,137.6 810.8,139.0 811.3,140.3 812.8,141.6 814.5,142.9 814.8,144.2 812.0,145.6 804.6,146.9 792.1,148.2 775.6,149.5 757.4,150.8 740.8,152.2 729.2,153.5 725.0,154.8 729.2,156.1 740.8,157.4 757.4,158.8 775.6,160.1 792.1,161.4 804.6,162.7 812.0,164.0 814.8,165.4 814.5,166.7 812.8,168.0 811.3,169.3 810.8,170.6 811.4,172.0 812.7,173.3 814.0,174.6 814.8,175.9 815.0,177.2 814.5,178.6 814.0,179.9 813.6,181.2 813.6,182.5 813.9,183.8 814.4,185.2 814.9,186.5 815.0,187.8 814.9,189.1 814.6,190.4 814.3,191.8 814.2,193.1 814.4,194.4 814.6,195.7 814.9,197.0 815.0,198.4 815.0,199.7 814.8,201.0 814.7,202.3 814.6,203.6 814.6,205.0 814.7,206.3 814.9,207.6"/>
+  <text x="556" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e7490">相位 Δφ 与偏振矢量</text>
+  <text x="758" y="222" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e7490">Airy 衍射斑 (2.44λN)</text>
+  <text x="652" y="238" text-anchor="middle" font-size="10" fill="#0e7490">管：干涉条纹、小光圈衍射模糊与偏振去反光</text>
+  <circle cx="62" cy="326" r="5.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+  <line x1="38" y1="326" x2="54" y2="326" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <circle cx="96" cy="352" r="5.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+  <line x1="72" y1="352" x2="88" y2="352" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <circle cx="130" cy="316" r="5.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+  <line x1="106" y1="316" x2="122" y2="316" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <circle cx="162" cy="358" r="5.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+  <line x1="138" y1="358" x2="154" y2="358" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <circle cx="194" cy="336" r="5.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+  <line x1="170" y1="336" x2="186" y2="336" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="128" y="398" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">能量颗粒：E_γ = hν = hc/λ₀</text>
+  <rect x="248" y="384.4" width="14" height="15.6" rx="2" fill="#f59e0b" opacity="0.88"/>
+  <rect x="267" y="364.9" width="14" height="35.1" rx="2" fill="#f59e0b" opacity="0.88"/>
+  <rect x="286" y="341.5" width="14" height="58.5" rx="2" fill="#f59e0b" opacity="0.88"/>
+  <rect x="305" y="325.9" width="14" height="74.1" rx="2" fill="#f59e0b" opacity="0.88"/>
+  <rect x="324" y="329.8" width="14" height="70.2" rx="2" fill="#f59e0b" opacity="0.88"/>
+  <rect x="343" y="351.2" width="14" height="48.8" rx="2" fill="#f59e0b" opacity="0.88"/>
+  <rect x="362" y="372.7" width="14" height="27.3" rx="2" fill="#f59e0b" opacity="0.88"/>
+  <rect x="381" y="388.3" width="14" height="11.7" rx="2" fill="#f59e0b" opacity="0.88"/>
+  <text x="322" y="420" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Poisson(μ) → 散粒噪声 √μ</text>
+  <text x="228" y="438" text-anchor="middle" font-size="10" fill="#92400e">管：为何恒定光源下每帧光子计数仍随机涨落</text>
+  <rect x="468" y="308" width="220" height="24" rx="4" fill="#a7f3d0" stroke="#059669"/>
+  <text x="598" y="324" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">导带 Conduction Band (E_c)</text>
+  <rect x="468" y="382" width="220" height="24" rx="4" fill="#d1fae5" stroke="#059669"/>
+  <text x="598" y="398" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">价带 Valence Band (E_v)</text>
+  <line x1="564" y1="380" x2="564" y2="338" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="3 2" marker-end="url(#arr-rose)"/>
+  <text x="574" y="362" font-size="10.5" font-weight="800" fill="#dc2626">hν ≥ 1.12 eV</text>
+  <circle cx="486" cy="320" r="7" fill="#2563eb"/><text x="486" y="323.5" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">e⁻</text>
+  <circle cx="486" cy="394" r="7" fill="#fff" stroke="#dc2626" stroke-width="1.8"/><text x="486" y="397.5" text-anchor="middle" font-size="9" font-weight="700" fill="#dc2626">h⁺</text>
+  <rect x="708" y="308" width="130" height="98" rx="6" fill="#ffffff" stroke="#10b981"/>
+  <text x="773" y="328" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">有效收集 (QE)</text>
+  <text x="773" y="348" text-anchor="middle" font-size="10" fill="#334155">电场漂移 + 扩散</text>
+  <text x="773" y="366" text-anchor="middle" font-size="10" fill="#334155">− 缺陷复合损失</text>
+  <text x="773" y="390" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">→ 电荷 Q → RAW</text>
+  <text x="652" y="438" text-anchor="middle" font-size="10" fill="#065f46">管：吸收深度 α(λ)、红外截止与光电二极管收集</text>
 </svg>

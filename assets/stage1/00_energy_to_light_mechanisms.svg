@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="450" viewBox="0 0 920 450" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
+  <title>第一站微观机制：五种能量如何跨出“发射光子”这一步？</title>
+  <defs>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#475569"/></marker>
+    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f46e5"/></marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0891b2"/></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#d97706"/></marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#059669"/></marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+    <marker id="arr-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="920" height="450" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="460.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">第一站微观机制：五种能量如何跨出“发射光子”这一步？</text>
+  <text x="460.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">核心洞察：能源类型（电/热/化/光）不直接决定颜色与相干性，真正决定输出特性的是中间发光物理机制</text>
+  <rect x="24" y="66" width="280" height="175" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="38" y="88" font-size="12.5" font-weight="800" fill="#4f46e5">1. LED · 电致辐射复合</text>
+  <rect x="36" y="100" width="256" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="44" y="115" font-size="10.5" fill="#1e293b">外加电流注入电子(e⁻)与空穴(h⁺)</text>
+  <rect x="36" y="128" width="256" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="44" y="143" font-size="10.5" fill="#1e293b">导带→价带辐射复合释放 hν ≈ E_g</text>
+  <rect x="36" y="156" width="256" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="44" y="171" font-size="10.5" fill="#1e293b">⚡ 部分变热（非辐射复合）+ 封装全反射困光</text>
+  <rect x="36" y="184" width="256" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="44" y="199" font-size="10.5" fill="#1e293b">光谱：有限宽度谱带（如红光 ~625 nm）</text>
+  <rect x="320" y="66" width="280" height="175" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="334" y="88" font-size="12.5" font-weight="800" fill="#dc2626">2. 激光 · 泵浦 + 受激辐射</text>
+  <rect x="332" y="100" width="256" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="340" y="115" font-size="10.5" fill="#1e293b">泵浦先蓄能建立粒子数反转</text>
+  <rect x="332" y="128" width="256" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="340" y="143" font-size="10.5" fill="#1e293b">已有光子诱导复制同相位/偏振/方向光子</text>
+  <rect x="332" y="156" width="256" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="340" y="171" font-size="10.5" fill="#1e293b">谐振腔反馈反复放大特定光学模式</text>
+  <rect x="332" y="184" width="256" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="340" y="199" font-size="10.5" fill="#1e293b">特点：极窄线宽、强相干 → 粗糙面易出散斑</text>
+  <rect x="616" y="66" width="280" height="175" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="630" y="88" font-size="12.5" font-weight="800" fill="#d97706">3. 热辐射 · 热振动连续黑体谱</text>
+  <rect x="628" y="100" width="256" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="636" y="115" font-size="10.5" fill="#1e293b">灯丝或物体因温度 T 发生热激发辐射</text>
+  <rect x="628" y="128" width="256" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="636" y="143" font-size="10.5" fill="#1e293b">并非孤立两能级跃迁，覆盖极宽连续波长</text>
+  <rect x="628" y="156" width="256" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="636" y="171" font-size="10.5" fill="#1e293b">室温(300 K)峰在 ~9.7 μm 长波红外</text>
+  <rect x="628" y="184" width="256" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="636" y="199" font-size="10.5" fill="#1e293b">升温(3000 K+)才进入可见光（红热→白热）</text>
+  <rect x="24" y="256" width="428" height="172" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="38" y="278" font-size="12.5" font-weight="800" fill="#0891b2">4. 荧光转换（Stokes Shift）与白光 LED 秘密</text>
+  <rect x="36" y="290" width="404" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="44" y="305" font-size="10.5" fill="#1e293b">材料吸收高能短波光子 → 先晶格弛豫损失少量能量 → 再发射新低能长波光子</text>
+  <rect x="36" y="318" width="404" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="44" y="333" font-size="10.5" fill="#1e293b">⚠ 原光子已死！发出的是新光子，总能量必须小于原光子（波长变长）</text>
+  <rect x="36" y="346" width="404" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="44" y="361" font-size="10.5" fill="#1e293b">白光 LED 常用「蓝光芯片 + 黄色荧光粉」混出白光 → 光谱呈双峰而非平坦连续谱</text>
+  <rect x="468" y="256" width="428" height="172" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="482" y="278" font-size="12.5" font-weight="800" fill="#059669">5. 气体放电与化学发光（+ 为什么灯功率 ≠ 到像素光量）</text>
+  <rect x="480" y="290" width="404" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="488" y="305" font-size="10.5" fill="#1e293b">放电灯：电场加速电子撞击气体原子激发跃迁，输出尖锐分立谱线（受气压展宽）</text>
+  <rect x="480" y="318" width="404" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="488" y="333" font-size="10.5" fill="#1e293b">化学发光：化学反应产物直接处于激发态跃迁发光（冷光源如荧光棒；火焰混有热颗粒）</text>
+  <rect x="480" y="346" width="404" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
+  <text x="488" y="361" font-size="10.5" fill="#1e293b">💡 功率换算账本：电功率(W) × 电光效率 → 总辐射功率 → 方向/滤波裁剪 → 目标有效光</text>
+</svg>

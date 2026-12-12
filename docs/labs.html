@@ -3,98 +3,63 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Photon2Pixel · Stage 1 交互式虚拟实验室</title>
+  <title>Photon2Pixel · Stage 1 八站交互虚拟实验室</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --accent: #6366f1;
-      --accent-soft: rgba(99, 102, 241, 0.1);
+      --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9;
+      --text: #0f172a; --text-muted: #475569; --border: #e2e8f0;
+      --accent: #6366f1; --accent-soft: rgba(99, 102, 241, 0.1);
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
     }
     html[data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-alt: #1e293b;
-      --text: #e2e8f0;
-      --text-muted: #94a3b8;
-      --border: #263244;
-      --accent: #818cf8;
-      --accent-soft: rgba(129, 140, 248, 0.14);
+      --bg: #0b1120; --surface: #111827; --surface-alt: #1e293b;
+      --text: #e2e8f0; --text-muted: #94a3b8; --border: #263244;
+      --accent: #818cf8; --accent-soft: rgba(129, 140, 248, 0.14);
       --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.6;
-    }
-    .topbar {
-      position: sticky; top: 0; z-index: 100;
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-      box-shadow: var(--shadow);
-    }
-    .btn {
-      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
-      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
-    }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .topbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; box-shadow: var(--shadow); }
+    @media (max-width: 1120px) { .topbar { position: static; } }
+    .btn { border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
     .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .lab-tabs { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
-    .lab-tab {
-      border: 1px solid var(--border); background: transparent; color: var(--text-muted);
-      padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-    }
+    .btn-xs { padding: 3px 9px; font-size: 11.5px; margin-left: 6px; }
+    .lab-tabs { display: flex; flex-wrap: wrap; gap: 5px; flex: 1; }
+    .lab-tab { border: 1px solid var(--border); background: transparent; color: var(--text-muted); padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .lab-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 22px 20px 56px; }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 20px 18px 56px; }
     .lab-panel { display: none; }
     .lab-panel.active { display: block; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 20px 24px; box-shadow: var(--shadow); margin-bottom: 20px;
-    }
-    .card h2 { margin: 0 0 6px; font-size: 1.32rem; }
-    .card p.lead { margin: 0 0 16px; color: var(--text-muted); font-size: 13px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-    .ctrl-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px; padding: 14px; background: var(--surface-alt); border-radius: 10px;
-      border: 1px solid var(--border); margin-bottom: 16px;
-    }
-    .ctrl label {
-      display: flex; justify-content: space-between; font-size: 12px; font-weight: 600;
-      color: var(--text-muted); margin-bottom: 4px;
-    }
-    .ctrl input[type="range"], .ctrl select { width: 100%; accent-color: var(--accent); }
-    .ctrl select {
-      padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-size: 12px;
-    }
-    .kpi-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
-    .kpi {
-      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px;
-      padding: 7px 12px; font-size: 12.5px;
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px; box-shadow: var(--shadow); margin-bottom: 20px; }
+    .card h2 { margin: 0 0 6px; font-size: 1.28rem; }
+    .card p.lead { margin: 0 0 14px; color: var(--text-muted); font-size: 13px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .ctrl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; padding: 13px; background: var(--surface-alt); border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .ctrl label { display: flex; justify-content: space-between; font-size: 11.8px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .ctrl input[type="range"], .ctrl select, .ctrl input[type="number"] { width: 100%; accent-color: var(--accent); }
+    .ctrl select, .ctrl input[type="number"] { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12px; font-weight: 600; }
+    .ctrl input.mipi-num { padding: 5px 3px; text-align: center; font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }
+    .ctrl input.mipi-num::-webkit-outer-spin-button, .ctrl input.mipi-num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .kpi-row { display: flex; flex-wrap: wrap; gap: 9px; margin: 10px 0 14px; }
+    .kpi { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 6px 11px; font-size: 12px; }
     .kpi b { color: var(--accent); }
-    .viz-box {
-      border: 1px solid var(--border); border-radius: 10px; padding: 12px;
-      background: var(--surface-alt); text-align: center;
-    }
-    .viz-box h4 { margin: 0 0 8px; font-size: 12.5px; color: var(--text-muted); }
-    canvas {
-      image-rendering: pixelated; border-radius: 8px; border: 1px solid var(--border);
-      background: #0f172a; max-width: 100%; height: auto;
-    }
-    svg.plot {
-      width: 100%; height: auto; background: #ffffff; border-radius: 8px;
-      border: 1px solid var(--border); display: block;
-    }
+    .viz-box { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: var(--surface-alt); text-align: center; }
+    .viz-box h4 { margin: 0 0 8px; font-size: 12px; color: var(--text-muted); }
+    canvas { image-rendering: pixelated; border-radius: 8px; border: 1px solid var(--border); background: #0f172a; max-width: 100%; height: auto; }
+    svg.plot { width: 100%; height: auto; background: #ffffff; border-radius: 8px; border: 1px solid var(--border); display: block; }
+
+    .concept-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+    .concept-pill { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(99, 102, 241, 0.35); background: rgba(99, 102, 241, 0.08); color: inherit; cursor: pointer; transition: all 0.15s ease; }
+    .concept-pill:hover { border-color: rgba(99, 102, 241, 0.75); background: rgba(99, 102, 241, 0.16); }
+    .concept-pill.active { background: #4f46e5; border-color: #4f46e5; color: #fff; box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25); }
+    .concept-note { padding: 10px 12px; border-radius: 8px; border-left: 4px solid #4f46e5; background: rgba(79, 70, 229, 0.08); font-size: 12.5px; line-height: 1.6; margin-bottom: 12px; }
+    .power-box { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.3); background: rgba(148, 163, 184, 0.06); margin-bottom: 12px; }
+    .power-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .power-track { display: flex; height: 18px; border-radius: 999px; overflow: hidden; background: rgba(148, 163, 184, 0.18); border: 1px solid rgba(148, 163, 184, 0.35); }
+    .power-seg-u { background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #1e293b; font-size: 10.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; transition: width 0.18s ease; }
+    .power-seg-v { background: linear-gradient(90deg, #10b981, #059669); color: #fff; font-size: 10.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; transition: width 0.18s ease; }
   </style>
 </head>
 <body>
@@ -102,11 +67,14 @@
     <a class="btn" href="index.html">← Roadmap</a>
     <a class="btn" id="docJumpBtn" href="reader.html?doc=app">📖 对应教材章节</a>
     <div class="lab-tabs">
-      <button class="lab-tab active" data-lab="lab0" onclick="selectLab('lab0')">🔭 Lab 00 · 几何光路与光模型</button>
-      <button class="lab-tab" data-lab="lab1" onclick="selectLab('lab1')">🔬 Lab 01 · 光子/MTF/频闪</button>
-      <button class="lab-tab" data-lab="lab2" onclick="selectLab('lab2')">📡 Lab 02 · EMVA 1288 PTC</button>
-      <button class="lab-tab" data-lab="lab3" onclick="selectLab('lab3')">📸 Lab 03 · BLC 截断与 PWL</button>
-      <button class="lab-tab" data-lab="lab4" onclick="selectLab('lab4')">🟩 Lab 04 · Bayer 混叠与偏振</button>
+      <button class="lab-tab active" data-lab="lab0" onclick="selectLab('lab0')">🔭 Lab 00 · 几何/波/量子</button>
+      <button class="lab-tab" data-lab="lab1" onclick="selectLab('lab1')">💡 Lab 01 · 光源与色彩</button>
+      <button class="lab-tab" data-lab="lab2" onclick="selectLab('lab2')">📐 Lab 02 · 辐射/BRDF/MTF</button>
+      <button class="lab-tab" data-lab="lab3" onclick="selectLab('lab3')">🔬 Lab 03 · CRA/硅深/红外</button>
+      <button class="lab-tab" data-lab="lab4" onclick="selectLab('lab4')">📡 Lab 04 · 4T/快门/PTC</button>
+      <button class="lab-tab" data-lab="lab5" onclick="selectLab('lab5')">✨ Lab 05 · 噪声/采样/CNR</button>
+      <button class="lab-tab" data-lab="lab6" onclick="selectLab('lab6')">📸 Lab 06 · RAW/BLC/PWL</button>
+      <button class="lab-tab" data-lab="lab7" onclick="selectLab('lab7')">🟩 Lab 07 · Bayer/FFT/偏振</button>
     </div>
     <button class="btn" id="themeBtn" onclick="toggleTheme()">🌙 深色</button>
   </header>
@@ -115,135 +83,82 @@
     <!-- ==================== LAB 0 ==================== -->
     <section class="lab-panel active" id="lab0">
       <div class="card">
-        <style>
-          #lab0 .concept-pills { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 12px; }
-          #lab0 .concept-pill { font-size:12px; font-weight:600; padding:5px 10px; border-radius:999px; border:1px solid rgba(99,102,241,0.35); background:rgba(99,102,241,0.08); color:inherit; cursor:pointer; transition:all .15s ease; }
-          #lab0 .concept-pill:hover { border-color:rgba(99,102,241,0.75); background:rgba(99,102,241,0.16); }
-          #lab0 .concept-pill.active { background:#4f46e5; border-color:#4f46e5; color:#fff; box-shadow:0 2px 8px rgba(79,70,229,0.28); }
-          #lab0 .concept-note { padding:10px 12px; border-radius:8px; border-left:4px solid #4f46e5; background:rgba(79,70,229,0.08); font-size:12.5px; line-height:1.6; margin-bottom:12px; }
-          #lab0 .power-box { padding:10px 12px; border-radius:8px; border:1px solid rgba(148,163,184,0.3); background:rgba(148,163,184,0.06); margin-bottom:12px; }
-          #lab0 .power-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:12px; font-weight:700; margin-bottom:6px; }
-          #lab0 .power-track { display:flex; height:18px; border-radius:999px; overflow:hidden; background:rgba(148,163,184,0.18); border:1px solid rgba(148,163,184,0.35); }
-          #lab0 .power-seg-u { background:linear-gradient(90deg,#f59e0b,#fbbf24); color:#1e293b; font-size:10.5px; font-weight:700; display:flex; align-items:center; justify-content:center; white-space:nowrap; overflow:hidden; transition:width .18s ease; }
-          #lab0 .power-seg-v { background:linear-gradient(90deg,#10b981,#059669); color:#fff; font-size:10.5px; font-weight:700; display:flex; align-items:center; justify-content:center; white-space:nowrap; overflow:hidden; transition:width .18s ease; }
-          #lab0 .ctrl-select { width:100%; padding:5px 8px; border-radius:6px; border:1px solid rgba(148,163,184,0.4); background:transparent; color:inherit; font-size:12.5px; font-weight:600; margin-top:4px; }
-        </style>
-        <h2>Lab 00A · 几何光学概念实验室（主平面 H/H' · 焦平面 F' vs 像面 v · 物距变化为何动像面）</h2>
-        <p class="lead">对应 <b>附文 A1.1</b>：围绕「正焦距会聚、平行光聚于 F'、薄透镜 vs 多片镜头主平面、∞ 才落焦平面、为何改物距 u 像面会动」构建动态光路台。点击下方概念标签即可定向高亮演示，或直接拖动参数观察光束几何变化。</p>
-
+        <h2>Lab 00A · 几何光学概念实验室（主平面 H/H' · F' vs 像面 v · 景深 CoC · 物方远心）</h2>
+        <p class="lead">对应 <b>主文 §5</b> 与 <b>附文 A1.1 / A6.1 / A6.5</b>：点击下方概念胶囊，亲眼验证焦距、主平面、物距变像面动、景深衍射冲突及远心镜头平行主光线原理。</p>
         <div class="concept-pills" id="l0ConceptPills">
-          <button type="button" class="concept-pill active" data-concept="all" onclick="setOpticsConcept('all')">🔍 全景总览</button>
-          <button type="button" class="concept-pill" data-concept="converge" onclick="setOpticsConcept('converge')">1. 正焦距与∞平行光聚 F'</button>
-          <button type="button" class="concept-pill" data-concept="efl" onclick="setOpticsConcept('efl')">2. 有效焦距 f (H'→F')</button>
-          <button type="button" class="concept-pill" data-concept="principal" onclick="setOpticsConcept('principal')">3. 薄透镜 vs 多片镜头主平面</button>
-          <button type="button" class="concept-pill" data-concept="focal_vs_img" onclick="setOpticsConcept('focal_vs_img')">4. 像方焦平面 F' vs 像面 v</button>
-          <button type="button" class="concept-pill" data-concept="moving_v" onclick="setOpticsConcept('moving_v')">5. 为何改物距 u 像面会动</button>
-          <button type="button" class="concept-pill" data-concept="wd" onclick="setOpticsConcept('wd')">6. 物距 u vs 工作距离 WD</button>
-          <button type="button" class="concept-pill" data-concept="fov_stop" onclick="setOpticsConcept('fov_stop')">7. FOV 与光阑/光圈</button>
+          <button type="button" class="concept-pill active" data-concept="all" onclick="Lab0.setOpticsConcept('all')">🔍 全景总览</button>
+          <button type="button" class="concept-pill" data-concept="converge" onclick="Lab0.setOpticsConcept('converge')">1. ∞ 平行光聚 F'</button>
+          <button type="button" class="concept-pill" data-concept="efl" onclick="Lab0.setOpticsConcept('efl')">2. 有效焦距 f (H'→F')</button>
+          <button type="button" class="concept-pill" data-concept="principal" onclick="Lab0.setOpticsConcept('principal')">3. 薄透镜 vs 多片主平面</button>
+          <button type="button" class="concept-pill" data-concept="focal_vs_img" onclick="Lab0.setOpticsConcept('focal_vs_img')">4. F' vs 共轭像面 v</button>
+          <button type="button" class="concept-pill" data-concept="moving_v" onclick="Lab0.setOpticsConcept('moving_v')">5. 改 u 为何动 v</button>
+          <button type="button" class="concept-pill" data-concept="wd" onclick="Lab0.setOpticsConcept('wd')">6. 物距 u vs WD</button>
+          <button type="button" class="concept-pill" data-concept="fov_stop" onclick="Lab0.setOpticsConcept('fov_stop')">7. FOV 与光圈分离</button>
+          <button type="button" class="concept-pill" data-concept="dof_tele" onclick="Lab0.setOpticsConcept('dof_tele')">8. 景深 DoF 与远心镜头</button>
         </div>
-
         <div class="concept-note" id="l0ConceptNote"></div>
-
         <div class="ctrl-grid">
-          <div class="ctrl">
-            <label>镜头结构模型 <span id="l0ArchVal">多片镜头 (H ≠ H')</span></label>
-            <select id="l0Arch" class="ctrl-select" onchange="runLab0Optics()">
-              <option value="multi" selected>多片镜头（镜内 H / H' 分离）</option>
-              <option value="thin">薄透镜（H = H' 合一于中心）</option>
-            </select>
-          </div>
-          <div class="ctrl">
-            <label>传感器对焦模式 <span id="l0SensModeVal">自动合焦于共轭像面 v</span></label>
-            <select id="l0SensMode" class="ctrl-select" onchange="runLab0Optics()">
-              <option value="auto" selected>自动对焦（紧跟共轭像面 v）</option>
-              <option value="focal">锁定像方焦平面 F'（近距必模糊）</option>
-              <option value="manual">手动偏移（由滑块 Δv 控制）</option>
-            </select>
-          </div>
-          <div class="ctrl"><label>有效焦距 f（H' → F'） <span id="l0FVal">40 mm</span></label><input id="l0F" type="range" min="15" max="85" step="1" value="40" oninput="runLab0Optics()"></div>
-          <div class="ctrl"><label>物距 u（物点 → 物方主面 H） <span id="l0UVal">125 mm</span></label><input id="l0U" type="range" min="55" max="1000" step="5" value="125" oninput="document.getElementById('l0Inf').checked=false;runLab0Optics()"></div>
-          <div class="ctrl"><label>光圈 F-number <span id="l0NVal">f/2.8</span></label><input id="l0N" type="range" min="1.4" max="16" step="0.2" value="2.8" oninput="runLab0Optics()"></div>
-          <div class="ctrl"><label>传感器宽 S_w <span id="l0SwVal">12.0 mm</span></label><input id="l0Sw" type="range" min="4.0" max="24.0" step="0.4" value="12.0" oninput="runLab0Optics()"></div>
-          <div class="ctrl"><label>前镜筒突出长度（H 前外壳） <span id="l0BarVal">35 mm</span></label><input id="l0Bar" type="range" min="10" max="85" step="5" value="35" oninput="runLab0Optics()"></div>
-          <div class="ctrl"><label>手动对焦偏移 Δv <span id="l0DvVal">0.0 mm</span></label><input id="l0Dv" type="range" min="-15" max="15" step="0.5" value="0" oninput="document.getElementById('l0SensMode').value='manual';runLab0Optics()"></div>
+          <div class="ctrl"><label>镜头结构 <span id="l0ArchVal">多片镜头</span></label><select id="l0Arch" onchange="Lab0.runLab0Optics()"><option value="multi" selected>多片镜头 (H ≠ H')</option><option value="thin">薄透镜 (H = H')</option></select></div>
+          <div class="ctrl"><label>传感器模式 <span id="l0SensModeVal">自动合焦</span></label><select id="l0SensMode" onchange="Lab0.runLab0Optics()"><option value="auto" selected>自动对焦（紧跟 v）</option><option value="focal">锁定焦平面 F'（近距模糊）</option><option value="manual">手动偏移 Δv</option></select></div>
+          <div class="ctrl"><label>有效焦距 f <span id="l0FVal">40 mm</span></label><input id="l0F" type="range" min="15" max="85" step="1" value="40" oninput="Lab0.runLab0Optics()"></div>
+          <div class="ctrl"><label>物距 u <span id="l0UVal">125 mm</span></label><input id="l0U" type="range" min="55" max="1000" step="5" value="125" oninput="document.getElementById('l0Inf').checked=false;Lab0.runLab0Optics()"></div>
+          <div class="ctrl"><label>光圈 F-number <span id="l0NVal">f/2.8</span></label><input id="l0N" type="range" min="1.4" max="16" step="0.2" value="2.8" oninput="Lab0.runLab0Optics()"></div>
+          <div class="ctrl"><label>传感器宽 S_w <span id="l0SwVal">12.0 mm</span></label><input id="l0Sw" type="range" min="4.0" max="24.0" step="0.4" value="12.0" oninput="Lab0.runLab0Optics()"></div>
+          <div class="ctrl"><label>前镜筒突出 <span id="l0BarVal">35 mm</span></label><input id="l0Bar" type="range" min="10" max="85" step="5" value="35" oninput="Lab0.runLab0Optics()"></div>
+          <div class="ctrl"><label>手动对焦 Δv <span id="l0DvVal">0.0 mm</span></label><input id="l0Dv" type="range" min="-15" max="15" step="0.5" value="0" oninput="document.getElementById('l0SensMode').value='manual';Lab0.runLab0Optics()"></div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px;">
-          <label style="font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-            <input id="l0Inf" type="checkbox" onchange="runLab0Optics()"> 设为无穷远平行光输入（u → ∞，验证像面严格重合于 F'）
-          </label>
-          <label style="font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-            <input id="l0ShowInfRef" type="checkbox" checked onchange="runLab0Optics()"> 常驻对比：青色 ∞ 平行参考光（锚定 F' 位置不动）
-          </label>
-          <label style="font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-            <input id="l0ShowCanon" type="checkbox" checked onchange="runLab0Optics()"> 显示规范光线交点（揭示“改 u 为何动 v”）
-          </label>
-          <button type="button" class="btn" onclick="document.getElementById('l0SensMode').value='auto';document.getElementById('l0Dv').value=0;runLab0Optics()">🎯 自动合焦于 v</button>
-          <button type="button" class="btn" onclick="document.getElementById('l0SensMode').value='focal';runLab0Optics()">📌 将传感器锁在 F'</button>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:10px;font-size:12px;font-weight:600;">
+          <label><input id="l0Inf" type="checkbox" onchange="Lab0.runLab0Optics()"> 无穷远平行光 (u→∞)</label>
+          <label><input id="l0ShowInfRef" type="checkbox" checked onchange="Lab0.runLab0Optics()"> 青色 ∞ 参考光</label>
+          <label><input id="l0ShowCanon" type="checkbox" checked onchange="Lab0.runLab0Optics()"> 规范光线交点</label>
+          <label style="color:#059669;"><input id="l0Tele" type="checkbox" onchange="Lab0.runLab0Optics()"> 🔭 物方远心模式（光阑锁在 F'）</label>
+          <button type="button" class="btn" onclick="document.getElementById('l0SensMode').value='auto';document.getElementById('l0Dv').value=0;Lab0.runLab0Optics()">🎯 自动合焦</button>
+          <button type="button" class="btn" onclick="document.getElementById('l0SensMode').value='focal';Lab0.runLab0Optics()">📌 锁在 F'</button>
         </div>
-
         <div class="power-box" id="l0PowerBar"></div>
-
         <div class="kpi-row" id="l0Kpi"></div>
-
         <div class="grid-2" style="grid-template-columns: minmax(0, 1.9fr) minmax(240px, 1fr);">
-          <div class="viz-box">
-            <h4>实时主平面折光光路图（青线=∞参考光必聚 F' ｜ 红虚线=像方焦平面 F' ｜ 绿线=共轭像面 v ｜ 紫线=FOV 主光线）</h4>
-            <svg id="l0RaySvg" class="plot" viewBox="0 0 700 350"></svg>
-          </div>
-          <div class="viz-box">
-            <h4>模拟传感器实拍取景（精确反映锁定 F' 离焦模糊 + FOV 裁切 + 1/N² 亮度）</h4>
-            <canvas id="l0CamCanvas" width="220" height="220"></canvas>
-            <p id="l0CamNote" style="font-size:11.5px;color:var(--text-muted);margin:8px 0 0;"></p>
-          </div>
+          <div class="viz-box"><h4>实时主平面折光光路图</h4><svg id="l0RaySvg" class="plot" viewBox="0 0 700 350"></svg></div>
+          <div class="viz-box"><h4>模拟传感器实拍取景</h4><canvas id="l0CamCanvas" width="220" height="220"></canvas><p id="l0CamNote" style="font-size:11.5px;color:var(--text-muted);margin:6px 0 0;"></p></div>
         </div>
       </div>
 
       <div class="card">
-        <h2>Lab 00B · 光的四种互补模型交互切换器（同一条成像链路的四个侧面）</h2>
-        <p class="lead">对应 <b>附文 A1</b>：切换四种模型，并调节下方参数，体会“几何定路径、波动定衍射干涉、量子定离散起伏、半导体定吸收成电”。</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
-          <button class="lab-tab active" data-m="geo" onclick="selectModelTab('geo')">1. 几何光学（光线路径）</button>
-          <button class="lab-tab" data-m="wave" onclick="selectModelTab('wave')">2. 波动光学（干涉与衍射）</button>
-          <button class="lab-tab" data-m="quantum" onclick="selectModelTab('quantum')">3. 量子描述（Poisson 光子）</button>
-          <button class="lab-tab" data-m="semi" onclick="selectModelTab('semi')">4. 半导体物理（能带与深度）</button>
+        <h2>Lab 00B · 光的五种互补模型交互切换（干涉 · 衍射 · 偏振 · 量子 · 半导体）</h2>
+        <p class="lead">对应 <b>附文 A1.2–A1.6</b>：同一束光在几何、波动、偏振、Poisson 光子统计与硅能带跃迁下的即时表现。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <button class="lab-tab active" data-m="geo" onclick="Lab0.selectModelTab('geo')">1. 几何光学</button>
+          <button class="lab-tab" data-m="wave_int" onclick="Lab0.selectModelTab('wave_int')">2. 波动干涉 &amp; 衍射</button>
+          <button class="lab-tab" data-m="pol" onclick="Lab0.selectModelTab('pol')">3. 偏振 Malus &amp; Brewster</button>
+          <button class="lab-tab" data-m="quantum" onclick="Lab0.selectModelTab('quantum')">4. 量子 Poisson 起伏</button>
+          <button class="lab-tab" data-m="semi" onclick="Lab0.selectModelTab('semi')">5. 半导体带隙与吸收</button>
         </div>
         <div class="ctrl-grid" id="l0ModelCtrls"></div>
-        <div class="viz-box">
-          <svg id="l0ModelSvg" class="plot" viewBox="0 0 780 250"></svg>
-        </div>
+        <div class="viz-box"><svg id="l0ModelSvg" class="plot" viewBox="0 0 780 245"></svg></div>
       </div>
     </section>
 
     <!-- ==================== LAB 1 ==================== -->
-    <section class="lab-panel active" id="lab1">
+    <section class="lab-panel" id="lab1">
       <div class="card">
-        <h2>Lab 01 · 曝光 vs 数字增益、系统级联 MTF 与 Rolling 频闪条带</h2>
-        <p class="lead">对应 <b>附文 A10–A13</b> 与 Python 实验 <code>01_a13_verification.py</code>：直观体验“数字增益不增加光子，无法改善 SNR”以及曝光时间与市电闪烁频率的共振关系。</p>
-
+        <h2>Lab 01 · 光源发光机理、5000 K 同温异谱与 Luther–Ives 色彩实验室</h2>
+        <p class="lead">对应 <b>主文 §2</b> 与 <b>附文 A2–A3</b>：对比不同机理光源的光谱形状，揭示“相同色温白灯为何看红物料显色不同”，以及非负相机 CFA 为何离不开 CCM 矩阵。</p>
+        <div class="concept-pills">
+          <button type="button" class="concept-pill active" data-concept="metamerism" onclick="Lab1.setLab1Concept('metamerism')">1. 同温异谱 (Metamerism)</button>
+          <button type="button" class="concept-pill" data-concept="spd" onclick="Lab1.setLab1Concept('spd')">2. 发光机制与 SPD</button>
+          <button type="button" class="concept-pill" data-concept="luther" onclick="Lab1.setLab1Concept('luther')">3. Luther–Ives 与 CCM 噪声</button>
+          <button type="button" class="concept-pill" data-concept="energy_cnt" onclick="Lab1.setLab1Concept('energy_cnt')">4. 单光子能量 ≠ 亮度</button>
+        </div>
+        <div class="concept-note" id="l1ConceptNote"></div>
         <div class="ctrl-grid">
-          <div class="ctrl"><label>基准短曝电子数 μ_e <span id="l1MuVal">80 e⁻</span></label><input id="l1Mu" type="range" min="30" max="400" step="10" value="80" oninput="runLab1()"></div>
-          <div class="ctrl"><label>数字增益倍数 / 真曝光倍率 <span id="l1MulVal">4.0×</span></label><input id="l1Mul" type="range" min="1" max="8" step="0.5" value="4" oninput="runLab1()"></div>
-          <div class="ctrl"><label>读出噪声 σ_r <span id="l1RnVal">3.0 e⁻</span></label><input id="l1Rn" type="range" min="1" max="8" step="0.5" value="3" oninput="runLab1()"></div>
-          <div class="ctrl"><label>工作光圈 f/# <span id="l1FnumVal">f/4.0</span></label><input id="l1Fnum" type="range" min="2.0" max="16" step="0.5" value="4.0" oninput="runLab1()"></div>
-          <div class="ctrl"><label>像面运动模糊 <span id="l1MotVal">3.5 μm</span></label><input id="l1Mot" type="range" min="0" max="14" step="0.5" value="3.5" oninput="runLab1()"></div>
-          <div class="ctrl"><label>Rolling 曝光 (100Hz 闪烁) <span id="l1ExpVal">3.0 ms</span></label><input id="l1Exp" type="range" min="1" max="20" step="0.5" value="3.0" oninput="runLab1()"></div>
+          <div class="ctrl"><label>选择光源 SPD</label><select id="l1Src" onchange="Lab1.runLab1()"><option value="blackbody">5200K 连续日光/黑体</option><option value="wled" selected>蓝光+荧光粉白光 LED</option><option value="rgb">RGB 三色窄峰混光白 LED</option><option value="halogen">3000K 卤素白炽灯</option><option value="laser">532nm 窄带单色绿激光</option></select></div>
+          <div class="ctrl"><label>相机 CFA 通道宽带重叠度 σ <span id="l1OverlapVal">36 nm</span></label><input id="l1Overlap" type="range" min="18" max="62" step="2" value="36" oninput="Lab1.runLab1()"></div>
+          <div class="ctrl"><label>A3.2 比较基准</label><select id="l1EnergyMode" onchange="Lab1.runLab1()"><option value="energy" selected>等总辐射光能 0.5 fJ（红光子多 44%）</option><option value="photons">等期望光子数 1,000 γ（电子数相同）</option></select></div>
         </div>
-
         <div class="kpi-row" id="l1Kpi"></div>
-
         <div class="grid-2">
-          <div class="viz-box">
-            <h4>左半：短曝 × 数字增益放大 ｜ 右半：真实延长曝光收集更多光子（相同均值亮度对比）</h4>
-            <canvas id="l1NoiseCanvas" width="220" height="160"></canvas>
-          </div>
-          <div class="viz-box">
-            <h4>Rolling Shutter 100 Hz PWM 闪烁条带模拟（试着把曝光调到 10.0 ms 或 20.0 ms！）</h4>
-            <canvas id="l1FlickerCanvas" width="220" height="160"></canvas>
-          </div>
-        </div>
-        <div class="viz-box" style="margin-top:16px;">
-          <h4>预采样系统 MTF 级联（像素 3.45 μm，红色虚线为 Nyquist ≈ 145 lp/mm）</h4>
-          <svg id="l1MtfSvg" class="plot" viewBox="0 0 760 250"></svg>
+          <div class="viz-box"><h4>光源 SPD vs 相机 CFA 滤光 vs 人眼 V(λ)</h4><svg id="l1SpdSvg" class="plot" viewBox="0 0 740 245"></svg></div>
+          <div class="viz-box"><h4>A3.2 单光子能量 → 光子数 → 电子 → RAW 柱状对照</h4><svg id="l1BarSvg" class="plot" viewBox="0 0 550 215"></svg></div>
         </div>
       </div>
     </section>
@@ -251,20 +166,29 @@
     <!-- ==================== LAB 2 ==================== -->
     <section class="lab-panel" id="lab2">
       <div class="card">
-        <h2>Lab 02 · EMVA 1288 光子转移曲线（PTC）虚拟标定台</h2>
-        <p class="lead">对应 <b>附件 02 第 5 节</b> 与 <code>02_emva1288_ptc_lab.py</code>：观察未剔除 PRNU 时单帧空间方差如何严重偏离理论直线，并验证同条件双帧差分还原系统增益 <i>K</i> 与读出噪声。</p>
-
-        <div class="ctrl-grid">
-          <div class="ctrl"><label>真实增益 K <span id="l2KVal">0.32 DN/e⁻</span></label><input id="l2K" type="range" min="0.10" max="0.60" step="0.02" value="0.32" oninput="runLab2()"></div>
-          <div class="ctrl"><label>读出噪声 σ_r <span id="l2RnVal">2.5 e⁻</span></label><input id="l2Rn" type="range" min="0.8" max="8.0" step="0.2" value="2.5" oninput="runLab2()"></div>
-          <div class="ctrl"><label>满阱容量 FWC <span id="l2FwcVal">10000 e⁻</span></label><input id="l2Fwc" type="range" min="4000" max="15000" step="500" value="10000" oninput="runLab2()"></div>
-          <div class="ctrl"><label>像素间 PRNU 非均匀性 <span id="l2PrnuVal">1.5%</span></label><input id="l2Prnu" type="range" min="0.0" max="3.0" step="0.1" value="1.5" oninput="runLab2()"></div>
+        <h2>Lab 02 · 光子预算接力沙盘、BRDF 工业打光与 PSF → MTF 转化台</h2>
+        <p class="lead">对应 <b>主文 §3–§5</b> 与 <b>附文 A4–A6 / A12.4</b>：从目标照度一步步接力算出 RAW DN；拆解“距离悖论”；旋转照明角用暗场揪出划伤；实时观摩 PSF 变胖如何拖垮 MTF。</p>
+        <div class="concept-pills">
+          <button type="button" class="concept-pill active" data-concept="budget" onclick="Lab2.setLab2Concept('budget')">1. 四段全链路光子预算</button>
+          <button type="button" class="concept-pill" data-concept="paradox" onclick="Lab2.setLab2Concept('paradox')">2. 照明距离 vs 相机距离悖论</button>
+          <button type="button" class="concept-pill" data-concept="brdf" onclick="Lab2.setLab2Concept('brdf')">3. BRDF 明场/暗场打光</button>
+          <button type="button" class="concept-pill" data-concept="psf_mtf" onclick="Lab2.setLab2Concept('psf_mtf')">4. PSF → MTF 对比度塌陷</button>
         </div>
-
+        <div class="concept-note" id="l2ConceptNote"></div>
+        <div class="ctrl-grid">
+          <div class="ctrl"><label>目标辐照度 E_obj <span id="l2EobjVal">1.0 W/m²</span></label><input id="l2Eobj" type="range" min="0.2" max="5.0" step="0.2" value="1.0" oninput="Lab2.runLab2()"></div>
+          <div class="ctrl"><label>表面反射率 ρ <span id="l2RhoVal">0.60</span></label><input id="l2Rho" type="range" min="0.1" max="0.95" step="0.05" value="0.6" oninput="Lab2.runLab2()"></div>
+          <div class="ctrl"><label>工作光圈 f/# <span id="l2FnumVal">f/4.0</span></label><input id="l2Fnum" type="range" min="1.4" max="16" step="0.2" value="4.0" oninput="Lab2.runLab2()"></div>
+          <div class="ctrl"><label>曝光时间 t <span id="l2ExpVal">10 ms</span></label><input id="l2Exp" type="range" min="1" max="50" step="1" value="10" oninput="Lab2.runLab2()"></div>
+          <div class="ctrl"><label>距离变化类型</label><select id="l2DistType" onchange="Lab2.runLab2()"><option value="extended" selected>扩展白墙离相机距离 d（恒定！）</option><option value="point">点光源离物体距离 r（1/r² 骤降！）</option></select></div>
+          <div class="ctrl"><label>距离倍率 <span id="l2DistVal">1.0×</span></label><input id="l2Dist" type="range" min="0.5" max="3.0" step="0.1" value="1.0" oninput="Lab2.runLab2()"></div>
+          <div class="ctrl"><label>照明倾斜角 (明场→暗场) <span id="l2LightAngVal">65°</span></label><input id="l2LightAng" type="range" min="5" max="85" step="5" value="65" oninput="Lab2.runLab2()"></div>
+          <div class="ctrl"><label>像面离焦模糊核 <span id="l2DefocVal">2.0 μm</span></label><input id="l2Defoc" type="range" min="0" max="10" step="0.5" value="2.0" oninput="Lab2.runLab2()"></div>
+        </div>
         <div class="kpi-row" id="l2Kpi"></div>
-        <div class="viz-box">
-          <h4>双对数 PTC 曲线：青色实线 = EMVA 双帧差分（斜率 1/2 反演真值）｜ 红色虚线 = 单帧方差（被 PRNU 斜率 1 污染）</h4>
-          <svg id="l2PtcSvg" class="plot" viewBox="0 0 780 320"></svg>
+        <div class="grid-2">
+          <div class="viz-box"><h4>BRDF 表面划伤打光实拍模拟</h4><canvas id="l2BrdfCanvas" width="220" height="140"></canvas></div>
+          <div class="viz-box"><h4>系统 MTF 对比度保留率曲线</h4><svg id="l2MtfSvg" class="plot" viewBox="0 0 530 218"></svg></div>
         </div>
       </div>
     </section>
@@ -272,25 +196,26 @@
     <!-- ==================== LAB 3 ==================== -->
     <section class="lab-panel" id="lab3">
       <div class="card">
-        <h2>Lab 03 · 暗部 BLC 零截断偏差直方图 &amp; 20-bit→12-bit PWL 分段压扩</h2>
-        <p class="lead">对应 <b>附件 03 第 4 节</b> 与 <code>03_raw_unpack_blc_pwl.py</code>：直观查看黑电平扣减时若做 <code>max(0, x-B)</code> 截断如何抬高暗部均值并摧毁对称高斯分布，以及 PWL 曲线各斜率段的噪声缩放效应。</p>
-
-        <div class="ctrl-grid">
-          <div class="ctrl"><label>暗光净信号均值 <span id="l3SigVal">0.0 e⁻</span></label><input id="l3Sig" type="range" min="0" max="10" step="0.5" value="0" oninput="runLab3()"></div>
-          <div class="ctrl"><label>读出噪声 σ_r <span id="l3RnVal">3.0 DN</span></label><input id="l3Rn" type="range" min="1.0" max="8.0" step="0.5" value="3.0" oninput="runLab3()"></div>
-          <div class="ctrl"><label>PWL 拐点压缩比（高光段） <span id="l3PwlVal">1/32×</span></label><input id="l3Pwl" type="range" min="4" max="64" step="4" value="32" oninput="runLab3()"></div>
+        <h2>Lab 03 · CRA Shading、硅吸收深度 (FSI/BSI/DTI) 与热成像物理边界</h2>
+        <p class="lead">对应 <b>主文 §6–§7</b>、<b>附文 A7–A8</b> 与 <b>附件 01</b>：体验镜头主光线角度失配引起的四角偏色、光子入硅穿透深度与串扰，以及 300 K 室温热辐射为何隐身于硅带隙之外。</p>
+        <div class="concept-pills">
+          <button type="button" class="concept-pill active" data-concept="cra" onclick="Lab3.setLab3Concept('cra')">1. CRA 失配 → Color Shading</button>
+          <button type="button" class="concept-pill" data-concept="si_depth" onclick="Lab3.setLab3Concept('si_depth')">2. 硅吸收深度与 DTI 隔离</button>
+          <button type="button" class="concept-pill" data-concept="thermal_nir" onclick="Lab3.setLab3Concept('thermal_nir')">3. 室温黑体 vs 硅 1.12 eV</button>
         </div>
-
+        <div class="concept-note" id="l3ConceptNote"></div>
+        <div class="ctrl-grid">
+          <div class="ctrl"><label>镜头边缘 CRA <span id="l3LensCraVal">34°</span></label><input id="l3LensCra" type="range" min="0" max="40" step="1" value="34" oninput="Lab3.runLab3()"></div>
+          <div class="ctrl"><label>Sensor 微透镜设计 CRA <span id="l3SensCraVal">24°</span></label><input id="l3SensCra" type="range" min="0" max="40" step="1" value="24" oninput="Lab3.runLab3()"></div>
+          <div class="ctrl"><label>入射波长 λ <span id="l3LamVal">850 nm</span></label><input id="l3Lam" type="range" min="400" max="1250" step="25" value="850" oninput="Lab3.runLab3()"></div>
+          <div class="ctrl"><label>像素工艺结构</label><select id="l3SiArch" onchange="Lab3.runLab3()"><option value="fsi">FSI 前照式（金属井遮挡）</option><option value="bsi" selected>BSI 背照式（深层易串扰）</option><option value="dti">BSI + DTI 深槽隔离墙</option></select></div>
+          <div class="ctrl"><label>物体绝对温度 T <span id="l3TempVal">300 K</span></label><input id="l3Temp" type="range" min="250" max="6000" step="50" value="300" oninput="Lab3.runLab3()"></div>
+          <div class="ctrl"><label>滤镜配置</label><select id="l3Filter" onchange="Lab3.runLab3()"><option value="原装内置 IR-cut">原装彩色（内置 IR-cut）</option><option value="内置 IR-cut + 外置 IR-pass">内置 IR-cut + 外置 IR-pass（互相封杀）</option><option value="拆 IR-cut + 850nm 带通" selected>拆掉 IR-cut + 850nm 带通（纯近红外）</option></select></div>
+        </div>
         <div class="kpi-row" id="l3Kpi"></div>
         <div class="grid-2">
-          <div class="viz-box">
-            <h4>暗部 BLC 分布对照：蓝 = 保留有符号浮点 ｜ 红 = 过早 Zero-Clipping 堆出零点尖峰</h4>
-            <svg id="l3HistSvg" class="plot" viewBox="0 0 420 260"></svg>
-          </div>
-          <div class="viz-box">
-            <h4>PWL 分段线性压扩曲线（高光段压缩后解压噪声方差按斜率平方放大）</h4>
-            <svg id="l3PwlSvg" class="plot" viewBox="0 0 420 260"></svg>
-          </div>
+          <div class="viz-box"><h4>均匀白墙实拍：Luma 暗角 + Color Shading 偏色</h4><canvas id="l3CraCanvas" width="180" height="140"></canvas></div>
+          <div class="viz-box"><h4>硅截面吸收深度 &amp; 串扰剖面</h4><svg id="l3SiSvg" class="plot" viewBox="0 0 440 232"></svg></div>
         </div>
       </div>
     </section>
@@ -298,48 +223,144 @@
     <!-- ==================== LAB 4 ==================== -->
     <section class="lab-panel" id="lab4">
       <div class="card">
-        <h2>Lab 04 · Bayer 采样混叠摩尔纹、2D FFT 频谱与 DoFP 偏振求解</h2>
-        <p class="lead">对应 <b>附件 04</b> 与 <code>04_bayer_fft_moire_pol.py</code>：在径向高频靶上实时观察 RGGB 采样伪彩与双折射 OLPF 抑制效果，通过实时 2D FFT 定位 <i>L</i> / <i>C</i><sub>1</sub> / <i>C</i><sub>2</sub> 边带，并交互调节入射角验证 Brewster 角偏振态。</p>
-
-        <div class="ctrl-grid">
-          <div class="ctrl"><label>空间采样显示模式</label>
-            <select id="l4Mode" onchange="runLab4()">
-              <option value="bayer_demosaic">RGGB 采样 + 简易插值（暴露彩色摩尔纹）</option>
-              <option value="olpf_bayer">加装双折射 OLPF 后再 RGGB 采样插值</option>
-              <option value="gt">理想连续原图（无 CFA 采样损失）</option>
-              <option value="mosaic">原始单通道 RGGB 马赛克灰度图</option>
-            </select>
-          </div>
-          <div class="ctrl"><label>物体表面倾角（空气→玻璃 n₂=1.5） <span id="l4AngVal">56°</span></label><input id="l4Ang" type="range" min="0" max="85" step="1" value="56" oninput="runLab4()"></div>
-          <div class="ctrl"><label>表面方位角 AoP <span id="l4AopVal">35°</span></label><input id="l4Aop" type="range" min="-90" max="90" step="5" value="35" oninput="runLab4()"></div>
+        <h2>Lab 04 · 4T PPD 电荷转移、快门时序、DCG 与 EMVA 1288 PTC 标定台</h2>
+        <p class="lead">对应 <b>主文 §8</b>、<b>附文 A9</b> 与 <b>附件 02</b>：手把手走一遍 4T 势阱 True CDS 消灭 kTC 噪声；用 10 ms 消掉 PWM 频闪条带；利用双帧差分从受 PRNU 污染的数据中反演 K 与满阱。</p>
+        <div class="concept-pills">
+          <button type="button" class="concept-pill active" data-concept="ptc" onclick="Lab4.setLab4Concept('ptc')">1. EMVA 1288 双帧差分 PTC</button>
+          <button type="button" class="concept-pill" data-concept="ppd_cds" onclick="Lab4.setLab4Concept('ppd_cds')">2. 4T PPD 势阱与 True CDS</button>
+          <button type="button" class="concept-pill" data-concept="shutter" onclick="Lab4.setLab4Concept('shutter')">3. 卷帘 100Hz 频闪条带</button>
+          <button type="button" class="concept-pill" data-concept="dcg" onclick="Lab4.setLab4Concept('dcg')">4. DCG / LOFIC 宽动态</button>
         </div>
-
+        <div class="concept-note" id="l4ConceptNote"></div>
+        <div class="ctrl-grid">
+          <div class="ctrl"><label>真实增益 K <span id="l4KVal">0.32 DN/e⁻</span></label><input id="l4K" type="range" min="0.10" max="0.60" step="0.02" value="0.32" oninput="Lab4.runLab4()"></div>
+          <div class="ctrl"><label>读出噪声 σ_r <span id="l4RnVal">2.5 e⁻</span></label><input id="l4Rn" type="range" min="0.8" max="8.0" step="0.2" value="2.5" oninput="Lab4.runLab4()"></div>
+          <div class="ctrl"><label>满阱 FWC <span id="l4FwcVal">10000 e⁻</span></label><input id="l4Fwc" type="range" min="4000" max="15000" step="500" value="10000" oninput="Lab4.runLab4()"></div>
+          <div class="ctrl"><label>PRNU 不均匀性 <span id="l4PrnuVal">1.5%</span></label><input id="l4Prnu" type="range" min="0" max="3.0" step="0.1" value="1.5" oninput="Lab4.runLab4()"></div>
+          <div class="ctrl"><label>芯片结温 T (Arrhenius) <span id="l4TempCVal">25 °C</span></label><input id="l4TempC" type="range" min="20" max="75" step="5" value="25" oninput="Lab4.runLab4()"></div>
+          <div class="ctrl"><label>Rolling 曝光 (100Hz 灯) <span id="l4FlkExpVal">3.0 ms</span></label><input id="l4FlkExp" type="range" min="1" max="20" step="0.5" value="3.0" oninput="Lab4.runLab4()"></div>
+          <div class="ctrl"><label>转换增益架构</label><select id="l4Dcg" onchange="Lab4.runLab4()"><option value="std">标准单增益 4T</option><option value="idcg" selected>DCG 双转换增益 + LOFIC</option></select></div>
+        </div>
         <div class="kpi-row" id="l4Kpi"></div>
-        <div class="grid-2" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));">
+        <div class="grid-2">
           <div class="viz-box">
-            <h4>192×192 径向高频靶图实时重建对比</h4>
-            <canvas id="l4ZoneCanvas" width="192" height="192"></canvas>
+            <h4>4T PPD True CDS 四步消除 kTC 噪声</h4>
+            <svg id="l4CdsSvg" class="plot" viewBox="0 0 404 188"></svg>
+            <div style="margin-top:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+              <button type="button" class="btn" onclick="Lab4.setCdsStep(1)">① 积分</button>
+              <button type="button" class="btn" onclick="Lab4.setCdsStep(2)">② RST采样</button>
+              <button type="button" class="btn" onclick="Lab4.setCdsStep(3)">③ TG倒水</button>
+              <button type="button" class="btn" onclick="Lab4.setCdsStep(4)">④ CDS差分!</button>
+            </div>
           </div>
           <div class="viz-box">
-            <h4>64×64 RGGB 马赛克实时 2D FFT 频谱（中心 L · 四角 C₁ · 边中点 C₂）</h4>
-            <canvas id="l4FftCanvas" width="192" height="192"></canvas>
+            <h4>Rolling Shutter 100 Hz PWM 闪烁（调到 10ms / 20ms 看消条带！）</h4>
+            <canvas id="l4FlickerCanvas" width="200" height="140"></canvas>
           </div>
-          <div class="viz-box">
-            <h4>DoFP 偏振球反射模拟：左图 S₀ 总光强 ｜ 右图 DoLP 偏振度热力</h4>
-            <canvas id="l4PolCanvas" width="192" height="192"></canvas>
-          </div>
+        </div>
+        <div class="viz-box" style="margin-top:14px;"><h4>EMVA 1288 双对数 PTC（青=双帧差分 ｜ 红虚=单帧被 PRNU 污染）</h4><svg id="l4PtcSvg" class="plot" viewBox="0 0 760 270"></svg></div>
+      </div>
+    </section>
+
+    <!-- ==================== LAB 5 ==================== -->
+    <section class="lab-panel" id="lab5">
+      <div class="card">
+        <h2>Lab 05 · 噪声分解、曝光 vs 增益与有效分辨率（Nyquist 混叠 / OLPF）</h2>
+        <p class="lead">对应 <b>附文 A10–A13</b>：对比“短曝提增益”与“延长曝光”；推动条纹频率越过 Nyquist 观察车轮倒转混叠；验证 A12.6 弱纹理能否被可靠看见。</p>
+        <div class="concept-pills">
+          <button type="button" class="concept-pill active" data-concept="exp_gain" onclick="Lab5.setLab5Concept('exp_gain')">1. 曝光 vs 数字增益</button>
+          <button type="button" class="concept-pill" data-concept="sampling_nyq" onclick="Lab5.setLab5Concept('sampling_nyq')">2. 像元 sinc 与 Nyquist 混叠</button>
+          <button type="button" class="concept-pill" data-concept="cnr_task" onclick="Lab5.setLab5Concept('cnr_task')">3. A12.6 弱纹理 CNR 边界</button>
+        </div>
+        <div class="concept-note" id="l5ConceptNote"></div>
+        <div class="ctrl-grid">
+          <div class="ctrl"><label>基准短曝电子 μ_e <span id="l5MuVal">80 e⁻</span></label><input id="l5Mu" type="range" min="20" max="400" step="10" value="80" oninput="Lab5.runLab5()"></div>
+          <div class="ctrl"><label>增益 / 曝光倍率 <span id="l5MulVal">4.0×</span></label><input id="l5Mul" type="range" min="1" max="8" step="0.5" value="4.0" oninput="Lab5.runLab5()"></div>
+          <div class="ctrl"><label>读出噪声 σ_r <span id="l5RnVal">3.0 e⁻</span></label><input id="l5Rn" type="range" min="1" max="8" step="0.5" value="3.0" oninput="Lab5.runLab5()"></div>
+          <div class="ctrl"><label>条纹频率 / Nyquist <span id="l5FreqRatioVal">1.25× Nyq</span></label><input id="l5FreqRatio" type="range" min="0.2" max="1.8" step="0.05" value="1.25" oninput="Lab5.runLab5()"></div>
+          <div class="ctrl"><label>目标原生对比度 <span id="l5ContrastVal">20%</span></label><input id="l5Contrast" type="range" min="4" max="50" step="2" value="20" oninput="Lab5.runLab5()"></div>
+          <div class="ctrl" style="display:flex;align-items:center;"><label style="cursor:pointer;"><input id="l5Olpf" type="checkbox" onchange="Lab5.runLab5()"> 加装双折射 OLPF 抗混叠</label></div>
+        </div>
+        <div class="kpi-row" id="l5Kpi"></div>
+        <div class="grid-2">
+          <div class="viz-box"><h4>左：短曝×数字增益 ｜ 右：真实延长曝光</h4><canvas id="l5NoiseCanvas" width="220" height="150"></canvas></div>
+          <div class="viz-box"><h4>像元离散采样 vs Nyquist 折叠混叠波形</h4><svg id="l5AliasSvg" class="plot" viewBox="0 0 480 180"></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LAB 6 ==================== -->
+    <section class="lab-panel" id="lab6">
+      <div class="card">
+        <h2>Lab 06 · RAW 内存解码事故、MIPI 位打包、BLC 零截断与 PWL 压扩</h2>
+        <p class="lead">对应 <b>附件 03 全篇</b>：亲手触发 MSB 错移、字节序反转与 Stride 行错裂事故；逐 bit 组装 MIPI RAW10；揭示 BLC 过早零截断堆出的零点尖峰。</p>
+        <div class="concept-pills">
+          <button type="button" class="concept-pill active" data-concept="decode_trap" onclick="Lab6.setLab6Concept('decode_trap')">1. 对齐/字节序/Stride 事故</button>
+          <button type="button" class="concept-pill" data-concept="mipi" onclick="Lab6.setLab6Concept('mipi')">2. MIPI RAW10 位打包</button>
+          <button type="button" class="concept-pill" data-concept="blc_pwl" onclick="Lab6.setLab6Concept('blc_pwl')">3. BLC 零截断 &amp; PWL</button>
+          <button type="button" class="concept-pill" data-concept="dpc" onclick="Lab6.setLab6Concept('dpc')">4. 同色 2 步长 DPC</button>
+        </div>
+        <div class="concept-note" id="l6ConceptNote"></div>
+        <div class="ctrl-grid">
+          <div class="ctrl"><label>二进制解码事故模拟</label><select id="l6Trap" onchange="Lab6.runLab6()"><option value="ok">✓ 正确对齐与 Stride</option><option value="msb_wrong">✗ LSB 错当 MSB 右移 6 位 (暗 64×)</option><option value="endian">✗ 大小端字节序颠倒 (花屏锯齿)</option><option value="stride" selected>✗ 漏跳 Stride 行尾填充 (斜向错裂!)</option></select></div>
+          <div class="ctrl"><label>暗光净信号均值 <span id="l6SigVal">0.0 e⁻</span></label><input id="l6Sig" type="range" min="0" max="10" step="0.5" value="0" oninput="Lab6.runLab6()"></div>
+          <div class="ctrl"><label>读出噪声 σ_r <span id="l6RnVal">3.0 DN</span></label><input id="l6Rn" type="range" min="1" max="8" step="0.5" value="3.0" oninput="Lab6.runLab6()"></div>
+          <div class="ctrl"><label>PWL 高光压缩比 <span id="l6PwlVal">1/32×</span></label><input id="l6Pwl" type="range" min="4" max="64" step="4" value="32" oninput="Lab6.runLab6()"></div>
+          <div class="ctrl"><label>坏点修复邻域</label><select id="l6DpcMode" onchange="Lab6.runLab6()"><option value="same" selected>✓ 同色 2 步长邻域 (保锐边)</option><option value="cross">✗ 异色 3×3 邻域 (误杀边缘)</option></select></div>
+          <div class="ctrl"><label>MIPI P0–P3 (0..1023)</label><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;"><input class="mipi-num" id="l6P0" type="number" min="0" max="1023" value="515" oninput="Lab6.runLab6()"><input class="mipi-num" id="l6P1" type="number" min="0" max="1023" value="261" oninput="Lab6.runLab6()"><input class="mipi-num" id="l6P2" type="number" min="0" max="1023" value="774" oninput="Lab6.runLab6()"><input class="mipi-num" id="l6P3" type="number" min="0" max="1023" value="1023" oninput="Lab6.runLab6()"></div></div>
+        </div>
+        <div class="kpi-row" id="l6MipiOut"></div>
+        <div class="kpi-row" id="l6Kpi"></div>
+        <div class="grid-3">
+          <div class="viz-box"><h4>RAW 二进制解码画面预览</h4><canvas id="l6DecodeCanvas" width="140" height="140"></canvas></div>
+          <div class="viz-box"><h4>BLC 有符号 vs 零截断直方图</h4><svg id="l6HistSvg" class="plot" viewBox="0 0 400 190"></svg></div>
+          <div class="viz-box"><h4>20→12 bit PWL 压扩曲线</h4><svg id="l6PwlSvg" class="plot" viewBox="0 0 400 190"></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LAB 7 ==================== -->
+    <section class="lab-panel" id="lab7">
+      <div class="card">
+        <h2>Lab 07 · Bayer 相位、2D FFT 频谱混叠、Quad/RYYB 与 DoFP 偏振</h2>
+        <p class="lead">对应 <b>附件 04 全篇</b>：切换奇数裁剪看颜色崩坏；用实时 2D FFT 定位 <i>L</i> / <i>C</i><sub>1</sub> / <i>C</i><sub>2</sub> 边带；对比 RYYB 高条件数彩噪；旋转倾角验证 Brewster 角 DoFP 偏振。</p>
+        <div class="concept-pills">
+          <button type="button" class="concept-pill active" data-concept="fft_moire" onclick="Lab7.setLab7Concept('fft_moire')">1. 2D FFT 频谱与摩尔纹</button>
+          <button type="button" class="concept-pill" data-concept="cfa_phase" onclick="Lab7.setLab7Concept('cfa_phase')">2. 奇偶裁剪相位陷阱</button>
+          <button type="button" class="concept-pill" data-concept="quad_ryyb" onclick="Lab7.setLab7Concept('quad_ryyb')">3. Quad/RYYB 彩噪代价</button>
+          <button type="button" class="concept-pill" data-concept="dofp" onclick="Lab7.setLab7Concept('dofp')">4. DoFP 偏振球与 Brewster</button>
+        </div>
+        <div class="concept-note" id="l7ConceptNote"></div>
+        <div class="ctrl-grid">
+          <div class="ctrl"><label>空间采样显示模式</label><select id="l7Mode" onchange="Lab7.runLab7()"><option value="bayer_demosaic">RGGB 采样插值（暴露摩尔纹）</option><option value="olpf_bayer">加装 OLPF 后再 RGGB 插值</option><option value="gt">理想连续原图</option><option value="mosaic">原始单通道马赛克灰度</option></select></div>
+          <div class="ctrl"><label>ROI 奇偶偏移 / 相位错配</label><select id="l7CfaShift" onchange="Lab7.runLab7()"><option value="ok">✓ 偶数对齐 (RGGB)</option><option value="x1">✗ 错移 1 列 (GRBG → 全局偏色)</option><option value="y1">✗ 错移 1 行 (GBRG → 伪纹)</option><option value="xy1">✗ 斜移 (1,1) (BGGR → 红蓝互换)</option></select></div>
+          <div class="ctrl"><label>特种 CFA 暗光噪点对比</label><select id="l7CfaType" onchange="Lab7.runLab7()"><option value="rggb">标准 RGGB（低条件数 CCM）</option><option value="quad_bin">Quad Bayer 4合1 Binning（低噪）</option><option value="ryyb">RYYB（多进光但 CCM 放大暗部彩噪!）</option></select></div>
+          <div class="ctrl"><label>表面倾角 (Brewster=56.3°) <span id="l7AngVal">56°</span></label><input id="l7Ang" type="range" min="0" max="85" step="1" value="56" oninput="Lab7.runLab7()"></div>
+          <div class="ctrl"><label>表面方位角 AoP <span id="l7AopVal">35°</span></label><input id="l7Aop" type="range" min="-90" max="90" step="5" value="35" oninput="Lab7.runLab7()"></div>
+        </div>
+        <div class="kpi-row" id="l7Kpi"></div>
+        <div class="grid-3">
+          <div class="viz-box"><h4>192×192 辐射靶采样重建对比</h4><canvas id="l7ZoneCanvas" width="192" height="192"></canvas></div>
+          <div class="viz-box"><h4>64×64 RGGB 实时 2D FFT 频谱</h4><canvas id="l7FftCanvas" width="192" height="192"></canvas></div>
+          <div class="viz-box"><h4>DoFP 偏振球 / RYYB 彩噪对比</h4><canvas id="l7PolCanvas" width="192" height="192"></canvas></div>
         </div>
       </div>
     </section>
   </main>
 
+  <script src="./js/stage1_sim_core.js"></script>
+  <script src="./js/labs_part1.js"></script>
+  <script src="./js/labs_part2.js"></script>
   <script>
     const LAB_DOCS = {
       lab0: "reader.html?doc=app#models",
-      lab1: "reader.html?doc=app#experiments",
-      lab2: "reader.html?doc=att02#emva1288-ptc",
-      lab3: "reader.html?doc=att03#blc-ob",
-      lab4: "reader.html?doc=att04#bayer-modulation"
+      lab1: "reader.html?doc=app#sources",
+      lab2: "reader.html?doc=app#radiometry",
+      lab3: "reader.html?doc=app#filters",
+      lab4: "reader.html?doc=att02#emva1288-ptc",
+      lab5: "reader.html?doc=app#resolution",
+      lab6: "reader.html?doc=att03#blc-ob",
+      lab7: "reader.html?doc=att04#bayer-modulation"
     };
 
     function initTheme() {
@@ -354,998 +375,32 @@
       document.getElementById("themeBtn").textContent = cur === "dark" ? "☀️ 浅色" : "🌙 深色";
     }
 
-    function selectLab(id) {
+    function selectLab(id, concept) {
       if (!LAB_DOCS[id]) id = "lab0";
-      document.querySelectorAll(".lab-tabs .lab-tab").forEach(b => b.classList.toggle("active", b.dataset.lab === id));
-      document.querySelectorAll(".lab-panel").forEach(p => p.classList.toggle("active", p.id === id));
+      document.querySelectorAll(".lab-tabs .lab-tab").forEach((b) => b.classList.toggle("active", b.dataset.lab === id));
+      document.querySelectorAll(".lab-panel").forEach((p) => p.classList.toggle("active", p.id === id));
       document.getElementById("docJumpBtn").href = LAB_DOCS[id];
-      history.replaceState(null, "", "#" + id);
-      if (id === "lab0") { runLab0Optics(); selectModelTab(currentModelTab); }
-      if (id === "lab1") runLab1();
-      if (id === "lab2") runLab2();
-      if (id === "lab3") runLab3();
-      if (id === "lab4") runLab4();
-    }
-
-    /* Deterministic lightweight PRNG + Gaussian helper */
-    function mulberry32(a) {
-      return function() {
-        let t = a += 0x6D2B79F5;
-        t = Math.imul(t ^ t >>> 15, t | 1);
-        t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-        return ((t ^ t >>> 14) >>> 0) / 4294967296;
-      };
-    }
-    function randn(rng) {
-      const u1 = Math.max(1e-9, rng());
-      const u2 = rng();
-      return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
-    }
-    function poissonApprox(lam, rng) {
-      if (lam <= 0) return 0;
-      if (lam > 30) return Math.max(0, Math.round(lam + Math.sqrt(lam) * randn(rng)));
-      let L = Math.exp(-lam), k = 0, p = 1;
-      do { k++; p *= rng(); } while (p > L);
-      return k - 1;
-    }
-    const sinc = x => Math.abs(x) < 1e-9 ? 1.0 : Math.sin(Math.PI * x) / (Math.PI * x);
-
-    /* ==================== LAB 1 ==================== */
-    function runLab1() {
-      const mu = Number(document.getElementById("l1Mu").value);
-      const mul = Number(document.getElementById("l1Mul").value);
-      const rn = Number(document.getElementById("l1Rn").value);
-      const fnum = Number(document.getElementById("l1Fnum").value);
-      const motUm = Number(document.getElementById("l1Mot").value);
-      const expMs = Number(document.getElementById("l1Exp").value);
-
-      document.getElementById("l1MuVal").textContent = `${mu} e⁻`;
-      document.getElementById("l1MulVal").textContent = `${mul.toFixed(1)}×`;
-      document.getElementById("l1RnVal").textContent = `${rn.toFixed(1)} e⁻`;
-      document.getElementById("l1FnumVal").textContent = `f/${fnum.toFixed(1)}`;
-      document.getElementById("l1MotVal").textContent = `${motUm.toFixed(1)} μm`;
-      document.getElementById("l1ExpVal").textContent = `${expMs.toFixed(1)} ms`;
-
-      const snrShort = mu / Math.sqrt(mu + rn * rn);
-      const muLong = mu * mul;
-      const snrLong = muLong / Math.sqrt(muLong + rn * rn);
-      const airy = 2.44 * 0.55 * fnum;
-
-      document.getElementById("l1Kpi").innerHTML = `
-        <div class="kpi">短曝 + ${mul}×数字增益 SNR: <b>${snrShort.toFixed(1)}</b></div>
-        <div class="kpi">真 ${mul}×延长曝光 (${muLong.toFixed(0)} e⁻) SNR: <b>${snrLong.toFixed(1)}</b></div>
-        <div class="kpi">550 nm Airy 斑直径: <b>${airy.toFixed(2)} μm</b></div>`;
-
-      // Render Side-by-Side Noise Canvas
-      const c1 = document.getElementById("l1NoiseCanvas"), ctx1 = c1.getContext("2d");
-      const img1 = ctx1.createImageData(220, 160);
-      const rng = mulberry32(42);
-      const dispScale = 160 / Math.max(muLong * 1.25, 1);
-      for (let y = 0; y < 160; y++) {
-        for (let x = 0; x < 220; x++) {
-          const idx = (y * 220 + x) * 4;
-          if (Math.abs(x - 110) < 1) {
-            img1.data[idx] = 99; img1.data[idx+1] = 102; img1.data[idx+2] = 241; img1.data[idx+3] = 255; continue;
-          }
-          // Weak 12% sine detail pattern
-          const mod = 1 + 0.12 * Math.sin(0.28 * x + 0.14 * y);
-          let val;
-          if (x < 110) {
-            const e = poissonApprox(mu * mod, rng) + rn * randn(rng);
-            val = e * mul * dispScale;
-          } else {
-            const e = poissonApprox(muLong * mod, rng) + rn * randn(rng);
-            val = e * dispScale;
-          }
-          const u = Math.max(0, Math.min(255, Math.round(val)));
-          img1.data[idx] = u; img1.data[idx+1] = u; img1.data[idx+2] = u; img1.data[idx+3] = 255;
-        }
+      history.replaceState(null, "", "#" + id + (concept ? ":" + concept : ""));
+      if (id === "lab0") {
+        if (concept && ["wave_int", "pol", "quantum", "semi", "geo"].includes(concept)) Lab0.selectModelTab(concept);
+        else { Lab0.selectModelTab("geo"); if (concept) Lab0.setOpticsConcept(concept); else Lab0.runLab0Optics(); }
       }
-      ctx1.putImageData(img1, 0, 0);
-
-      // Render Rolling Shutter Flicker Canvas (100 Hz light, row read time = 62.5 us -> 160 rows = 10 ms)
-      const c2 = document.getElementById("l1FlickerCanvas"), ctx2 = c2.getContext("2d");
-      const img2 = ctx2.createImageData(220, 160);
-      const tRow = 62.5e-6, tExp = expMs * 1e-3, omega = 2 * Math.PI * 100;
-      for (let y = 0; y < 160; y++) {
-        const ts = y * tRow;
-        const avg = 1 + 0.55 * (Math.cos(omega * ts) - Math.cos(omega * (ts + tExp))) / (omega * tExp);
-        const u = Math.max(0, Math.min(255, Math.round(avg * 170)));
-        for (let x = 0; x < 220; x++) {
-          const idx = (y * 220 + x) * 4;
-          img2.data[idx] = u; img2.data[idx+1] = u; img2.data[idx+2] = Math.min(255, u + 10); img2.data[idx+3] = 255;
-        }
-      }
-      ctx2.putImageData(img2, 0, 0);
-
-      // Render Cascaded MTF SVG
-      const svg = document.getElementById("l1MtfSvg");
-      const px0 = 55, py0 = 20, pw = 675, ph = 185, maxNu = 250;
-      const nyq = 1 / (2 * 0.00345);
-      const ptsDiff = [], ptsPix = [], ptsMot = [], ptsTot = [];
-      const nuC = 1 / (0.00055 * fnum);
-      for (let i = 0; i <= 120; i++) {
-        const nu = (i / 120) * maxNu;
-        const r = Math.min(1, nu / nuC);
-        const mDiff = nu >= nuC ? 0 : (2 / Math.PI) * (Math.acos(r) - r * Math.sqrt(1 - r * r));
-        const mPix = Math.abs(sinc(0.00345 * nu));
-        const mMot = motUm > 0 ? Math.abs(sinc(motUm * 1e-3 * nu)) : 1.0;
-        const mTot = mDiff * mPix * mMot;
-        const xp = (px0 + (nu / maxNu) * pw).toFixed(1);
-        ptsDiff.push(`${xp},${(py0 + ph * (1 - mDiff)).toFixed(1)}`);
-        ptsPix.push(`${xp},${(py0 + ph * (1 - mPix)).toFixed(1)}`);
-        ptsMot.push(`${xp},${(py0 + ph * (1 - mMot)).toFixed(1)}`);
-        ptsTot.push(`${xp},${(py0 + ph * (1 - mTot)).toFixed(1)}`);
-      }
-      const xNyq = (px0 + (nyq / maxNu) * pw).toFixed(1);
-      svg.innerHTML = `
-        <rect x="${px0}" y="${py0}" width="${pw}" height="${ph}" fill="none" stroke="#94a3b8"/>
-        <line x1="${xNyq}" y1="${py0}" x2="${xNyq}" y2="${py0+ph}" stroke="#ef4444" stroke-dasharray="5 4" stroke-width="1.5"/>
-        <text x="${Number(xNyq)+5}" y="${py0+15}" font-size="11" fill="#ef4444" font-weight="700">Nyquist ~145 lp/mm</text>
-        <polyline fill="none" stroke="#6366f1" stroke-width="1.8" points="${ptsDiff.join(" ")}"/>
-        <polyline fill="none" stroke="#06b6d4" stroke-width="1.8" points="${ptsPix.join(" ")}"/>
-        <polyline fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 3" points="${ptsMot.join(" ")}"/>
-        <polyline fill="none" stroke="#0f172a" stroke-width="2.8" points="${ptsTot.join(" ")}"/>
-        <text x="${px0+pw/2}" y="${py0+ph+24}" text-anchor="middle" font-size="11.5" fill="#334155">空间频率 (lp/mm) ｜ 紫=衍射 · 青=像元sinc · 橙=运动 · 黑=总MTF</text>
-        <text x="${px0-8}" y="${py0+10}" text-anchor="end" font-size="10.5" fill="#475569">1.0</text>
-        <text x="${px0-8}" y="${py0+ph}" text-anchor="end" font-size="10.5" fill="#475569">0.0</text>`;
-    }
-
-    /* ==================== LAB 2 ==================== */
-    function runLab2() {
-      const kTrue = Number(document.getElementById("l2K").value);
-      const rnTrue = Number(document.getElementById("l2Rn").value);
-      const fwc = Number(document.getElementById("l2Fwc").value);
-      const prnu = Number(document.getElementById("l2Prnu").value) / 100;
-
-      document.getElementById("l2KVal").textContent = `${kTrue.toFixed(2)} DN/e⁻`;
-      document.getElementById("l2RnVal").textContent = `${rnTrue.toFixed(1)} e⁻`;
-      document.getElementById("l2FwcVal").textContent = `${fwc} e⁻`;
-      document.getElementById("l2PrnuVal").textContent = `${(prnu*100).toFixed(1)}%`;
-
-      const rng = mulberry32(2026);
-      const nPix = 2500;
-      const prnuMap = Array.from({length: nPix}, () => 1 + prnu * randn(rng));
-      const levels = [];
-      for (let i = 0; i < 24; i++) levels.push(Math.pow(10, 0.7 + (i / 23) * (Math.log10(fwc * 1.2) - 0.7)));
-
-      const mus = [], sigDiff = [], sigSingle = [];
-      for (const muE of levels) {
-        let sumA = 0, sumB = 0, sumSqA = 0, sumDiff = 0, sumDiffSq = 0;
-        for (let i = 0; i < nPix; i++) {
-          const lam = muE * prnuMap[i];
-          const ea = Math.min(fwc, poissonApprox(lam, rng));
-          const eb = Math.min(fwc, poissonApprox(lam, rng));
-          const a = kTrue * (ea + rnTrue * randn(rng));
-          const b = kTrue * (eb + rnTrue * randn(rng));
-          sumA += a; sumB += b; sumSqA += a * a;
-          const d = a - b; sumDiff += d; sumDiffSq += d * d;
-        }
-        const m = 0.5 * (sumA + sumB) / nPix;
-        const mA = sumA / nPix;
-        const vSingle = Math.max(1e-6, sumSqA / nPix - mA * mA);
-        const vDiff = Math.max(1e-6, 0.5 * (sumDiffSq / nPix - (sumDiff / nPix) ** 2));
-        mus.push(Math.max(1.0, m));
-        sigSingle.push(Math.sqrt(vSingle));
-        sigDiff.push(Math.sqrt(vDiff));
-      }
-
-      // Find peak diff variance and linear fit [5%..70%]
-      let peakIdx = 0;
-      for (let i = 1; i < sigDiff.length; i++) if (sigDiff[i] > sigDiff[peakIdx]) peakIdx = i;
-      const satDn = mus[peakIdx];
-      let sx = 0, sy = 0, sxx = 0, sxy = 0, cnt = 0;
-      for (let i = 0; i <= peakIdx; i++) {
-        if (mus[i] >= 0.05 * satDn && mus[i] <= 0.70 * satDn) {
-          const x = mus[i], y = sigDiff[i] ** 2;
-          sx += x; sy += y; sxx += x * x; sxy += x * y; cnt++;
-        }
-      }
-      const kRec = cnt >= 2 ? (cnt * sxy - sx * sy) / Math.max(1e-9, cnt * sxx - sx * sx) : kTrue;
-      const rnDnRec = sigDiff[0];
-      const rnERec = rnDnRec / Math.max(kRec, 1e-6);
-      const satERec = satDn / Math.max(kRec, 1e-6);
-      const drDb = 20 * Math.log10(Math.max(1, satERec / Math.max(0.1, rnERec)));
-
-      document.getElementById("l2Kpi").innerHTML = `
-        <div class="kpi">反演系统增益 K: <b>${kRec.toFixed(3)}</b> (真值 ${kTrue.toFixed(2)})</div>
-        <div class="kpi">反演读出噪声 σ_r: <b>${rnERec.toFixed(2)} e⁻</b> (真值 ${rnTrue.toFixed(1)})</div>
-        <div class="kpi">反演饱和容量: <b>${satERec.toFixed(0)} e⁻</b> (真值 ${fwc})</div>
-        <div class="kpi">动态范围 DR: <b>${drDb.toFixed(1)} dB</b></div>`;
-
-      const svg = document.getElementById("l2PtcSvg");
-      const px0 = 64, py0 = 20, pw = 680, ph = 250;
-      const lxMin = 0, lxMax = 4.0, lyMin = -0.5, lyMax = 2.6;
-      const mapX = lx => px0 + ((lx - lxMin) / (lxMax - lxMin)) * pw;
-      const mapY = ly => py0 + ph - ((ly - lyMin) / (lyMax - lyMin)) * ph;
-
-      const ptsD = mus.map((m, i) => `${mapX(Math.log10(m)).toFixed(1)},${mapY(Math.log10(sigDiff[i])).toFixed(1)}`);
-      const ptsS = mus.map((m, i) => `${mapX(Math.log10(m)).toFixed(1)},${mapY(Math.log10(sigSingle[i])).toFixed(1)}`);
-      svg.innerHTML = `
-        <rect x="${px0}" y="${py0}" width="${pw}" height="${ph}" fill="none" stroke="#94a3b8"/>
-        <polyline fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 4" points="${ptsS.join(" ")}"/>
-        <polyline fill="none" stroke="#06b6d4" stroke-width="2.6" points="${ptsD.join(" ")}"/>
-        ${mus.map((m, i) => `<circle cx="${mapX(Math.log10(m)).toFixed(1)}" cy="${mapY(Math.log10(sigDiff[i])).toFixed(1)}" r="3.2" fill="#0f172a"/>`).join("")}
-        <text x="${px0+pw/2}" y="${py0+ph+28}" text-anchor="middle" font-size="12" fill="#334155">log₁₀(净均值信号 μ_DN) ｜ 纵轴: log₁₀(噪声标准差 σ_DN)</text>`;
-    }
-
-    /* ==================== LAB 3 ==================== */
-    function runLab3() {
-      const sig = Number(document.getElementById("l3Sig").value);
-      const rn = Number(document.getElementById("l3Rn").value);
-      const ratio = Number(document.getElementById("l3Pwl").value);
-      document.getElementById("l3SigVal").textContent = `${sig.toFixed(1)} e⁻`;
-      document.getElementById("l3RnVal").textContent = `${rn.toFixed(1)} DN`;
-      document.getElementById("l3PwlVal").textContent = `1/${ratio}×`;
-
-      const rng = mulberry32(99);
-      const N = 12000;
-      const bins = 41; // [-20 .. +20]
-      const hSigned = new Array(bins).fill(0);
-      const hClip = new Array(bins).fill(0);
-      let sumS = 0, sumC = 0;
-      for (let i = 0; i < N; i++) {
-        const val = Math.round(sig + rn * randn(rng));
-        const valClip = Math.max(0, val);
-        sumS += val; sumC += valClip;
-        const b1 = Math.max(0, Math.min(bins - 1, val + 20));
-        const b2 = Math.max(0, Math.min(bins - 1, valClip + 20));
-        hSigned[b1]++; hClip[b2]++;
-      }
-      const meanS = sumS / N, meanC = sumC / N;
-      document.getElementById("l3Kpi").innerHTML = `
-        <div class="kpi">真实期望均值: <b>${sig.toFixed(2)} DN</b></div>
-        <div class="kpi">保留有符号 BLC 实测均值: <b>${meanS.toFixed(2)} DN</b> (无偏!)</div>
-        <div class="kpi">Zero-Clipping 截断均值: <b style="color:#ef4444;">+${meanC.toFixed(2)} DN (偏高 ${(meanC-meanS).toFixed(2)} DN!)</b></div>
-        <div class="kpi">高光段 PWL 反压扩噪声方差放大: <b>${(ratio*ratio)}×</b></div>`;
-
-      const hSvg = document.getElementById("l3HistSvg");
-      const maxH = Math.max(...hSigned, ...hClip, 1);
-      const bw = 350 / bins;
-      let bars = "";
-      for (let b = 0; b < bins; b++) {
-        const x = 35 + b * bw;
-        const hs = (hSigned[b] / maxH) * 185;
-        const hc = (hClip[b] / maxH) * 185;
-        bars += `<rect x="${x.toFixed(1)}" y="${(210-hs).toFixed(1)}" width="${(bw*0.8).toFixed(1)}" height="${hs.toFixed(1)}" fill="#3b82f6" opacity="0.55"/>`;
-        bars += `<rect x="${(x+bw*0.2).toFixed(1)}" y="${(210-hc).toFixed(1)}" width="${(bw*0.6).toFixed(1)}" height="${hc.toFixed(1)}" fill="#ef4444" opacity="0.55"/>`;
-      }
-      const xZero = 35 + 20 * bw;
-      hSvg.innerHTML = `<rect x="35" y="18" width="350" height="192" fill="none" stroke="#94a3b8"/>
-        <line x1="${xZero.toFixed(1)}" y1="18" x2="${xZero.toFixed(1)}" y2="210" stroke="#0f172a" stroke-dasharray="4 3"/>
-        ${bars}
-        <text x="${xZero.toFixed(1)}" y="228" text-anchor="middle" font-size="11" fill="#0f172a">0 DN (黑电平扣清后)</text>`;
-
-      // PWL curve SVG
-      const pSvg = document.getElementById("l3PwlSvg");
-      const k1 = 1024;
-      const y1 = 1024;
-      const k2 = 16384;
-      const y2 = 1024 + (k2 - k1) / 4;
-      const kMax = k2 + (4095 - y2) * ratio;
-      const pts = [[0,0],[k1,y1],[k2,y2],[kMax,4095]].map(([lx, cy]) =>
-        `${(45 + (lx / kMax) * 340).toFixed(1)},${(210 - (cy / 4095) * 185).toFixed(1)}`
-      );
-      pSvg.innerHTML = `<rect x="45" y="18" width="340" height="192" fill="none" stroke="#94a3b8"/>
-        <polyline fill="none" stroke="#8b5cf6" stroke-width="2.8" points="${pts.join(" ")}"/>
-        <text x="215" y="232" text-anchor="middle" font-size="11" fill="#334155">线性光子域 (0 ~ ${Math.round(kMax).toLocaleString()}) → 12-bit PWL (0~4095)</text>`;
-    }
-
-    /* ==================== LAB 4 ==================== */
-    function fft1D(re, im, invert = false) {
-      const n = re.length;
-      for (let i = 1, j = 0; i < n; i++) {
-        let bit = n >> 1;
-        for (; j & bit; bit >>= 1) j ^= bit;
-        j ^= bit;
-        if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; }
-      }
-      for (let len = 2; len <= n; len <<= 1) {
-        const ang = 2 * Math.PI / len * (invert ? 1 : -1);
-        const wlenRe = Math.cos(ang), wlenIm = Math.sin(ang);
-        for (let i = 0; i < n; i += len) {
-          let wRe = 1, wIm = 0;
-          for (let j = 0; j < len / 2; j++) {
-            const uRe = re[i + j], uIm = im[i + j];
-            const vRe = re[i + j + len / 2] * wRe - im[i + j + len / 2] * wIm;
-            const vIm = re[i + j + len / 2] * wIm + im[i + j + len / 2] * wRe;
-            re[i + j] = uRe + vRe; im[i + j] = uIm + vIm;
-            re[i + j + len / 2] = uRe - vRe; im[i + j + len / 2] = uIm - vIm;
-            const nextW = wRe * wlenRe - wIm * wlenIm;
-            wIm = wRe * wlenIm + wIm * wlenRe;
-            wRe = nextW;
-          }
-        }
-      }
-    }
-
-    function runLab4() {
-      const mode = document.getElementById("l4Mode").value;
-      const angDeg = Number(document.getElementById("l4Ang").value);
-      const aopDeg = Number(document.getElementById("l4Aop").value);
-      document.getElementById("l4AngVal").textContent = `${angDeg}°`;
-      document.getElementById("l4AopVal").textContent = `${aopDeg}°`;
-
-      // Zone Plate 192x192
-      const S = 192;
-      const gtR = new Float32Array(S * S), gtG = new Float32Array(S * S), gtB = new Float32Array(S * S);
-      const scale = S * 0.25;
-      const evalZP = (xx, yy) => 0.5 + 0.45 * Math.cos(Math.PI * scale * (xx * xx + yy * yy));
-      for (let y = 0; y < S; y++) {
-        const ny = (y / (S - 1)) * 2 - 1;
-        for (let x = 0; x < S; x++) {
-          const nx = (x / (S - 1)) * 2 - 1;
-          let lum;
-          if (mode === "olpf_bayer") {
-            // 4-point birefringent OLPF split by delta = 1 px
-            const dx = 1 / (S - 1), dy = 1 / (S - 1);
-            lum = 0.25 * (evalZP(nx - dx, ny - dy) + evalZP(nx + dx, ny - dy) + evalZP(nx - dx, ny + dy) + evalZP(nx + dx, ny + dy));
-          } else {
-            lum = evalZP(nx, ny);
-          }
-          const idx = y * S + x;
-          gtR[idx] = lum * 1.0; gtG[idx] = lum * 0.92; gtB[idx] = lum * 0.80;
-        }
-      }
-
-      // Sample RGGB mosaic
-      const mosaic = new Float32Array(S * S);
-      for (let y = 0; y < S; y++) {
-        for (let x = 0; x < S; x++) {
-          const idx = y * S + x;
-          const rp = y & 1, cp = x & 1;
-          if (rp === 0 && cp === 0) mosaic[idx] = gtR[idx];
-          else if (rp === 1 && cp === 1) mosaic[idx] = gtB[idx];
-          else mosaic[idx] = gtG[idx];
-        }
-      }
-
-      // Draw Zone Plate Canvas
-      const zc = document.getElementById("l4ZoneCanvas"), zctx = zc.getContext("2d");
-      const zImg = zctx.createImageData(S, S);
-      for (let y = 0; y < S; y++) {
-        for (let x = 0; x < S; x++) {
-          const idx = y * S + x, p = idx * 4;
-          let r, g, b;
-          if (mode === "gt") {
-            r = gtR[idx]; g = gtG[idx]; b = gtB[idx];
-          } else if (mode === "mosaic") {
-            r = g = b = mosaic[idx];
-          } else {
-            // Simple nearest/bilinear RGGB demosaic intentionally exposing Moire vs OLPF suppression
-            const x0 = Math.max(0, x - 1), x1 = Math.min(S - 1, x + 1);
-            const y0 = Math.max(0, y - 1), y1 = Math.min(S - 1, y + 1);
-            const rp = y & 1, cp = x & 1;
-            if (rp === 0 && cp === 0) {
-              r = mosaic[idx];
-              g = 0.25 * (mosaic[y*S+x0] + mosaic[y*S+x1] + mosaic[y0*S+x] + mosaic[y1*S+x]);
-              b = 0.25 * (mosaic[y0*S+x0] + mosaic[y0*S+x1] + mosaic[y1*S+x0] + mosaic[y1*S+x1]);
-            } else if (rp === 1 && cp === 1) {
-              b = mosaic[idx];
-              g = 0.25 * (mosaic[y*S+x0] + mosaic[y*S+x1] + mosaic[y0*S+x] + mosaic[y1*S+x]);
-              r = 0.25 * (mosaic[y0*S+x0] + mosaic[y0*S+x1] + mosaic[y1*S+x0] + mosaic[y1*S+x1]);
-            } else if (rp === 0 && cp === 1) {
-              g = mosaic[idx];
-              r = 0.5 * (mosaic[y*S+x0] + mosaic[y*S+x1]);
-              b = 0.5 * (mosaic[y0*S+x] + mosaic[y1*S+x]);
-            } else {
-              g = mosaic[idx];
-              b = 0.5 * (mosaic[y*S+x0] + mosaic[y*S+x1]);
-              r = 0.5 * (mosaic[y0*S+x] + mosaic[y1*S+x]);
-            }
-          }
-          zImg.data[p] = Math.max(0, Math.min(255, Math.round(r * 255)));
-          zImg.data[p+1] = Math.max(0, Math.min(255, Math.round(g * 255)));
-          zImg.data[p+2] = Math.max(0, Math.min(255, Math.round(b * 255)));
-          zImg.data[p+3] = 255;
-        }
-      }
-      zctx.putImageData(zImg, 0, 0);
-
-      // Compute 64x64 2D FFT of center 64x64 mosaic patch (or whole downsampled)
-      const F = 64;
-      const reGrid = Array.from({length: F}, () => new Float64Array(F));
-      const imGrid = Array.from({length: F}, () => new Float64Array(F));
-      const off = (S - F) >> 1;
-      let meanM = 0;
-      for (let y = 0; y < F; y++) for (let x = 0; x < F; x++) meanM += mosaic[(y * 2 + 32) * S + (x * 2 + 32)]; // Wait: step 1 preserves Nyquist!
-      // Use central crop step=1 for exact Bayer modulation frequencies
-      meanM = 0;
-      for (let y = 0; y < F; y++) for (let x = 0; x < F; x++) meanM += mosaic[(y + off) * S + (x + off)];
-      meanM /= (F * F);
-      for (let y = 0; y < F; y++) {
-        const wy = 0.5 * (1 - Math.cos(2 * Math.PI * y / (F - 1)));
-        for (let x = 0; x < F; x++) {
-          const wx = 0.5 * (1 - Math.cos(2 * Math.PI * x / (F - 1)));
-          reGrid[y][x] = (mosaic[(y + off) * S + (x + off)] - meanM) * wx * wy;
-        }
-        fft1D(reGrid[y], imGrid[y]);
-      }
-      for (let x = 0; x < F; x++) {
-        const colRe = new Float64Array(F), colIm = new Float64Array(F);
-        for (let y = 0; y < F; y++) { colRe[y] = reGrid[y][x]; colIm[y] = imGrid[y][x]; }
-        fft1D(colRe, colIm);
-        for (let y = 0; y < F; y++) { reGrid[y][x] = colRe[y]; imGrid[y][x] = colIm[y]; }
-      }
-      const magDb = new Float32Array(F * F);
-      let maxMag = 1e-9;
-      for (let y = 0; y < F; y++) for (let x = 0; x < F; x++) {
-        const m = Math.hypot(reGrid[y][x], imGrid[y][x]);
-        if (m > maxMag) maxMag = m;
-      }
-      const fc = document.getElementById("l4FftCanvas"), fctx = fc.getContext("2d");
-      const fImg = fctx.createImageData(192, 192);
-      for (let sy = 0; sy < 192; sy++) {
-        const fy = ((Math.floor(sy / 3) + F / 2) % F);
-        for (let sx = 0; sx < 192; sx++) {
-          const fx = ((Math.floor(sx / 3) + F / 2) % F);
-          const db = 20 * Math.log10(Math.hypot(reGrid[fy][fx], imGrid[fy][fx]) / maxMag + 1e-5);
-          const v = Math.max(0, Math.min(1, (db + 55) / 55));
-          const p = (sy * 192 + sx) * 4;
-          fImg.data[p] = Math.round(255 * Math.pow(v, 0.7));
-          fImg.data[p+1] = Math.round(255 * Math.pow(v, 1.8));
-          fImg.data[p+2] = Math.round(255 * Math.sin(v * Math.PI * 0.8));
-          fImg.data[p+3] = 255;
-        }
-      }
-      fctx.putImageData(fImg, 0, 0);
-      fctx.fillStyle = "#38bdf8"; fctx.font = "bold 11px sans-serif";
-      fctx.fillText("L(0,0)", 82, 100);
-      fctx.fillStyle = "#4ade80"; fctx.fillText("C1", 6, 14); fctx.fillText("C1", 172, 14);
-      fctx.fillStyle = "#facc15"; fctx.fillText("C2", 88, 14); fctx.fillText("C2", 6, 100);
-
-      // Fresnel + DoFP Polarization calculation
-      const ti = angDeg * Math.PI / 180;
-      const sinT = Math.sin(ti) / 1.5;
-      const cosI = Math.cos(ti), cosT = Math.sqrt(Math.max(0, 1 - sinT * sinT));
-      const rs = ((cosI - 1.5 * cosT) / (cosI + 1.5 * cosT)) ** 2;
-      const rp = ((cosT - 1.5 * cosI) / (cosT + 1.5 * cosI)) ** 2;
-      const dolp = Math.abs(rs - rp) / Math.max(1e-8, rs + rp);
-      const rUnpol = 0.5 * (rs + rp);
-
-      document.getElementById("l4Kpi").innerHTML = `
-        <div class="kpi">Fresnel R_s: <b>${(rs*100).toFixed(1)}%</b></div>
-        <div class="kpi">Fresnel R_p: <b>${(rp*100).toFixed(2)}%</b> (56.3° Brewster 角归零)</div>
-        <div class="kpi">镜面反光偏振度 DoLP: <b>${dolp.toFixed(3)}</b></div>
-        <div class="kpi">设定偏振角 AoP: <b>${aopDeg}°</b></div>`;
-
-      const pc = document.getElementById("l4PolCanvas"), pctx = pc.getContext("2d");
-      const pImg = pctx.createImageData(192, 192);
-      for (let y = 0; y < 192; y++) {
-        for (let x = 0; x < 192; x++) {
-          const idx = (y * 192 + x) * 4;
-          const dx = (x % 96) - 48, dy = y - 96;
-          const dist = Math.hypot(dx, dy);
-          let val = 0.25;
-          let localDolp = 0.05;
-          if (dist < 38) {
-            // Sphere highlight gradient + diffuse base
-            const spec = Math.exp(-((dx + 14) ** 2 + (dy + 14) ** 2) / 180) * (0.4 + 0.6 * rUnpol * 4);
-            val = Math.min(1, 0.35 + spec);
-            localDolp = Math.min(1, spec * dolp / Math.max(0.2, val));
-          }
-          if (x < 96) {
-            const u = Math.round(val * 255);
-            pImg.data[idx] = u; pImg.data[idx+1] = u; pImg.data[idx+2] = u;
-          } else {
-            pImg.data[idx] = Math.round(255 * Math.pow(localDolp, 0.7));
-            pImg.data[idx+1] = Math.round(160 * Math.sin(localDolp * Math.PI));
-            pImg.data[idx+2] = Math.round(255 * (1 - localDolp * 0.8));
-          }
-          pImg.data[idx+3] = 255;
-        }
-      }
-      pctx.putImageData(pImg, 0, 0);
-      pctx.fillStyle = "#e2e8f0"; pctx.font = "bold 11px sans-serif";
-      pctx.fillText("S0 强度", 26, 18); pctx.fillText("DoLP 偏振度", 114, 18);
-    }
-
-    /* ==================== LAB 0 ==================== */
-    let currentModelTab = "geo";
-    let currentOpticsConcept = "all";
-
-    function setOpticsConcept(key) {
-      currentOpticsConcept = key;
-      document.querySelectorAll("#l0ConceptPills .concept-pill").forEach(b => {
-        b.classList.toggle("active", b.dataset.concept === key);
-      });
-      runLab0Optics();
-    }
-
-    function applyOpticsDemo(p) {
-      if (p.arch !== undefined) document.getElementById("l0Arch").value = p.arch;
-      if (p.sensMode !== undefined) document.getElementById("l0SensMode").value = p.sensMode;
-      if (p.f !== undefined) document.getElementById("l0F").value = p.f;
-      if (p.u !== undefined) document.getElementById("l0U").value = p.u;
-      if (p.fnum !== undefined) document.getElementById("l0N").value = p.fnum;
-      if (p.bar !== undefined) document.getElementById("l0Bar").value = p.bar;
-      if (p.isInf !== undefined) document.getElementById("l0Inf").checked = p.isInf;
-      if (p.showInfRef !== undefined) document.getElementById("l0ShowInfRef").checked = p.showInfRef;
-      if (p.showCanon !== undefined) document.getElementById("l0ShowCanon").checked = p.showCanon;
-      runLab0Optics();
-    }
-
-    function buildOpticsConceptNote(key, st) {
-      const gapMm = st.isInf ? 0 : (st.isSubFocal ? Infinity : st.vConj - st.f);
-      const btns = {
-        all: `<button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:8px;" onclick="applyOpticsDemo({arch:'multi',sensMode:'auto',f:40,u:125,bar:35,isInf:false,showInfRef:true,showCanon:true})">↺ 复位默认对照态</button>`,
-        converge: `<button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:8px;" onclick="applyOpticsDemo({isInf:true,sensMode:'focal',showInfRef:true})">▶ 切到 ∞ 平行光看聚于 F'</button><button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:6px;" onclick="applyOpticsDemo({isInf:false,u:125,showInfRef:true})">↺ 切回近距对比</button>`,
-        efl: `<button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:8px;" onclick="applyOpticsDemo({arch:'multi',f:25,showInfRef:true})">▶ 短焦 f=25mm</button><button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:6px;" onclick="applyOpticsDemo({arch:'multi',f:65,showInfRef:true})">▶ 长焦 f=65mm</button>`,
-        principal: `<button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:8px;" onclick="applyOpticsDemo({arch:'thin',u:125})">▶ 切薄透镜 (H = H')</button><button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:6px;" onclick="applyOpticsDemo({arch:'multi',u:125,bar:35})">▶ 切多片镜头 (H ≠ H')</button>`,
-        focal_vs_img: `<button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:8px;" onclick="applyOpticsDemo({isInf:false,u:90,sensMode:'focal',f:40})">📌 锁 Sensor 在 F'（近距必模糊）</button><button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:6px;" onclick="applyOpticsDemo({isInf:true,sensMode:'focal'})">✨ 保持锁在 F' 并切 ∞（立刻变清晰！）</button>`,
-        moving_v: `<button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:8px;" onclick="applyOpticsDemo({isInf:false,u:70,f:40,sensMode:'auto',showCanon:true,showInfRef:true})">▶ 拉近物距 u=70mm（看交点 v 猛退）</button><button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:6px;" onclick="applyOpticsDemo({isInf:false,u:300,f:40,sensMode:'auto',showCanon:true,showInfRef:true})">▶ 拉远物距 u=300mm（看 v 逼近 F'）</button>`,
-        wd: `<button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:8px;" onclick="applyOpticsDemo({arch:'multi',isInf:false,u:95,bar:55})">▶ 长前镜筒 (看 WD ≪ u)</button><button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:6px;" onclick="applyOpticsDemo({arch:'multi',isInf:false,u:70,bar:80})">⚠ 撞击前镜片演示 (WD < 0)</button>`,
-        fov_stop: `<button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:8px;" onclick="applyOpticsDemo({fnum:1.4,sensMode:'focal',isInf:false,u:110})">▶ f/1.4 大光圈（暗角小但离焦大）</button><button type="button" class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:6px;" onclick="applyOpticsDemo({fnum:11,sensMode:'focal',isInf:false,u:110})">▶ f/11 小光圈（FOV 不变，景深变大）</button>`
-      };
-      const text = {
-        all: `<b>全景导览</b>：图中同时保留了三条核心锚线——<span style="color:#0891b2;font-weight:700;">青色 ∞ 平行参考光（永远汇聚于红色焦平面 F'）</span>、<b>红虚线 像方焦平面 F'</b>（固定于 H' 后方 f=${st.f}mm）、以及<b>绿实线 共轭像面 v</b>（随物距 u 实时前后滑动）。${btns.all}`,
-        converge: `<b>1. 正焦距会聚镜头与 ∞ 平行光</b>：正焦距镜头把平行的入射波前向内折弯会聚。远处无穷远物点发出的光线进入镜头时近似互相平行，因此无论你如何调整光圈，它们都会准确汇聚在<b>像方焦点 F'</b> 处。${btns.converge}`,
-        efl: `<b>2. 有效焦距 f（不是镜头长度，也不是像距 v）</b>：有效焦距 <b>f = ${st.f} mm</b> 严格定义为<b>像方主平面 H'</b> 到<b>像方焦点 F'</b> 的距离（图中红色标尺）。即使物理镜筒很长或后镜片很靠前，光学公式中的 f 始终从等效折光面 H' 起算！${btns.efl}`,
-        principal: `<b>3. 薄透镜 vs 多片镜头主平面</b>：理想薄透镜厚度为零，物方与像方主平面合二为一（<b>H = H'</b>）；真实相机镜头由多片凹凸玻璃组成，整体等效为一对分离的虚拟折光平面（当前 <b>H</b> 在前、<b>H'</b> 在后），所有进出角按 H/H' 同高度等价转移！${btns.principal}`,
-        focal_vs_img: `<b>4. 像方焦平面 F' vs 实际像面位置 v</b>：焦平面 F' 固定在 H' 后 ${st.f}mm；实际成像位置 <b>v</b> 满足 1/v = 1/f - 1/u。${st.isInf ? "<b>当前 u→∞：</b>像面 v 与焦平面 F' 完美重合（Δv=0），若传感器锁在 F' 则刚好锐利合焦！" : (st.isSubFocal ? "<b>当前 u≤f：</b>物体已在焦距内，无法在像侧成实像！" : `<b>当前有限物距 u=${st.uRaw}mm：</b>实像面在 v=${st.vConj.toFixed(1)}mm，比焦平面 F' 退后了 <b>+${gapMm.toFixed(1)} mm</b>——这就是为什么镜头拍近处时必须让镜组前伸对焦！`)}${btns.focal_vs_img}`,
-        moving_v: `<b>5. 改物距 u 时，为什么像面 v 会跟着动？</b> 看图中的两条规范光线：<span style="color:#dc2626;font-weight:700;">① 平行光过固定点 F'</span>（斜率固定），<span style="color:#ea580c;font-weight:700;">② 过主平面中心光线</span>（物变近时它向右下斜得更陡，和 ① 号线“斜率变接近”更难追上），交点就被“拖着往后跑”——<b>u 越小，v 退得越远！</b>${btns.moving_v}`,
-        wd: `<b>6. 物距 u vs 工作距离 WD</b>：公式中的物距 <b>u = ${st.isInf ? "∞" : st.uRaw + "mm"}</b> 必须量到隐藏在镜筒内部的<b>物方主平面 H</b>；而机器视觉选型用的工作距离 <b>WD = ${st.isInf ? "∞" : st.wd.toFixed(1) + "mm"}</b> 量到物理最前镜面。多片镜头中 <b>u 与 WD 并不相等</b>！${btns.wd}`,
-        fov_stop: `<b>7. FOV 视野与光阑/光圈职责分离</b>：<b>紫线主光线（过孔径中心）</b>决定传感器 S_w=${st.sw.toFixed(1)}mm 能囊括多少物理视野 FOV；<b>橙线边缘光线</b>被可调光阑 N=f/${st.fnum.toFixed(1)} 裁窄，改变进光量(∝1/N²)与离焦弥散斑大小，<b>但完全不改变视野大小！</b>${btns.fov_stop}`
-      };
-      return text[key] || text.all;
-    }
-
-    function renderOpticsPowerBar(st) {
-      const box = document.getElementById("l0PowerBar");
-      const phiF = 1000 / st.f;
-      const phiU = st.isInf ? 0 : 1000 / st.uRaw;
-      const phiV = phiF - phiU;
-      const pctU = Math.min(100, Math.max(0, (phiU / phiF) * 100));
-      const pctV = Math.max(0, 100 - pctU);
-      const status = st.isInf
-        ? `u→∞：未消耗任何聚光能力 (1/u=0)，<b>100% 焦距光力</b>全部用于汇聚，所以 <b>v = f</b> 严格落回 F'！`
-        : (phiV <= 0
-            ? `<span style="color:#dc2626;">⚠ 物光发散度 1/u=${phiU.toFixed(1)}D ≥ 镜头总光力 ${phiF.toFixed(1)}D：光力已耗尽，出射光仍发散，无法形成实像！</span>`
-            : `物距 u 越近 → 消耗的橙色「拉平发散光力 1/u」越多 → 剩下的绿色「继续汇聚光力 1/v = 1/f - 1/u」越少 → <b>像面 v 不得不更靠后！</b>`);
-      box.innerHTML = `
-        <div class="power-head">
-          <span>⚡ 透镜屈光力实时分配账本：总光力 1/f = ${phiF.toFixed(1)} D &nbsp;=&nbsp; 抵消物光发散 1/u (${phiU.toFixed(1)} D) + 剩余收敛成实像 1/v (${Math.max(0, phiV).toFixed(1)} D)</span>
-          <span style="color:${phiV <= 0 ? "#dc2626" : "#059669"};">${st.isSubFocal ? "无实像 (v → 虚像)" : `v = ${st.vConj.toFixed(1)} mm`}</span>
-        </div>
-        <div class="power-track">
-          <div class="power-seg-u" style="width:${pctU.toFixed(1)}%;">${pctU >= 16 ? `抵消发散 ${pctU.toFixed(0)}%` : ""}</div>
-          <div class="power-seg-v" style="width:${pctV.toFixed(1)}%;">${pctV >= 18 ? `收敛成实像 ${pctV.toFixed(0)}% → v=${st.vConj.toFixed(1)}mm` : ""}</div>
-        </div>
-        <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">${status}</div>`;
-    }
-
-    function runLab0Optics() {
-      const arch = document.getElementById("l0Arch").value;
-      const sensMode = document.getElementById("l0SensMode").value;
-      const f = Number(document.getElementById("l0F").value);
-      const uRaw = Number(document.getElementById("l0U").value);
-      const isInf = document.getElementById("l0Inf").checked;
-      const showInfRef = document.getElementById("l0ShowInfRef").checked;
-      const showCanon = document.getElementById("l0ShowCanon").checked;
-      const u = isInf ? 1e6 : uRaw;
-      const fnum = Number(document.getElementById("l0N").value);
-      const sw = Number(document.getElementById("l0Sw").value);
-      const barrel = Number(document.getElementById("l0Bar").value);
-      const dv = Number(document.getElementById("l0Dv").value);
-
-      const isThin = arch === "thin";
-      const isSubFocal = !isInf && (u <= f + 0.5);
-      const vConj = isInf ? f : (isSubFocal ? Infinity : (f * u) / (u - f));
-
-      let vSens;
-      if (sensMode === "auto") vSens = isSubFocal ? f : vConj;
-      else if (sensMode === "focal") vSens = f;
-      else vSens = Math.max(4.0, (isSubFocal ? f : vConj) + dv);
-
-      const mAbs = (isInf || isSubFocal) ? 0 : vConj / u;
-      const fovW = (isInf || isSubFocal) ? Infinity : sw / mAbs;
-      const afovDeg = 2 * Math.atan(sw / (2 * (isSubFocal ? f : vConj))) * 180 / Math.PI;
-      const dPupil = f / fnum;
-      const wd = isInf ? Infinity : (isThin ? uRaw : uRaw - barrel);
-      const defocSpotMm = isSubFocal ? Math.min(25, dPupil * 0.85) : dPupil * Math.abs(vSens - vConj) / vConj;
-      const airyUm = 2.44 * 0.55 * fnum;
-      const relFlux = (2.8 / fnum) ** 2;
-
-      document.getElementById("l0ArchVal").textContent = isThin ? "薄透镜 (H=H')" : "多片镜头 (H≠H')";
-      document.getElementById("l0SensModeVal").textContent =
-        sensMode === "auto" ? "紧跟共轭像面 v" : (sensMode === "focal" ? "锁定焦平面 F'" : `手动偏焦 ${dv >= 0 ? "+" : ""}${dv.toFixed(1)}mm`);
-      document.getElementById("l0FVal").textContent = `${f} mm`;
-      document.getElementById("l0UVal").textContent = isInf ? "∞ (平行光)" : `${uRaw} mm`;
-      document.getElementById("l0NVal").textContent = `f/${fnum.toFixed(1)}`;
-      document.getElementById("l0SwVal").textContent = `${sw.toFixed(1)} mm`;
-      document.getElementById("l0BarVal").textContent = isThin ? "0 mm (薄透镜≈0)" : `${barrel} mm`;
-      document.getElementById("l0DvVal").textContent =
-        sensMode === "auto" ? "0.0 mm (自动)" : (sensMode === "focal" ? `${isSubFocal ? "0" : (f - vConj).toFixed(1)} mm (锁F')` : `${dv >= 0 ? "+" : ""}${dv.toFixed(1)} mm`);
-
-      const st = {
-        arch, isThin, sensMode, f, uRaw, isInf, isSubFocal, showInfRef, showCanon, u,
-        fnum, sw, barrel, dv, vConj, vSens, mAbs, fovW, afovDeg, dPupil, wd, defocSpotMm, airyUm, relFlux
-      };
-
-      document.getElementById("l0ConceptNote").innerHTML = buildOpticsConceptNote(currentOpticsConcept, st);
-      renderOpticsPowerBar(st);
-
-      document.getElementById("l0Kpi").innerHTML = `
-        <div class="kpi">焦平面 F': <b>${f.toFixed(1)} mm</b> (距 H')</div>
-        <div class="kpi">共轭像距 v: <b>${isSubFocal ? "无实像 (u≤f)" : vConj.toFixed(2) + " mm"}</b> ${isInf ? "(重合 F'!)" : (isSubFocal ? "" : `(退后 +${(vConj - f).toFixed(1)}mm)`)}</div>
-        <div class="kpi">物距 u / WD: <b>${isInf ? "∞" : uRaw + "mm"}</b> / <b>${isInf ? "∞" : (wd > 0 ? wd.toFixed(0) + "mm" : "⚠ 撞筒")}</b></div>
-        <div class="kpi">FOV / AFOV: <b>${isInf || isSubFocal ? afovDeg.toFixed(1) + "°" : fovW.toFixed(1) + "mm"}</b> (${afovDeg.toFixed(1)}°)</div>
-        <div class="kpi">通光孔 D / 离焦斑: <b>${dPupil.toFixed(1)}mm</b> (${relFlux.toFixed(2)}×) ｜ <b>${(defocSpotMm * 1000).toFixed(0)} μm</b></div>`;
-
-      renderOpticsSvg(st);
-      renderOpticsCam(st);
-    }
-
-    function renderOpticsSvg(st) {
-      const svg = document.getElementById("l0RaySvg");
-      const { isThin, f, uRaw, isInf, isSubFocal, showInfRef, showCanon, u, sw, barrel, vConj, vSens, dPupil, wd } = st;
-      const axisY = 152;
-      const h1X = isThin ? 326 : 296;
-      const h2X = isThin ? 326 : 356;
-      const scale = Math.min(1.85, 130 / Math.max(f, 40)); // fixed wrt u so F' NEVER shifts when u changes!
-      const fpX = h2X + f * scale;
-      const rawImgX = isSubFocal ? 780 : h2X + vConj * scale;
-      const imgClipped = !isSubFocal && rawImgX > 662;
-      const imgDrawX = isInf ? fpX : Math.min(662, rawImgX);
-      const sensX = Math.max(h2X + 12, Math.min(668, h2X + vSens * scale));
-
-      const barHalfH = 72;
-      const stopHalfPx = Math.max(7, Math.min(58, dPupil * 1.9));
-      const sensHalfPx = Math.max(12, Math.min(56, sw * 2.1));
-      const barFrontX = isThin ? h1X - 6 : Math.max(198, h1X - barrel * 0.72);
-      const barBackX = isThin ? h2X + 6 : Math.min(390, h2X + 16 + barrel * 0.2);
-
-      const objBroken = !isInf && (uRaw * scale > (h1X - 64));
-      const breakX = 114;
-      const objX = isInf ? 38 : (objBroken ? 52 : Math.max(52, h1X - uRaw * scale));
-
-      const hl = k => (currentOpticsConcept === "all" || currentOpticsConcept === k);
-      const parts = [];
-
-      // Optical axis & background reference
-      parts.push(`<line x1="20" y1="${axisY}" x2="682" y2="${axisY}" stroke="#94a3b8" stroke-dasharray="6 4"/>`);
-
-      // Top concept callout banner
-      const topHints = {
-        all: "全景对照：青虚线=∞平行光锚定 F' ｜ 橙红规范线交点=像面 v ｜ 绿块=Sensor",
-        converge: "重点观察：∞平行入射光无论孔径大小，永远折向红点 F'",
-        efl: `重点观察：有效焦距 f = ${f}mm 严格从【像方主平面 H'】量到【焦点 F'】`,
-        principal: isThin ? "薄透镜模式：厚度≈0，物方 H 与像方 H' 重合于镜中心 (WD = u)" : "多片镜头模式：镜筒内折射等价为分离的双主平面 H (物侧) 与 H' (像侧)",
-        focal_vs_img: isInf ? "当前 u→∞：像面 v 与焦平面 F' 精确重合！" : `焦平面 F' 不动，实像面 v 已后退 ${(vConj - f).toFixed(1)}mm（若 Sensor 锁在 F' 则出现粉红离焦斑）`,
-        moving_v: "重点观察：①线过 F' 斜率固定；u↓ 时 ②过心线变陡逃逸 → 交点像面 v 被拖向更右侧！",
-        wd: isThin ? "薄透镜无前镜筒：WD = u" : `物距 u 量到镜内主面 H；工作距离 WD 量到物理前玻璃（相差 ${barrel}mm）`,
-        fov_stop: "重点观察：改变 F-number 仅裁切橙色光锥，紫色 FOV 主光线视角保持纹丝不变！"
-      };
-      parts.push(`<text x="350" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">${topHints[currentOpticsConcept] || topHints.all}</text>`);
-
-      // Lens Architecture Visualization
-      if (isThin) {
-        parts.push(`<path d="M ${h1X} ${axisY - barHalfH} Q ${h1X + 14} ${axisY} ${h1X} ${axisY + barHalfH} Q ${h1X - 14} ${axisY} ${h1X} ${axisY - barHalfH} Z" fill="#e0e7ff" fill-opacity="0.72" stroke="#4f46e5" stroke-width="${hl("principal") ? 2.4 : 1.7}"/>`);
-        parts.push(`<line x1="${h1X}" y1="${axisY - barHalfH - 4}" x2="${h1X}" y2="${axisY + barHalfH + 4}" stroke="#4338ca" stroke-dasharray="4 3" stroke-width="1.5"/>`);
-        parts.push(`<text x="${h1X}" y="${axisY - barHalfH - 10}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4338ca">H = H' (薄透镜中心)</text>`);
-      } else {
-        parts.push(`<rect x="${barFrontX.toFixed(1)}" y="${axisY - barHalfH}" width="${(barBackX - barFrontX).toFixed(1)}" height="${barHalfH * 2}" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>`);
-        // Suggestive internal lens elements so user visually understands multi-element housing
-        const g1x = barFrontX + 10, g2x = barBackX - 10;
-        parts.push(`<path d="M ${g1x} ${axisY - barHalfH + 8} Q ${g1x + 11} ${axisY} ${g1x} ${axisY + barHalfH - 8} L ${g1x - 5} ${axisY + barHalfH - 8} Q ${g1x + 3} ${axisY} ${g1x - 5} ${axisY - barHalfH + 8} Z" fill="#bfdbfe" fill-opacity="0.65" stroke="#60a5fa" stroke-width="1"/>`);
-        parts.push(`<path d="M ${g2x} ${axisY - barHalfH + 10} Q ${g2x - 10} ${axisY} ${g2x} ${axisY + barHalfH - 10} L ${g2x + 4} ${axisY + barHalfH - 10} Q ${g2x - 3} ${axisY} ${g2x + 4} ${axisY - barHalfH + 10} Z" fill="#bfdbfe" fill-opacity="0.65" stroke="#60a5fa" stroke-width="1"/>`);
-        // H & H' principal planes
-        parts.push(`<line x1="${h1X}" y1="${axisY - barHalfH - 2}" x2="${h1X}" y2="${axisY + barHalfH + 2}" stroke="#4338ca" stroke-dasharray="4 3" stroke-width="${hl("principal") ? 2.2 : 1.5}"/>`);
-        parts.push(`<line x1="${h2X}" y1="${axisY - barHalfH - 2}" x2="${h2X}" y2="${axisY + barHalfH + 2}" stroke="#1d4ed8" stroke-dasharray="4 3" stroke-width="${hl("principal") || hl("efl") ? 2.2 : 1.5}"/>`);
-        parts.push(`<text x="${h1X}" y="${axisY - barHalfH - 9}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4338ca">物方 H</text>`);
-        parts.push(`<text x="${h2X}" y="${axisY - barHalfH - 9}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">像方 H'</text>`);
-      }
-
-      // Aperture stop blades
-      const stopX = (h1X + h2X) / 2;
-      parts.push(`<line x1="${stopX}" y1="${axisY - barHalfH + 4}" x2="${stopX}" y2="${axisY - stopHalfPx}" stroke="#f59e0b" stroke-width="5"/>`);
-      parts.push(`<line x1="${stopX}" y1="${axisY + stopHalfPx}" x2="${stopX}" y2="${axisY + barHalfH - 4}" stroke="#f59e0b" stroke-width="5"/>`);
-
-      // Axis-break indicator if object distance is folded visually
-      if (objBroken) {
-        parts.push(`<rect x="${breakX - 10}" y="${axisY - 48}" width="20" height="96" fill="rgba(248,250,252,0.88)"/>`);
-        parts.push(`<path d="M ${breakX - 5} ${axisY - 46} l 8 16 l -10 16 l 10 16 l -10 16 l 10 16 l -6 14" fill="none" stroke="#94a3b8" stroke-width="1.6"/>`);
-        parts.push(`<text x="${breakX}" y="${axisY + 60}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">远距比例折叠</text>`);
-      }
-
-      // Focal plane F' (Red vertical anchor line - FIXED wrt u!)
-      parts.push(`<line x1="${fpX.toFixed(1)}" y1="44" x2="${fpX.toFixed(1)}" y2="246" stroke="#ef4444" stroke-width="${hl("focal_vs_img") || hl("converge") ? 2 : 1.4}" stroke-dasharray="5 3"/>`);
-      parts.push(`<circle cx="${fpX.toFixed(1)}" cy="${axisY}" r="4.5" fill="#ef4444"/>`);
-      const sameFV = !isSubFocal && Math.abs(imgDrawX - fpX) < 38;
-      parts.push(`<text x="${fpX.toFixed(1)}" y="56" text-anchor="${sameFV ? "end" : "middle"}" dx="${sameFV ? -4 : 0}" font-size="10.5" font-weight="800" fill="#dc2626">焦平面 F'</text>`);
-
-      // Permanent Cyan ∞ parallel reference rays converging strictly onto F'
-      if (showInfRef) {
-        const refH = Math.max(14, Math.min(44, stopHalfPx * 0.85));
-        const op = hl("converge") || hl("efl") || hl("focal_vs_img") ? "0.9" : "0.52";
-        const extX = Math.min(674, fpX + 75);
-        const slopeRef = refH / Math.max(10, fpX - h2X);
-        const extDY = (extX - fpX) * slopeRef;
-        parts.push(`<polyline fill="none" stroke="#06b6d4" stroke-width="1.6" stroke-dasharray="5 3" opacity="${op}" points="24,${axisY - refH} ${h1X},${axisY - refH} ${h2X},${axisY - refH} ${fpX.toFixed(1)},${axisY} ${extX.toFixed(1)},${(axisY + extDY).toFixed(1)}"/>`);
-        parts.push(`<polyline fill="none" stroke="#06b6d4" stroke-width="1.6" stroke-dasharray="5 3" opacity="${op}" points="24,${axisY + refH} ${h1X},${axisY + refH} ${h2X},${axisY + refH} ${fpX.toFixed(1)},${axisY} ${extX.toFixed(1)},${(axisY - extDY).toFixed(1)}"/>`);
-      }
-
-      // Axial Marginal Cone (Amber) -> defines light flux & defocus spot
-      if (isInf) {
-        const slopeR = stopHalfPx / Math.max(10, fpX - h2X);
-        const endX = Math.max(fpX + 16, sensX + 18);
-        const endDY = (endX - fpX) * slopeR;
-        parts.push(`<polygon fill="#f59e0b" fill-opacity="0.10" points="28,${axisY - stopHalfPx} ${h2X},${axisY - stopHalfPx} ${fpX.toFixed(1)},${axisY} ${h2X},${axisY + stopHalfPx} 28,${axisY + stopHalfPx}"/>`);
-        parts.push(`<polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="28,${axisY - stopHalfPx} ${h1X},${axisY - stopHalfPx} ${h2X},${axisY - stopHalfPx} ${fpX.toFixed(1)},${axisY} ${endX.toFixed(1)},${(axisY + endDY).toFixed(1)}"/>`);
-        parts.push(`<polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="28,${axisY + stopHalfPx} ${h1X},${axisY + stopHalfPx} ${h2X},${axisY + stopHalfPx} ${fpX.toFixed(1)},${axisY} ${endX.toFixed(1)},${(axisY - endDY).toFixed(1)}"/>`);
-      } else if (isSubFocal) {
-        // u <= f: diverging after lens!
-        const divSlope = (stopHalfPx / Math.max(12, f * scale)) - (stopHalfPx / Math.max(12, u * scale));
-        const endX = 664;
-        const endH = stopHalfPx - divSlope * (endX - h2X); // negative divSlope => expands outward!
-        const startXRay = objBroken ? breakX : objX;
-        const hBreak = objBroken ? stopHalfPx * (h1X - breakX) / (u * scale) : 0;
-        if (objBroken) {
-          parts.push(`<line x1="${objX}" y1="${axisY}" x2="${breakX}" y2="${axisY - hBreak}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3"/>`);
-          parts.push(`<line x1="${objX}" y1="${axisY}" x2="${breakX}" y2="${axisY + hBreak}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3"/>`);
-        }
-        parts.push(`<polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="${startXRay.toFixed(1)},${(axisY - hBreak).toFixed(1)} ${h1X},${axisY - stopHalfPx} ${h2X},${axisY - stopHalfPx} ${endX},${(axisY - endH).toFixed(1)}"/>`);
-        parts.push(`<polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="${startXRay.toFixed(1)},${(axisY + hBreak).toFixed(1)} ${h1X},${axisY + stopHalfPx} ${h2X},${axisY + stopHalfPx} ${endX},${(axisY + endH).toFixed(1)}"/>`);
-        parts.push(`<text x="530" y="95" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">⚠ u ≤ f：出射光仍发散，无法汇交实像！</text>`);
-      } else {
-        const slopeR = stopHalfPx / Math.max(10, rawImgX - h2X);
-        const endX = Math.min(676, Math.max(imgDrawX, sensX) + 14);
-        const endDY = (endX - rawImgX) * slopeR;
-        const startXRay = objBroken ? breakX : objX;
-        const hBreak = objBroken ? stopHalfPx * (h1X - breakX) / (u * scale) : 0;
-        if (objBroken) {
-          parts.push(`<line x1="${objX}" y1="${axisY}" x2="${breakX}" y2="${axisY - hBreak}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3"/>`);
-          parts.push(`<line x1="${objX}" y1="${axisY}" x2="${breakX}" y2="${axisY + hBreak}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3"/>`);
-        }
-        parts.push(`<polygon fill="#f59e0b" fill-opacity="0.11" points="${h2X},${axisY - stopHalfPx} ${imgDrawX.toFixed(1)},${(axisY - Math.max(0, (rawImgX - imgDrawX)*slopeR)).toFixed(1)} ${imgDrawX.toFixed(1)},${(axisY + Math.max(0, (rawImgX - imgDrawX)*slopeR)).toFixed(1)} ${h2X},${axisY + stopHalfPx}"/>`);
-        parts.push(`<polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="${startXRay.toFixed(1)},${(axisY - hBreak).toFixed(1)} ${h1X},${axisY - stopHalfPx} ${h2X},${axisY - stopHalfPx} ${endX.toFixed(1)},${(axisY - stopHalfPx + (endX - h2X)*slopeR).toFixed(1)}"/>`);
-        parts.push(`<polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="${startXRay.toFixed(1)},${(axisY + hBreak).toFixed(1)} ${h1X},${axisY + stopHalfPx} ${h2X},${axisY + stopHalfPx} ${endX.toFixed(1)},${(axisY + stopHalfPx - (endX - h2X)*slopeR).toFixed(1)}"/>`);
-      }
-
-      // Canonical Object-Tip Rays (proves geometrically why v slides back as u shrinks!)
-      if (showCanon && !isInf && !isSubFocal) {
-        const objTipPx = Math.min(34, 86 / Math.max(0.45, st.mAbs));
-        const imgTipAtDraw = objTipPx * (imgDrawX - h2X) / Math.max(10, rawImgX - h2X) * st.mAbs;
-        const s2 = objTipPx / (u * scale);
-        const yB2 = objBroken ? axisY - s2 * (h1X - breakX) : axisY - objTipPx;
-        const objWarn = !isThin && wd <= 0;
-
-        // Object upright arrow
-        parts.push(`<line x1="${objX.toFixed(1)}" y1="${axisY}" x2="${objX.toFixed(1)}" y2="${(axisY - objTipPx).toFixed(1)}" stroke="${objWarn ? "#dc2626" : "#0f172a"}" stroke-width="2.8" ${objWarn ? 'stroke-dasharray="4 2"' : ""}/>`);
-        parts.push(`<polygon points="${objX.toFixed(1)},${(axisY - objTipPx - 5).toFixed(1)} ${(objX - 4).toFixed(1)},${(axisY - objTipPx + 3).toFixed(1)} ${(objX + 4).toFixed(1)},${(axisY - objTipPx + 3).toFixed(1)}" fill="${objWarn ? "#dc2626" : "#0f172a"}"/>`);
-        parts.push(`<text x="${objX.toFixed(1)}" y="${(axisY - objTipPx - 9).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="${objWarn ? "#dc2626" : "#0f172a"}">${objWarn ? "⚠物撞镜" : "物点"}</text>`);
-
-        // Ray 1: Parallel to axis -> bends at H' straight through fixed F'
-        if (objBroken) {
-          parts.push(`<line x1="${objX}" y1="${axisY - objTipPx}" x2="${breakX}" y2="${axisY - objTipPx}" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="3 3"/>`);
-        }
-        const ray1StartX = objBroken ? breakX : objX;
-        const yRay1AtDraw = axisY - objTipPx + (imgDrawX - h2X) * (objTipPx / Math.max(8, fpX - h2X));
-        parts.push(`<polyline fill="none" stroke="#e11d48" stroke-width="${hl("moving_v") ? 2.4 : 1.7}" points="${ray1StartX.toFixed(1)},${axisY - objTipPx} ${h1X},${axisY - objTipPx} ${h2X},${axisY - objTipPx} ${imgDrawX.toFixed(1)},${yRay1AtDraw.toFixed(1)}"/>`);
-
-        // Ray 2: Aiming at center of H -> exits center of H' with identical slope s2
-        if (objBroken) {
-          parts.push(`<line x1="${objX}" y1="${axisY - objTipPx}" x2="${breakX}" y2="${yB2.toFixed(1)}" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="3 3"/>`);
-        }
-        const yRay2AtDraw = axisY + s2 * (imgDrawX - h2X);
-        parts.push(`<polyline fill="none" stroke="#ea580c" stroke-width="${hl("moving_v") ? 2.4 : 1.7}" points="${(objBroken ? breakX : objX).toFixed(1)},${yB2.toFixed(1)} ${h1X},${axisY} ${h2X},${axisY} ${imgDrawX.toFixed(1)},${yRay2AtDraw.toFixed(1)}"/>`);
-
-        // Conjugate Real Image Plane line + Inverted Real Image Arrow
-        parts.push(`<line x1="${imgDrawX.toFixed(1)}" y1="36" x2="${imgDrawX.toFixed(1)}" y2="246" stroke="#059669" stroke-width="1.6" stroke-dasharray="3 3"/>`);
-        parts.push(`<text x="${imgDrawX.toFixed(1)}" y="34" text-anchor="${sameFV ? "start" : "middle"}" dx="${sameFV ? 4 : 0}" font-size="10.5" font-weight="800" fill="#059669">${imgClipped ? `像面 v=${vConj.toFixed(0)}mm→` : "共轭像面 v"}</text>`);
-        if (!imgClipped) {
-          parts.push(`<line x1="${imgDrawX.toFixed(1)}" y1="${axisY}" x2="${imgDrawX.toFixed(1)}" y2="${(axisY + imgTipAtDraw).toFixed(1)}" stroke="#059669" stroke-width="2.8"/>`);
-          parts.push(`<circle cx="${imgDrawX.toFixed(1)}" cy="${(axisY + imgTipAtDraw).toFixed(1)}" r="3.8" fill="#059669"/>`);
-        }
-      } else if (isInf) {
-        parts.push(`<line x1="${fpX.toFixed(1)}" y1="36" x2="${fpX.toFixed(1)}" y2="246" stroke="#059669" stroke-width="1.6" stroke-dasharray="3 3"/>`);
-        parts.push(`<text x="${fpX.toFixed(1)}" y="34" text-anchor="start" dx="4" font-size="10.5" font-weight="800" fill="#059669">像面 v = F' (重合!)</text>`);
-      }
-
-      // FOV Chief Rays (Indigo/Purple) -> passes centers H->H' (never blocked by aperture stop!)
-      if (!isInf && !isSubFocal) {
-        const yChiefEnd = axisY + sensHalfPx * (sensX - h2X) / Math.max(10, rawImgX - h2X);
-        const slopeC = (sensHalfPx / Math.max(10, rawImgX - h2X));
-        const objC_H = slopeC * (h1X - (objBroken ? breakX : objX));
-        const fovLeftX = objBroken ? breakX : objX;
-        parts.push(`<polyline fill="none" stroke="#6366f1" stroke-width="${hl("fov_stop") ? 2.2 : 1.4}" opacity="${hl("fov_stop") ? 0.95 : 0.65}" points="${fovLeftX.toFixed(1)},${(axisY - objC_H).toFixed(1)} ${h1X},${axisY} ${h2X},${axisY} ${sensX.toFixed(1)},${Math.max(25, Math.min(245, axisY + (sensX - h2X)*slopeC)).toFixed(1)}"/>`);
-        parts.push(`<polyline fill="none" stroke="#6366f1" stroke-width="${hl("fov_stop") ? 2.2 : 1.4}" opacity="${hl("fov_stop") ? 0.95 : 0.65}" points="${fovLeftX.toFixed(1)},${(axisY + objC_H).toFixed(1)} ${h1X},${axisY} ${h2X},${axisY} ${sensX.toFixed(1)},${Math.max(25, Math.min(245, axisY - (sensX - h2X)*slopeC)).toFixed(1)}"/>`);
-      }
-
-      // Physical Sensor Bar + Blur Spot Circle if off-conjugate!
-      parts.push(`<rect x="${(sensX - 3.5).toFixed(1)}" y="${(axisY - sensHalfPx).toFixed(1)}" width="7" height="${(sensHalfPx * 2).toFixed(1)}" rx="2" fill="#10b981" stroke="#065f46" stroke-width="1.4"/>`);
-      parts.push(`<text x="${sensX.toFixed(1)}" y="${Math.max(82, axisY - sensHalfPx - 8).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46" paint-order="stroke" stroke="#ffffff" stroke-width="3">Sensor</text>`);
-
-      const spotHalfPx = isSubFocal ? 22 : Math.abs(sensX - rawImgX) * (stopHalfPx / Math.max(10, rawImgX - h2X));
-      if (spotHalfPx > 1.3) {
-        const clampedSpot = Math.min(sensHalfPx, spotHalfPx);
-        parts.push(`<line x1="${sensX.toFixed(1)}" y1="${(axisY - clampedSpot).toFixed(1)}" x2="${sensX.toFixed(1)}" y2="${(axisY + clampedSpot).toFixed(1)}" stroke="#ec4899" stroke-width="5"/>`);
-        parts.push(`<text x="${sensX.toFixed(1)}" y="${Math.min(248, axisY + Math.max(sensHalfPx, clampedSpot) + 14).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="#db2777" paint-order="stroke" stroke="#ffffff" stroke-width="3">离焦斑</text>`);
-      }
-
-      // Bottom Dimension Rulers (3 vertically non-overlapping rows: y=268, y=298, y=328)
-      const dim = (x1, x2, y, col, txt) => {
-        if (x2 - x1 < 10) return "";
-        return `<line x1="${x1.toFixed(1)}" y1="${y - 4}" x2="${x1.toFixed(1)}" y2="${y + 4}" stroke="${col}" stroke-width="1.4"/>`
-             + `<line x1="${x2.toFixed(1)}" y1="${y - 4}" x2="${x2.toFixed(1)}" y2="${y + 4}" stroke="${col}" stroke-width="1.4"/>`
-             + `<line x1="${x1.toFixed(1)}" y1="${y}" x2="${x2.toFixed(1)}" y2="${y}" stroke="${col}" stroke-width="1.6"/>`
-             + `<text x="${((x1 + x2) / 2).toFixed(1)}" y="${y - 4}" text-anchor="middle" font-size="10" font-weight="700" fill="${col}">${txt}</text>`;
-      };
-      if (!isInf) {
-        if (!isThin && barFrontX - objX > 14) {
-          parts.push(dim(objX, barFrontX, 268, "#0284c7", `WD = ${wd.toFixed(0)}mm`));
-        } else if (isThin) {
-          parts.push(`<text x="${((objX + h1X)/2).toFixed(1)}" y="264" text-anchor="middle" font-size="10" font-weight="700" fill="#0284c7">薄透镜厚≈0 → WD = u</text>`);
-        }
-        parts.push(dim(objX, h1X, 298, "#4338ca", `物距 u = ${uRaw}mm (物→H)`));
-      } else {
-        parts.push(`<text x="165" y="284" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0891b2">u → ∞（平行光从极远物点射入）</text>`);
-      }
-      parts.push(dim(h2X, fpX, 268, "#dc2626", `f = ${f}mm (H'→F')`));
-      if (!isSubFocal) {
-        parts.push(dim(h2X, imgDrawX, 298, "#059669", `共轭像距 v = ${vConj.toFixed(1)}mm (H'→像面)`));
-        if (!isInf && imgDrawX - fpX > 14) {
-          parts.push(dim(fpX, imgDrawX, 328, "#be185d", `像面比 F' 后退 Δv = +${(vConj - f).toFixed(1)}mm`));
-        } else if (isInf) {
-          parts.push(`<text x="${fpX.toFixed(1)}" y="328" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">✓ 仅在 ∞ 时 v = f，像面精确落于 F' 上</text>`);
-        }
-      }
-
-      svg.innerHTML = parts.join("");
-    }
-
-    function renderOpticsCam(st) {
-      const cam = document.getElementById("l0CamCanvas"), cctx = cam.getContext("2d");
-      const { isInf, isSubFocal, fovW, sw, fnum, defocSpotMm, airyUm, afovDeg, sensMode } = st;
-      cctx.save();
-      cctx.fillStyle = "#1e293b";
-      cctx.fillRect(0, 0, 220, 220);
-
-      const pixelPitchMm = sw / 220;
-      const totalSpotMm = Math.hypot(defocSpotMm, airyUm * 1e-3);
-      const blurPx = Math.min(14, Math.max(0, (totalSpotMm / Math.max(1e-4, pixelPitchMm)) * 0.45));
-      const bright = Math.min(1.25, Math.max(0.32, Math.pow(2.8 / fnum, 0.55)));
-      cctx.filter = `blur(${blurPx.toFixed(1)}px) brightness(${bright.toFixed(2)})`;
-
-      const pxPerMm = isInf ? Math.max(0.35, 1.35 * (40 / Math.max(15, afovDeg))) : (isSubFocal ? 0.5 : 220 / Math.max(12, fovW));
-      cctx.translate(110, 110);
-      cctx.strokeStyle = "#475569"; cctx.lineWidth = 1;
-      for (let mm = -200; mm <= 200; mm += 20) {
-        const p = mm * pxPerMm;
-        cctx.beginPath(); cctx.moveTo(p, -110); cctx.lineTo(p, 110); cctx.stroke();
-        cctx.beginPath(); cctx.moveTo(-110, p); cctx.lineTo(110, p); cctx.stroke();
-      }
-      const cw = 60 * pxPerMm, ch = 44 * pxPerMm;
-      cctx.fillStyle = "#f8fafc";
-      cctx.fillRect(-cw / 2, -ch / 2, cw, ch);
-      cctx.strokeStyle = "#6366f1"; cctx.lineWidth = Math.max(1, 1.5 * pxPerMm / 2);
-      cctx.strokeRect(-cw / 2, -ch / 2, cw, ch);
-      cctx.fillStyle = "#0f172a";
-      for (let i = -3; i <= 3; i++) {
-        cctx.fillRect(i * (4 * pxPerMm) - pxPerMm, -ch * 0.3, 1.8 * pxPerMm, ch * 0.6);
-      }
-      cctx.fillStyle = "#10b981";
-      cctx.beginPath(); cctx.arc(cw * 0.32, 0, Math.max(2, 6 * pxPerMm), 0, Math.PI * 2); cctx.fill();
-      cctx.restore();
-
-      const statusBadge = isSubFocal
-        ? "⚠ u ≤ f 无法聚焦"
-        : (sensMode === "focal" && !isInf ? `📌 锁在 F' → 近距离焦! (${(defocSpotMm * 1000).toFixed(0)}μm)`
-          : (defocSpotMm < 0.015 ? "✓ 合焦清晰" : `偏焦 (${(defocSpotMm * 1000).toFixed(0)}μm)`));
-      cctx.fillStyle = defocSpotMm > 0.04 || isSubFocal ? "rgba(225,29,72,0.86)" : "rgba(5,150,105,0.86)";
-      cctx.fillRect(6, 192, 208, 22);
-      cctx.fillStyle = "#fff"; cctx.font = "bold 11px sans-serif";
-      cctx.fillText(statusBadge, 12, 207);
-
-      document.getElementById("l0CamNote").textContent =
-        isInf ? `无穷远模式：AFOV ${afovDeg.toFixed(1)}°｜像面重合 F'｜离焦斑 ${(defocSpotMm * 1000).toFixed(0)} μm`
-              : (isSubFocal ? `u ≤ f 虚像区：无法实像合焦` : `FOV=${fovW.toFixed(1)}mm｜白卡实宽60mm｜离焦+衍射≈${blurPx.toFixed(1)}px`);
-    }
-
-    function selectModelTab(m) {
-      currentModelTab = m;
-      document.querySelectorAll("#lab0 [data-m]").forEach(b => b.classList.toggle("active", b.dataset.m === m));
-      const ctrl = document.getElementById("l0ModelCtrls");
-      if (m === "geo") {
-        ctrl.innerHTML = `<div class="ctrl"><label>说明</label><div style="font-size:12px;color:var(--text);">上方 Lab 00A 已完整交互展示几何光学路径！此处切换焦点查看其余三种模型。</div></div>`;
-      } else if (m === "wave") {
-        ctrl.innerHTML = `
-          <div class="ctrl"><label>光圈 F-number (衍射尺度) <span id="mWaveNVal">f/8.0</span></label><input id="mWaveN" type="range" min="2" max="22" step="1" value="8" oninput="renderModelViz()"></div>
-          <div class="ctrl"><label>两束光相位差 Δφ <span id="mWavePhiVal">0°</span></label><input id="mWavePhi" type="range" min="0" max="360" step="15" value="0" oninput="renderModelViz()"></div>`;
-      } else if (m === "quantum") {
-        ctrl.innerHTML = `
-          <div class="ctrl"><label>期望入射光子数 μ_γ <span id="mQMuVal">25 γ</span></label><input id="mQMu" type="range" min="4" max="80" step="1" value="25" oninput="renderModelViz()"></div>`;
-      } else {
-        ctrl.innerHTML = `
-          <div class="ctrl"><label>入射单光子波长 λ₀ <span id="mSemiLamVal">550 nm</span></label><input id="mSemiLam" type="range" min="400" max="1350" step="25" value="550" oninput="renderModelViz()"></div>`;
-      }
-      renderModelViz();
-    }
-
-    function renderModelViz() {
-      const svg = document.getElementById("l0ModelSvg");
-      const m = currentModelTab;
-      if (m === "geo") {
-        svg.innerHTML = `
-          <line x1="60" y1="125" x2="720" y2="125" stroke="#94a3b8" stroke-dasharray="5 4"/>
-          <line x1="120" y1="125" x2="120" y2="55" stroke="#0f172a" stroke-width="3"/>
-          <ellipse cx="380" cy="125" rx="14" ry="82" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
-          <polyline fill="none" stroke="#6366f1" stroke-width="2" points="120,55 380,55 620,185"/>
-          <polyline fill="none" stroke="#6366f1" stroke-width="2" points="120,55 380,125 620,185"/>
-          <polyline fill="none" stroke="#6366f1" stroke-width="2" points="120,55 380,195 620,185"/>
-          <line x1="620" y1="45" x2="620" y2="205" stroke="#10b981" stroke-width="3"/>
-          <circle cx="512" cy="125" r="4" fill="#ef4444"/><text x="512" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">F'</text>
-          <text x="390" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4338ca">几何光学：确定光线路径、焦距 f、放大率 m=v/u 与 FOV（忽略波动衍射与离散噪声）</text>`;
-      } else if (m === "wave") {
-        const fn = Number(document.getElementById("mWaveN").value);
-        const phi = Number(document.getElementById("mWavePhi").value);
-        document.getElementById("mWaveNVal").textContent = `f/${fn}`;
-        document.getElementById("mWavePhiVal").textContent = `${phi}°`;
-        const airy = 2.44 * 0.55 * fn;
-        const pts = [];
-        for (let i = 0; i <= 140; i++) {
-          const xUm = (i - 70) * 0.45;
-          const arg = xUm / (0.55 * fn);
-          const intensity = Math.abs(arg) < 1e-6 ? 1.0 : (Math.sin(Math.PI * arg) / (Math.PI * arg)) ** 2;
-          pts.push(`${(60 + i * 2.3).toFixed(1)},${(195 - intensity * 145).toFixed(1)}`);
-        }
-        const iInt = (2 + 2 * Math.cos(phi * Math.PI / 180)) / 4; // normalized two-beam interference
-        svg.innerHTML = `
-          <rect x="60" y="35" width="322" height="160" fill="#f8fafc" stroke="#cbd5e1"/>
-          <polyline fill="none" stroke="#06b6d4" stroke-width="2.6" points="${pts.join(" ")}"/>
-          <text x="221" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0891b2">Airy 衍射光斑分布 (f/${fn} → 第一暗环 ≈ ${airy.toFixed(1)} μm)</text>
-          <rect x="440" y="35" width="290" height="160" rx="8" fill="#0f172a"/>
-          <circle cx="585" cy="115" r="52" fill="#06b6d4" opacity="${(0.12 + 0.88 * iInt).toFixed(2)}"/>
-          <text x="585" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">合成光强 ${(iInt*100).toFixed(0)}%</text>
-          <text x="585" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0891b2">双光束干涉 I = I₁+I₂+2√(I₁I₂)cos(Δφ=${phi}°)</text>`;
-      } else if (m === "quantum") {
-        const mu = Number(document.getElementById("mQMu").value);
-        document.getElementById("mQMuVal").textContent = `${mu} γ`;
-        const kMax = Math.min(120, Math.round(mu + 4 * Math.sqrt(mu) + 8));
-        const probs = [];
-        let logFact = 0, maxP = 0;
-        for (let k = 0; k <= kMax; k++) {
-          if (k > 0) logFact += Math.log(k);
-          const p = Math.exp(-mu + k * Math.log(mu) - logFact);
-          probs.push(p);
-          if (p > maxP) maxP = p;
-        }
-        const bars = probs.map((p, k) => {
-          const bx = 55 + (k / kMax) * 670;
-          const bw = Math.max(2, 650 / kMax - 1.5);
-          const bh = (p / Math.max(maxP, 1e-6)) * 145;
-          return `<rect x="${bx.toFixed(1)}" y="${(192-bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="#f59e0b" rx="1"/>`;
-        }).join("");
-        svg.innerHTML = `<rect x="45" y="32" width="690" height="160" fill="#fffbeb" stroke="#fcd34d"/>
-          ${bars}
-          <text x="390" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Poisson(μ_γ=${mu}) 离散光子计数概率：标准差 σ_shot = √μ = ${Math.sqrt(mu).toFixed(2)} γ ｜ 相对波动 ${(100/Math.sqrt(mu)).toFixed(1)}%</text>`;
-      } else {
-        const lam = Number(document.getElementById("mSemiLam").value);
-        document.getElementById("mSemiLamVal").textContent = `${lam} nm`;
-        const eEv = 1239.84 / lam;
-        const absorbed = lam <= 1107;
-        // Approximate 1/e absorption depth in um for display
-        const depthUm = lam <= 450 ? 0.4 : (lam <= 550 ? 1.5 : (lam <= 700 ? 5.0 : (lam <= 950 ? 45.0 : (lam <= 1100 ? 500 : 9999))));
-        const barH = absorbed ? Math.min(130, 12 + Math.log10(depthUm + 1) * 42) : 135;
-        svg.innerHTML = `
-          <rect x="45" y="38" width="320" height="28" rx="4" fill="#a7f3d0" stroke="#059669"/>
-          <text x="205" y="57" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">导带 E_c (自由电子)</text>
-          <rect x="45" y="156" width="320" height="28" rx="4" fill="#d1fae5" stroke="#059669"/>
-          <text x="205" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">价带 E_v (Eg = 1.12 eV)</text>
-          <line x1="105" y1="154" x2="105" y2="${absorbed ? 72 : 112}" stroke="${absorbed ? "#10b981" : "#ef4444"}" stroke-width="3" stroke-dasharray="4 3"/>
-          <text x="118" y="106" font-size="11.5" font-weight="700" fill="${absorbed ? "#059669" : "#dc2626"}">hν = ${eEv.toFixed(2)} eV ${absorbed ? "≥ 1.12 eV" : "< 1.12 eV"}</text>
-          <text x="118" y="126" font-size="11" font-weight="600" fill="${absorbed ? "#059669" : "#dc2626"}">${absorbed ? "✓ 激发出电子-空穴对" : "✗ 无法带间吸收，穿透硅"}</text>
-          <rect x="405" y="38" width="335" height="146" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
-          <rect x="422" y="48" width="300" height="${barH.toFixed(0)}" fill="${absorbed ? "#6366f1" : "#cbd5e1"}" opacity="0.28"/>
-          <text x="572" y="110" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">${absorbed ? "1/e 硅吸收深度 ≈ " + depthUm + " μm" : "硅近乎透明（需 InGaAs / 热测辐射计）"}</text>
-          <text x="390" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">半导体光电转换：450 nm 表层浅吸收 · 850 nm 深层穿透易引起邻近像素串扰 · >1107 nm 截止</text>`;
-      }
+      if (id === "lab1") concept ? Lab1.setLab1Concept(concept) : Lab1.runLab1();
+      if (id === "lab2") concept ? Lab2.setLab2Concept(concept) : Lab2.runLab2();
+      if (id === "lab3") concept ? Lab3.setLab3Concept(concept) : Lab3.runLab3();
+      if (id === "lab4") concept ? Lab4.setLab4Concept(concept) : Lab4.runLab4();
+      if (id === "lab5") concept ? Lab5.setLab5Concept(concept) : Lab5.runLab5();
+      if (id === "lab6") concept ? Lab6.setLab6Concept(concept) : Lab6.runLab6();
+      if (id === "lab7") concept ? Lab7.setLab7Concept(concept) : Lab7.runLab7();
     }
 
     (function bootstrap() {
       initTheme();
-      const h = (location.hash || "").replace(/^#/, "");
-      selectLab(LAB_DOCS[h] ? h : "lab0");
+      const rawHash = (location.hash || "").replace(/^#/, "");
+      const [idPart, conceptPart] = rawHash.split(":");
+      const params = new URLSearchParams(location.search);
+      const concept = conceptPart || params.get("concept") || "";
+      selectLab(LAB_DOCS[idPart] ? idPart : "lab0", concept);
     })();
   </script>
 </body>

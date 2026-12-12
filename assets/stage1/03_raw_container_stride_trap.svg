@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
+  <title>RAW 二进制解码三大工程陷阱：高低位对齐、字节序与 Stride 行跨度错位</title>
+  <defs>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#475569"/></marker>
+    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f46e5"/></marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0891b2"/></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#d97706"/></marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#059669"/></marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+    <marker id="arr-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="920" height="440" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="460.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">RAW 二进制解码三大工程陷阱：高低位对齐、字节序与 Stride 行跨度错位</text>
+  <text x="460.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">裸 .raw 文件没有任何文件头！只要 1 个比特位序或行尾对齐字节猜错，画风瞬间从科学数据变成花屏玄学</text>
+  <rect x="24" y="62" width="434" height="180" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="38" y="84" font-size="12.5" font-weight="800" fill="#4338ca">A. 16-bit 容器内的 RAW10：右对齐 (LSB) vs 左对齐 (MSB)</text>
+  <text x="42" y="106" font-size="10.5" font-weight="800" fill="#059669">LSB-aligned（右对齐，手机/NumPy 常见，最大 1023）：</text>
+  <rect x="42" y="114" width="398" height="24" rx="4" fill="#ffffff" stroke="#059669"/>
+  <text x="241" y="130" text-anchor="middle" font-family="'Cascadia Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#065f46">0000 00 | xx xxxx xxxx  (步长=1, 误右移6位→暗64×!)</text>
+  <text x="42" y="162" font-size="10.5" font-weight="800" fill="#d97706">MSB-aligned（左对齐，部分 FPGA/DMA，最大 65472）：</text>
+  <rect x="42" y="170" width="398" height="24" rx="4" fill="#ffffff" stroke="#d97706"/>
+  <text x="241" y="186" text-anchor="middle" font-family="'Cascadia Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#92400e">xxxx xxxx xx | 00 0000  (值全为64整数倍→PTC虚高64×!)</text>
+  <text x="241" y="224" text-anchor="middle" font-size="10" font-weight="700" fill="#4338ca">💡 照妖镜自查：拉灰纸直方图，步长 4/16/64 即左对齐；高低字节序反了则出锯齿爆噪</text>
+  <rect x="474" y="62" width="422" height="180" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="488" y="84" font-size="12.5" font-weight="800" fill="#0e7490">B. 裸 .raw 必须附带的“8 项契约”与片上隐式处理真相</text>
+  <text x="490" y="108" font-family="'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" fill="#0f172a">1. width × height (是否含 OB)   5. black_level[4] (四通道独立)</text>
+  <text x="490" y="129" font-family="'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" fill="#0f172a">2. stride_bytes (含行尾补齐)    6. white_level (真实饱和上限)</text>
+  <text x="490" y="150" font-family="'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" fill="#0f172a">3. bit_depth &amp; packing layout    7. exposure_ns &amp; analog_gain</text>
+  <text x="490" y="171" font-family="'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" fill="#0f172a">4. cfa_pattern (首像素相位)     8. decompand_lut (是否 PWL)</text>
+  <rect x="490" y="190" width="390" height="40" rx="6" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="685" y="207" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">⚠ RAW 并非绝对“生”：需警惕片上隐式列校正(Black Sun)、</text>
+  <text x="685" y="223" text-anchor="middle" font-size="10" fill="#9f1239">坏点抹星(Star Eater)、有损压缩及暗场提前零截断！</text>
+  <rect x="24" y="256" width="872" height="166" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="38" y="278" font-size="12.5" font-weight="800" fill="#be123c">C. Stride（行跨度对齐）陷阱：DMA 每行末尾填 12 字节垃圾对齐，若没跳过就会逐行斜裂并伴随相位漂移</text>
+  <text x="42" y="294" font-size="10.5" font-weight="800" fill="#1e293b">真实内存缓冲区 (例：width=1936 RAW10 → 有效 2420B，64B 对齐 Stride = 2432B)：</text>
+  <rect x="42" y="304" width="320" height="22" rx="3" fill="#d1fae5" stroke="#059669"/>
+  <text x="202" y="319" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">Row 0 有效像素流 (2420 Bytes)</text>
+  <rect x="364" y="304" width="66" height="22" rx="3" fill="#fecdd3" stroke="#e11d48"/>
+  <text x="397" y="319" text-anchor="middle" font-size="9" font-weight="700" fill="#be123c">12B 填充</text>
+  <rect x="42" y="334" width="320" height="22" rx="3" fill="#d1fae5" stroke="#059669"/>
+  <text x="202" y="349" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">Row 1 有效像素流 (2420 Bytes)</text>
+  <rect x="364" y="334" width="66" height="22" rx="3" fill="#fecdd3" stroke="#e11d48"/>
+  <text x="397" y="349" text-anchor="middle" font-size="9" font-weight="700" fill="#be123c">12B 填充</text>
+  <rect x="42" y="364" width="320" height="22" rx="3" fill="#d1fae5" stroke="#059669"/>
+  <text x="202" y="379" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">Row 2 有效像素流 (2420 Bytes)</text>
+  <rect x="364" y="364" width="66" height="22" rx="3" fill="#fecdd3" stroke="#e11d48"/>
+  <text x="397" y="379" text-anchor="middle" font-size="9" font-weight="700" fill="#be123c">12B 填充</text>
+  <rect x="470" y="298" width="180" height="104" rx="6" fill="#ffffff" stroke="#059669"/>
+  <text x="560" y="315" text-anchor="middle" font-size="10" font-weight="800" fill="#059669">✓ 按 stride 跳过填充后</text>
+  <line x1="560" y1="324" x2="560" y2="392" stroke="#0f172a" stroke-width="5"/>
+  <rect x="680" y="298" width="196" height="104" rx="6" fill="#ffffff" stroke="#e11d48"/>
+  <text x="778" y="315" text-anchor="middle" font-size="10" font-weight="800" fill="#e11d48">✗ 漏算 12B → 逐行错移斜纹!</text>
+  <line x1="740" y1="326" x2="740" y2="335" stroke="#e11d48" stroke-width="4.5"/>
+  <line x1="754" y1="337" x2="754" y2="346" stroke="#e11d48" stroke-width="4.5"/>
+  <line x1="768" y1="348" x2="768" y2="357" stroke="#e11d48" stroke-width="4.5"/>
+  <line x1="782" y1="359" x2="782" y2="368" stroke="#e11d48" stroke-width="4.5"/>
+  <line x1="796" y1="370" x2="796" y2="379" stroke="#e11d48" stroke-width="4.5"/>
+  <line x1="810" y1="381" x2="810" y2="390" stroke="#e11d48" stroke-width="4.5"/>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
+  <title>都是“红外”，为何普通硅相机拍不到室温体温？热像仪 vs 近红外对比</title>
+  <defs>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#475569"/></marker>
+    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f46e5"/></marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0891b2"/></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#d97706"/></marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#059669"/></marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+    <marker id="arr-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="920" height="440" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="460.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">都是“红外”，为何普通硅相机拍不到室温体温？热像仪 vs 近红外对比</text>
+  <text x="460.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">核心差异：拆掉 IR-cut 只释放 700–1100 nm 近红外，绝不会让普通玻璃与硅晶圆响应 8–14 μm 热辐射</text>
+  <rect x="24" y="62" width="424" height="180" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="38" y="84" font-size="12.5" font-weight="800" fill="#0e7490">A. 近红外成像（700–1100 nm · 普通硅 CMOS）</text>
+  <rect x="36" y="102" width="90" height="72" rx="7" fill="#ffffff" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="81" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">主动 850/940nm</text>
+  <text x="81" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">补光或日光反射</text>
+  <line x1="126" y1="138" x2="137" y2="138" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="138" y="102" width="90" height="72" rx="7" fill="#ffffff" stroke="#0891b2" stroke-width="1.6"/>
+  <text x="183" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">普通光学玻璃</text>
+  <text x="183" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">可正常透过近红外</text>
+  <line x1="228" y1="138" x2="239" y2="138" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="240" y="102" width="90" height="72" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <text x="285" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">单光子能量 &gt; 1.12eV</text>
+  <text x="285" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">硅直接生 e⁻/h⁺ 对</text>
+  <line x1="330" y1="138" x2="341" y2="138" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="342" y="102" width="90" height="72" rx="7" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+  <text x="387" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">反映材质近红外反射率</text>
+  <text x="387" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">亮 ≠ 更热！</text>
+  <text x="236" y="220" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e7490">常见用途：夜间监控夜视、门禁人脸、工业异物透射分选</text>
+  <rect x="468" y="62" width="428" height="180" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="482" y="84" font-size="12.5" font-weight="800" fill="#be123c">B. 室温热成像（8–14 μm · 非制冷微测辐射热计）</text>
+  <rect x="480" y="102" width="90" height="72" rx="7" fill="#ffffff" stroke="#e11d48" stroke-width="1.6"/>
+  <text x="525" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">300 K 物体自发</text>
+  <text x="525" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">9.7 μm 热辐射</text>
+  <line x1="570" y1="138" x2="581" y2="138" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="582" y="102" width="90" height="72" rx="7" fill="#ffffff" stroke="#db2777" stroke-width="1.6"/>
+  <text x="627" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">锗 / 硫系红外镜头</text>
+  <text x="627" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">(普通玻璃会全挡!)</text>
+  <line x1="672" y1="138" x2="683" y2="138" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="684" y="102" width="90" height="72" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+  <text x="729" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">热敏像元吸热温升</text>
+  <text x="729" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">改变薄膜电阻 ΔR</text>
+  <line x1="774" y1="138" x2="785" y2="138" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="786" y="102" width="90" height="72" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="831" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">需扣发射率 ε 与</text>
+  <text x="831" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">环境反射再估温</text>
+  <text x="682" y="220" text-anchor="middle" font-size="10.5" font-weight="700" fill="#be123c">⚠ 红外亮 ≠ 温度一定高：抛光低发射率金属会像镜子一样反射周围环境热辐射！</text>
+  <rect x="24" y="256" width="872" height="166" rx="10" fill="#f8fafc" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="38" y="278" font-size="12.5" font-weight="800" fill="#4338ca">C. 滤镜搭配的物理真相：滤片只能“做减法筛选”，永远不能扩展硅自身的物理带隙响应</text>
+  <rect x="40" y="292" width="268" height="114" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <text x="174" y="314" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">搭配 1：原装彩色相机 (内置 IR-cut)</text>
+  <text x="174" y="344" text-anchor="middle" font-size="10" fill="#1e293b">只放行 400–675 nm 可见光</text>
+  <text x="174" y="364" text-anchor="middle" font-size="10" fill="#1e293b">→ 色彩准确；仅极强红外遥控器偶见微弱渗漏</text>
+  <rect x="322" y="292" width="268" height="114" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+  <text x="456" y="314" text-anchor="middle" font-size="10.5" font-weight="800" fill="#d97706">搭配 2：原装相机 + 外置 IR-pass (如 720nm)</text>
+  <text x="456" y="344" text-anchor="middle" font-size="10" fill="#1e293b">外置滤镜砍可见光，内置 IR-cut 砍近红外</text>
+  <text x="456" y="364" text-anchor="middle" font-size="10" fill="#1e293b">→ 两侧互相封杀！仅剩过渡带微弱残光，需极长曝光</text>
+  <rect x="604" y="292" width="268" height="114" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+  <text x="738" y="314" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4f46e5">搭配 3：拆掉 IR-cut + 装 850nm 带通/IR-pass</text>
+  <text x="738" y="344" text-anchor="middle" font-size="10" fill="#1e293b">彻底放开硅本有的 700–1050 nm 近红外窗口</text>
+  <text x="738" y="364" text-anchor="middle" font-size="10" fill="#1e293b">→ 高效拍近红外反射；但仍看不了室温 10 μm 热辐射！</text>
+</svg>

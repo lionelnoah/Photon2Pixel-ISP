@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="450" viewBox="0 0 920 450" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
+  <title>第五站微光学安检门：保护玻璃 · IR-cut · 双折射 OLPF · 微透镜与 Bayer CFA</title>
+  <defs>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#475569"/></marker>
+    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f46e5"/></marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0891b2"/></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#d97706"/></marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#059669"/></marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+    <marker id="arr-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="920" height="450" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="460.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">第五站微光学安检门：保护玻璃 · IR-cut · 双折射 OLPF · 微透镜与 Bayer CFA</text>
+  <text x="460.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">光子在真正撞进硅晶格之前，必须依次穿过五道物理关卡；每一层都会筛选、偏移或损失光子</text>
+  <rect x="24" y="62" width="540" height="366" rx="10" fill="#f8fafc" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="38" y="84" font-size="12.5" font-weight="800" fill="#0e7490">A. 传感器前光学堆栈解剖（含四点双折射晶体 OLPF 抗混叠原理）</text>
+  <rect x="76" y="102" width="440" height="26" rx="5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+  <text x="296.0" y="119.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">1. 保护玻璃 Cover Glass（防尘密封，未镀增透膜每面反射 ~4%）</text>
+  <rect x="76" y="140" width="440" height="28" rx="5" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="296.0" y="158.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">2. IR-cut 红外截止滤片（干涉膜对斜入射 CRA 发生透射蓝移）</text>
+  <rect x="76" y="180" width="440" height="42" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+  <text x="296.0" y="205.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">3. 双折射 OLPF（石英/铌酸锂把 1 束光劈成 o 光 + e 光 4 个微斑）</text>
+  <rect x="76" y="234" width="440" height="28" rx="5" fill="#c7d2fe" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="296.0" y="252.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">4. 片上微透镜阵列 Microlens（聚拢斜光线，边缘需内偏 Microlens Shift）</text>
+  <rect x="76" y="274" width="440" height="28" rx="5" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>
+  <text x="296.0" y="292.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">5. Bayer CFA 滤色片（R/G/B 染料吸收非目标色光，每像元仅测 1 通道）</text>
+  <rect x="76" y="314" width="440" height="44" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="296.0" y="340.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">6. 硅光电二极管阵列（光子生命终点站：产生并收集电子–空穴对）</text>
+  <line x1="56" y1="86" x2="56" y2="352" stroke="#0891b2" stroke-width="2.5" marker-end="url(#arr-cyan)"/>
+  <text x="48" y="218" text-anchor="middle" font-size="10" font-weight="800" fill="#0e7490" transform="rotate(-90 48 218)">光束逐层筛选进入硅</text>
+  <text x="296" y="388" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">OLPF 传递函数 |cos(πΔν)| 在 Nyquist 处恰好归零去摩尔纹，代价是微幅软化锐度</text>
+  <text x="296" y="408" text-anchor="middle" font-size="10" fill="#475569">（现代极小像元手机或工业黑白测量机常刻意取消 OLPF，改靠光学衍射 + AI 算法抗混叠）</text>
+  <rect x="582" y="62" width="314" height="366" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="596" y="84" font-size="12.5" font-weight="800" fill="#be123c">B. IR 污染如何毁掉可见光颜色与对比度？</text>
+  <rect x="602" y="102" width="274" height="92" rx="8" fill="#ffffff" stroke="#fda4af"/>
+  <text x="739" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">硅像素是“色盲电荷桶”！</text>
+  <text x="614" y="142" font-size="10.5" fill="#1e293b">• 可见光贡献：100 e⁻ (携带色彩与纹理)</text>
+  <text x="614" y="160" font-size="10.5" fill="#be123c">• 漏入的近红外：+80 e⁻ (无任何波长标签!)</text>
+  <text x="614" y="180" font-size="10.5" font-weight="800" fill="#0f172a">• 像素只读出合计 180 e⁻（分不清谁是谁）</text>
+  <rect x="602" y="208" width="274" height="114" rx="8" fill="#ffffff" stroke="#fda4af"/>
+  <text x="739" y="228" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">为何软件白平衡/减常数值救不回？</text>
+  <text x="614" y="248" font-size="10" fill="#334155">1. R/G/B 染料在 &gt;780 nm 往往共同透红光与红外</text>
+  <text x="614" y="266" font-size="10" fill="#334155">2. 不同布料/油墨在近红外反射率迥异，整图统一</text>
+  <text x="614" y="282" font-size="10" fill="#334155">   减 80 或调 AWB 只能顾一个灰卡，其余物体全偏色</text>
+  <text x="614" y="302" font-size="10" font-weight="700" fill="#dc2626">3. 均匀 IR 背景拉低对比度 C = A_V / (μ_V + μ_IR)</text>
+  <text x="614" y="317" font-size="10" font-weight="700" fill="#dc2626">   且增加散粒噪声 √(μ_V+μ_IR) 占用 FWC！</text>
+  <rect x="602" y="336" width="274" height="72" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="739" y="357" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">选型必查：光密度 OD = −log₁₀(T)</text>
+  <text x="739" y="376" text-anchor="middle" font-size="10" fill="#1e293b">OD 3 → 透过千分之一；强太阳/IR 补光下</text>
+  <text x="739" y="393" text-anchor="middle" font-size="10" fill="#1e293b">若仅 OD 2（1%漏光）仍足以毁掉暗场色准！</text>
+</svg>

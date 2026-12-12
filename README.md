@@ -190,11 +190,11 @@ flowchart TD
 
 | Resource | Path | Highlights |
 | :--- | :--- | :--- |
-| **Interactive Web Textbook & Labs** | **[Online Reader](https://lionelnoah.github.io/Photon2Pixel-ISP/reader.html)** · **[Virtual Labs](https://lionelnoah.github.io/Photon2Pixel-ISP/labs.html)** | 浏览器端直接阅读主文/附文/附件（KaTeX+Mermaid+微交互速算）与运行 5 个实时 Canvas/SVG 实验（含几何光路追踪台） |
-| **Theory & Deep-Dive Docs** | [`docs/`](docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C.md) | 主文 + 2200+ 行概念公式附文 + 红外/CMOS/RAW/Bayer 四大专题附件 |
+| **Interactive Web Textbook & Labs** | **[Online Reader](https://lionelnoah.github.io/Photon2Pixel-ISP/reader.html)** · **[Virtual Labs](https://lionelnoah.github.io/Photon2Pixel-ISP/labs.html)** | 浏览器端直接阅读主文/附文/附件（KaTeX+Mermaid+24 个正文原位微交互实验）与运行 8 个概念驱动虚拟实验室（Lab 00–Lab 07） |
+| **Theory & Deep-Dive Docs** | [`docs/`](docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C.md) | 故事化接力主文 + 概念公式附文（A0–A14）+ 红外/CMOS/RAW/Bayer 四大专题附件 |
 | **Python Simulation Suite** | [`src/python/`](src/python/README.md) | 光子预算、EMVA 1288 PTC 标定拟合、MIPI 解包/BLC/PWL、Bayer 2D FFT 与偏振解算 |
 | **C++17 Core Operators** | [`src/cpp/`](src/cpp/README.md) | CMake 静态库：MIPI RAW10/12 解包、带符号 BLC、PWL 反压扩、DPC 与双帧统计 |
-| **Quantitative Assets** | [`assets/stage1/`](assets/stage1/) | 由 Python 脚本一键生成的 9 张核心矢量 SVG 图表 |
+| **Quantitative Assets** | [`assets/stage1/`](assets/stage1/) | 由 Python 脚本一键生成的 32 张中英双语教学矢量 SVG 图表 |
 | **Reproducible Labs & Data** | [`experiments/stage1_index.md`](experiments/stage1_index.md) | A13 十项实验、PTC 标定、RAW 校准与 Bayer 混叠 Notebook + [开源数据集指南](experiments/datasets.md) |
 | **Tools & References** | [`tools/stage1_tools.md`](tools/stage1_tools.md) | `rawpy`/`ExifTool`/`ImageJ` 调试速查 + [Stage 1 标准文献汇编](references/stage1_references.md) |
 

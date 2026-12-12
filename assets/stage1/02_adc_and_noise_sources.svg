@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
+  <title>列并行读出 ADC 权衡与传感器深层噪声家族解剖</title>
+  <defs>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#475569"/></marker>
+    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f46e5"/></marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0891b2"/></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#d97706"/></marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#059669"/></marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+    <marker id="arr-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="920" height="440" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="460.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">列并行读出 ADC 权衡与传感器深层噪声家族解剖</text>
+  <text x="460.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">理解为何消费级主推 Single-Slope、高速工业机选 SAR，以及热噪声、RTS 闪烁点、行列条纹与 PRNU 天花板</text>
+  <rect x="24" y="62" width="412" height="356" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="38" y="84" font-size="12.5" font-weight="800" fill="#4338ca">A. 列并行 ADC 架构权衡与 CDS vs DDS</text>
+  <rect x="40" y="98" width="380" height="106" rx="7" fill="#ffffff" stroke="#818cf8"/>
+  <text x="230" y="118" text-anchor="middle" font-size="11" font-weight="800" fill="#4338ca">1. Single-Slope 单斜率 ADC（消费/手机主流）</text>
+  <text x="54" y="138" font-size="10" fill="#1e293b">• 全芯共用一个斜坡电压 Ramp + 每列 1 颗极简比较器+计数器</text>
+  <text x="54" y="156" font-size="10" fill="#059669">✓ 面积超小、列间一致性好、极少竖直列条纹</text>
+  <text x="54" y="174" font-size="10" fill="#dc2626">✗ 耗时按 2^b 翻倍：14-bit 比 10-bit 计数周期暴涨 16 倍！</text>
+  <rect x="40" y="216" width="380" height="102" rx="7" fill="#ffffff" stroke="#0891b2"/>
+  <text x="230" y="236" text-anchor="middle" font-size="11" font-weight="800" fill="#0e7490">2. SAR / Cyclic 逐次逼近 ADC（高速工业首选）</text>
+  <text x="54" y="256" font-size="10" fill="#1e293b">• 二分猜数字：b 位仅需 O(b) 个时钟节拍，帧率极高</text>
+  <text x="54" y="274" font-size="10" fill="#dc2626">✗ 每列需电容阵列占面积大，列电容失配易引入竖向 Column FPN</text>
+  <text x="54" y="294" font-size="10" font-weight="700" fill="#4338ca">• CDS 消当帧 kTC 随机复位 ｜ DDS 仅扣固定静态偏置！</text>
+  <text x="230" y="346" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">💡 列并行读出：整行千列同步进 ADC，</text>
+  <text x="230" y="366" text-anchor="middle" font-size="10" fill="#475569">只要某列放大器偏置微偏 1 DN，整列都会出现人眼敏感的竖条纹</text>
+  <rect x="452" y="62" width="444" height="356" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="466" y="84" font-size="12.5" font-weight="800" fill="#be123c">B. 器件级五类深层噪声（超越简单白高斯假设）</text>
+  <rect x="468" y="98" width="412" height="54" rx="7" fill="#ffffff" stroke="#fda4af"/>
+  <text x="480" y="118" font-size="10.5" font-weight="800" fill="#be123c">1. Arrhenius 暗电流指数暴涨</text>
+  <text x="480" y="137" font-size="9.5" fill="#1e293b">无光也生热电子：大约每升高 6–8 °C 翻倍！芯片结温 65 °C 比室温暴增数十倍</text>
+  <rect x="468" y="160" width="412" height="54" rx="7" fill="#ffffff" stroke="#fda4af"/>
+  <text x="480" y="180" font-size="10.5" font-weight="800" fill="#be123c">2. 热像素 (Hot Pixel)</text>
+  <text x="480" y="199" font-size="9.5" fill="#1e293b">晶圆局部金属杂质导致暗电流高 1–3 个数量级 → 长曝光暗场出现刺眼固定白点</text>
+  <rect x="468" y="222" width="412" height="54" rx="7" fill="#ffffff" stroke="#fda4af"/>
+  <text x="480" y="242" font-size="10.5" font-weight="800" fill="#be123c">3. RTS 随机电报闪烁噪声</text>
+  <text x="480" y="261" font-size="9.5" fill="#1e293b">源随器 SF 氧化层单原子陷阱随机抓/放电子 → 电压在两台阶跳变（暗夜视频闪烁彩点）</text>
+  <rect x="468" y="284" width="412" height="54" rx="7" fill="#ffffff" stroke="#fda4af"/>
+  <text x="480" y="304" font-size="10.5" font-weight="800" fill="#be123c">4. Row / Column FPN 条纹</text>
+  <text x="480" y="323" font-size="9.5" fill="#1e293b">电源轨波动导致整行同漂（Row Noise）或列 ADC 失调导致竖纹，人眼远比白噪敏感</text>
+  <rect x="468" y="346" width="412" height="54" rx="7" fill="#ffffff" stroke="#fda4af"/>
+  <text x="480" y="366" font-size="10.5" font-weight="800" fill="#be123c">5. PRNU 天花板（~0.5–2%）</text>
+  <text x="480" y="385" font-size="9.5" fill="#1e293b">μ_e=10,000 e⁻ 时 1% PRNU=100 e⁻ = 散粒噪声！再延曝光单帧均匀度不再变好，须 FFC 平场</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="450" viewBox="0 0 920 450" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
+  <title>第六站核心物理：硅的“间接带隙（需声子踹一脚）”与载流子生死竞速</title>
+  <defs>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#475569"/></marker>
+    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f46e5"/></marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0891b2"/></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#d97706"/></marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#059669"/></marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+    <marker id="arr-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="920" height="450" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="460.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">第六站核心物理：硅的“间接带隙（需声子踹一脚）”与载流子生死竞速</text>
+  <text x="460.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">在此光子把接力棒彻底交给电子–空穴对：吸收深度、耗尽区漂移、扩散串扰与复合损耗共同决定 QE</text>
+  <rect x="24" y="62" width="360" height="366" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="38" y="84" font-size="12.5" font-weight="800" fill="#4338ca">A. 硅为什么在 1.1 μm 边沿吸收如此缓慢？</text>
+  <rect x="40" y="96" width="328" height="222" rx="8" fill="#ffffff" stroke="#c7d2fe"/>
+  <line x1="76" y1="292" x2="340" y2="292" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+  <line x1="76" y1="292" x2="76" y2="112" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+  <text x="64" y="124" font-size="10" font-weight="700" fill="#334155">能量 E</text>
+  <text x="315" y="308" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">晶体动量 k</text>
+  <path d="M 88 282 Q 135 215 182 282" fill="none" stroke="#059669" stroke-width="2.6"/>
+  <text x="135" y="290" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">价带顶 (k=0)</text>
+  <path d="M 218 128 Q 275 205 332 128" fill="none" stroke="#4f46e5" stroke-width="2.6"/>
+  <path d="M 96 122 Q 135 152 174 122" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3 2"/>
+  <text x="275" y="122" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4338ca">导带底 (偏离 k=0)</text>
+  <line x1="135" y1="244" x2="135" y2="178" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="4 2" marker-end="url(#arr-amber)"/>
+  <line x1="138" y1="172" x2="268" y2="172" stroke="#e11d48" stroke-width="2.4" marker-end="url(#arr-rose)"/>
+  <text x="144" y="210" font-size="10" font-weight="800" fill="#d97706">光子 hν≥1.12eV</text>
+  <text x="144" y="224" font-size="9.5" fill="#d97706">(能量够，但动量几乎为0)</text>
+  <text x="206" y="162" text-anchor="middle" font-size="10" font-weight="800" fill="#e11d48">+ 晶格声子（凑动量!）</text>
+  <circle cx="135" cy="246" r="5" fill="#fff" stroke="#dc2626" stroke-width="2"/><text x="122" y="249" font-size="9" font-weight="700" fill="#dc2626">h⁺</text>
+  <circle cx="275" cy="172" r="5.5" fill="#2563eb"/><text x="290" y="176" font-size="9" font-weight="700" fill="#2563eb">e⁻</text>
+  <text x="204" y="344" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca">间接带隙需要“光子 + 声子”三体同时碰头</text>
+  <text x="204" y="364" text-anchor="middle" font-size="10" fill="#334155">• 靠近 1.12 eV 的近红外跃迁概率低，光能穿过很深</text>
+  <text x="204" y="382" text-anchor="middle" font-size="10" fill="#334155">• 蓝光光子(&gt;2.7 eV)可直接触发高能允许跃迁，表层全吸收</text>
+  <text x="204" y="400" text-anchor="middle" font-size="10" fill="#dc2626">• 高出带隙的多余能量通过弛豫变为热，仍只产 1 对 e⁻/h⁺</text>
+  <rect x="400" y="62" width="496" height="366" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="414" y="84" font-size="12.5" font-weight="800" fill="#065f46">B. 硅像素剖面：不同波长的吸收位置与载流子收集/损失三条出路</text>
+  <rect x="424" y="128" width="448" height="26" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="648" y="145" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">表层界面 Si-SiO₂（高缺陷态：极短波蓝紫外易在此复合损失）</text>
+  <rect x="424" y="154" width="448" height="106" fill="#d1fae5" stroke="#10b981"/>
+  <text x="862" y="172" text-anchor="end" font-size="10" font-weight="800" fill="#065f46">光电二极管耗尽区 (强内建电场 E)</text>
+  <rect x="424" y="260" width="448" height="92" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="862" y="278" text-anchor="end" font-size="10" font-weight="700" fill="#475569">深层弱场中性衬底 (主要靠慢速随机扩散 L_D)</text>
+  <line x1="654" y1="128" x2="654" y2="352" stroke="#0f172a" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="539" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">目标像素 A</text>
+  <text x="769" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">相邻像素 B</text>
+  <line x1="470" y1="98" x2="470" y2="162" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-indigo)"/>
+  <text x="470" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#2563eb">450nm 蓝光</text>
+  <circle cx="470" cy="172" r="5" fill="#2563eb"/><text x="484" y="176" font-size="9.5" fill="#1e40af">表层快速漂移收集</text>
+  <line x1="556" y1="98" x2="556" y2="208" stroke="#16a34a" stroke-width="2.4" marker-end="url(#arr-emerald)"/>
+  <text x="556" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#16a34a">530nm 绿光</text>
+  <circle cx="556" cy="218" r="5" fill="#16a34a"/><text x="568" y="222" font-size="9.5" fill="#065f46">电场顺畅分选收集</text>
+  <line x1="628" y1="98" x2="628" y2="306" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-rose)"/>
+  <text x="630" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">850nm NIR</text>
+  <path d="M 628 312 Q 665 322 695 292 T 736 226" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arr-rose)"/>
+  <text x="744" y="218" font-size="9.5" font-weight="800" fill="#dc2626">扩散漂进邻像素 → 电学串扰!</text>
+  <text x="540" y="330" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">✕ 途中遇陷阱/空穴复合 → P_survive = e^(-t_c/τ_life) 损失！</text>
+  <text x="648" y="378" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">外部 QE 公式本质：η_ext = T_光学入硅 × 吸收概率(1−e^-αd) × 位置收集存活率 P_collect</text>
+  <text x="648" y="400" text-anchor="middle" font-size="10" fill="#475569">💡 重要区分：收集率指“产生后能否活到节点”；外部 QE 含“进硅前损失”，绝不能重复乘透过率！</text>
+</svg>

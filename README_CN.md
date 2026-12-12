@@ -12,8 +12,8 @@ Photon → Optics → CMOS Sensor → RAW → ISP → Computational Photography 
 
 ### 0. 在线交互式体验（推荐 · 无需本地配置）
 - **交互式在线路线图**：[https://lionelnoah.github.io/Photon2Pixel-ISP/](https://lionelnoah.github.io/Photon2Pixel-ISP/)
-- **交互式双栏教材阅读器**（支持 KaTeX 公式、Mermaid 图表、章节微交互速算与大图缩放）：[reader.html](https://lionelnoah.github.io/Photon2Pixel-ISP/reader.html)
-- **浏览器端 Stage 1 虚拟实验室**（几何光路追踪与 4 光模型、曝光/增益/MTF/频闪、EMVA PTC、BLC 截断直方图、Bayer 2D FFT 与偏振）：[labs.html](https://lionelnoah.github.io/Photon2Pixel-ISP/labs.html)
+- **交互式双栏教材阅读器**（支持 KaTeX 公式、Mermaid 图表、24 个正文原位微交互实验与大图缩放）：[reader.html](https://lionelnoah.github.io/Photon2Pixel-ISP/reader.html)
+- **浏览器端 Stage 1 虚拟实验室**（8 个概念驱动虚拟实验室 `Lab 00–Lab 07`：几何光路与远心、光源光谱与 Luther-Ives、辐射与 MTF、CRA/硅深/红外、4T/PTC、噪声/采样/CNR、RAW/BLC/PWL、Bayer 2D FFT 与偏振）：[labs.html](https://lionelnoah.github.io/Photon2Pixel-ISP/labs.html)
 
 ### 1. 文档体系（`docs/`）
 - **01 Photon & Imaging Physics**
@@ -27,7 +27,7 @@ Photon → Optics → CMOS Sensor → RAW → ISP → Computational Photography 
 ### 2. 代码、实验、图表与工具（`src/`、`experiments/`、`assets/`、`tools/`、`references/`）
 - **Python 物理仿真与标定套件**：[`src/python/`](src/python/README.md)（`stage1_physics`、`stage1_sensor`、`stage1_raw`、`stage1_cfa`）
 - **C++17 底层 RAW 算子库（CMake）**：[`src/cpp/`](src/cpp/README.md)（MIPI RAW10/12 解包、BLC、PWL 反压扩、DPC、PTC 双帧统计）
-- **定量图表资产**：[`assets/stage1/`](assets/stage1/)（由 `src/python/generate_assets.py` 程序化导出 9 张核心矢量 SVG）
+- **定量图表资产**：[`assets/stage1/`](assets/stage1/)（由 `src/python/generate_assets.py` 程序化导出 32 张中英双语教学矢量 SVG）
 - **可复现实验与数据集指南**：[`experiments/stage1_index.md`](experiments/stage1_index.md) · [`experiments/datasets.md`](experiments/datasets.md)
 - **工具速查与文献索引**：[`tools/stage1_tools.md`](tools/stage1_tools.md) · [`references/stage1_references.md`](references/stage1_references.md)
 

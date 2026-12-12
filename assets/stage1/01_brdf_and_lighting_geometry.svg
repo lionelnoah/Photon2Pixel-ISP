@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="450" viewBox="0 0 920 450" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
+  <title>第三站表面光学：BRDF 反射波瓣与工业视觉五大打光几何</title>
+  <defs>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#475569"/></marker>
+    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f46e5"/></marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0891b2"/></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#d97706"/></marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#059669"/></marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+    <marker id="arr-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="920" height="450" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="460.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">第三站表面光学：BRDF 反射波瓣与工业视觉五大打光几何</text>
+  <text x="460.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">为何“总反射率高”不代表相机一定拍得亮？答案在光的方向分布 f_r(λ, ω_i, ω_o) 与打光角度配合</text>
+  <rect x="24" y="62" width="872" height="175" rx="10" fill="#f8fafc" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="38" y="84" font-size="12.5" font-weight="800" fill="#0e7490">A. 三种典型表面的 BRDF 出射能量方向分布（白光入射均来自左上方 45°）</text>
+  <rect x="42" y="94" width="256" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="170" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">1. 镜面反射 (光滑金属/玻璃)</text>
+  <line x1="66" y1="180" x2="274" y2="180" stroke="#334155" stroke-width="2.5"/>
+  <line x1="104" y1="126" x2="166" y2="178" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <path d="M 166 180 Q 232 124 244 122 Q 226 142 166 180 Z" fill="#06b6d4" fill-opacity="0.35" stroke="#0891b2" stroke-width="1.6"/>
+  <line x1="166" y1="180" x2="236" y2="128" stroke="#0891b2" stroke-width="2" marker-end="url(#arr-cyan)"/>
+  <text x="170" y="198" text-anchor="middle" font-size="9.5" fill="#475569">能量挤在狭窄镜面反射角</text>
+  <text x="170" y="212" text-anchor="middle" font-size="9.5" fill="#475569">微倾表面即变“全亮或全黑”</text>
+  <rect x="322" y="94" width="256" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="450" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">2. 粗糙漫反射 (近似 Lambertian)</text>
+  <line x1="346" y1="180" x2="554" y2="180" stroke="#334155" stroke-width="2.5"/>
+  <line x1="384" y1="126" x2="446" y2="178" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <circle cx="446" cy="154" r="26" fill="#10b981" fill-opacity="0.28" stroke="#059669" stroke-width="1.6"/>
+  <line x1="446" y1="180" x2="422.0" y2="156.0" stroke="#059669" stroke-width="1.3"/>
+  <line x1="446" y1="180" x2="437.2" y2="147.2" stroke="#059669" stroke-width="1.3"/>
+  <line x1="446" y1="180" x2="454.8" y2="147.2" stroke="#059669" stroke-width="1.3"/>
+  <line x1="446" y1="180" x2="470.0" y2="156.0" stroke="#059669" stroke-width="1.3"/>
+  <text x="450" y="198" text-anchor="middle" font-size="9.5" fill="#475569">表面微斜面朝向各异</text>
+  <text x="450" y="212" text-anchor="middle" font-size="9.5" fill="#475569">向大半个空间均匀铺开散射瓣</text>
+  <rect x="602" y="94" width="256" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="730" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">3. 次表面体散射 (塑料/皮肤/漆面)</text>
+  <line x1="626" y1="180" x2="834" y2="180" stroke="#334155" stroke-width="2.5"/>
+  <line x1="664" y1="126" x2="726" y2="178" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <ellipse cx="726" cy="189" rx="40" ry="12" fill="#ec4899" fill-opacity="0.25" stroke="#db2777" stroke-dasharray="3 2"/>
+  <circle cx="704" cy="158" r="20" fill="#ec4899" fill-opacity="0.20" stroke="#db2777"/>
+  <circle cx="748" cy="158" r="20" fill="#ec4899" fill-opacity="0.20" stroke="#db2777"/>
+  <text x="730" y="198" text-anchor="middle" font-size="9.5" fill="#475569">光穿入内部经颗粒多次散射</text>
+  <text x="730" y="212" text-anchor="middle" font-size="9.5" fill="#475569">从邻近位置冒出，软化锐边对比</text>
+  <rect x="24" y="250" width="872" height="182" rx="10" fill="#f8fafc" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="38" y="272" font-size="12.5" font-weight="800" fill="#4338ca">B. 利用 BRDF 方向性“把划伤照出来”：四大工业照明几何</text>
+  <rect x="40" y="284" width="194" height="134" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="137" y="303" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4f46e5">1. 同轴明场 (Brightfield)</text>
+  <rect x="119" y="312" width="36" height="14" rx="3" fill="#1e293b"/>
+  <text x="137" y="322" text-anchor="middle" font-size="8.5" fill="#fff">镜头</text>
+  <line x1="70" y1="366" x2="204" y2="366" stroke="#475569" stroke-width="2.5"/>
+  <line x1="137" y1="328" x2="137" y2="364" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 2"/>
+  <text x="137" y="390" text-anchor="middle" font-size="9.5" fill="#334155">平整面镜面反光直射镜头 → 亮</text>
+  <text x="137" y="405" text-anchor="middle" font-size="9.5" fill="#334155">倾斜划伤把光弹走 → 暗缺陷</text>
+  <rect x="256" y="284" width="194" height="134" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="353" y="303" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">2. 低角度暗场 (Darkfield)</text>
+  <rect x="335" y="312" width="36" height="14" rx="3" fill="#1e293b"/>
+  <text x="353" y="322" text-anchor="middle" font-size="8.5" fill="#fff">镜头</text>
+  <line x1="286" y1="366" x2="420" y2="366" stroke="#475569" stroke-width="2.5"/>
+  <line x1="282" y1="352" x2="353" y2="364" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <line x1="353" y1="364" x2="353" y2="328" stroke="#059669" stroke-width="2" marker-end="url(#arr-emerald)"/>
+  <text x="353" y="390" text-anchor="middle" font-size="9.5" fill="#334155">平整面反光掠过镜头旁 → 黑背景</text>
+  <text x="353" y="405" text-anchor="middle" font-size="9.5" fill="#334155">划伤凸起边缘把光散射入镜 → 极亮!</text>
+  <rect x="472" y="284" width="194" height="134" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="569" y="303" text-anchor="middle" font-size="10.5" font-weight="800" fill="#d97706">3. 背光照明 (Backlight)</text>
+  <rect x="551" y="312" width="36" height="14" rx="3" fill="#1e293b"/>
+  <text x="569" y="322" text-anchor="middle" font-size="8.5" fill="#fff">镜头</text>
+  <line x1="502" y1="366" x2="636" y2="366" stroke="#475569" stroke-width="2.5"/>
+  <rect x="514" y="374" width="110" height="8" rx="3" fill="#fbbf24"/>
+  <rect x="548" y="358" width="42" height="8" fill="#0f172a"/>
+  <text x="569" y="390" text-anchor="middle" font-size="9.5" fill="#334155">镜头正对均匀面光源</text>
+  <text x="569" y="405" text-anchor="middle" font-size="9.5" fill="#334155">工件阻挡/吸收 → 极高对比轮廓</text>
+  <rect x="688" y="284" width="194" height="134" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="785" y="303" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0891b2">4. 无影穹顶 (Dome Diffuse)</text>
+  <rect x="767" y="312" width="36" height="14" rx="3" fill="#1e293b"/>
+  <text x="785" y="322" text-anchor="middle" font-size="8.5" fill="#fff">镜头</text>
+  <line x1="718" y1="366" x2="852" y2="366" stroke="#475569" stroke-width="2.5"/>
+  <path d="M 732 365 A 53 32 0 0 1 838 365" fill="none" stroke="#0891b2" stroke-width="3"/>
+  <text x="785" y="390" text-anchor="middle" font-size="9.5" fill="#334155">半球漫射从全方向均匀照亮曲面</text>
+  <text x="785" y="405" text-anchor="middle" font-size="9.5" fill="#334155">抹平刺眼金属高光，保留印刷纹理</text>
+</svg>

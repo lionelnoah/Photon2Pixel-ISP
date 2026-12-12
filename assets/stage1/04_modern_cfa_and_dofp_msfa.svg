@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="470" viewBox="0 0 920 470" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
+  <title>现代特种阵列全家福：Quad Bayer · RYYB 高感代价 · X-Trans · DoFP 偏振与多光谱</title>
+  <defs>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#475569"/></marker>
+    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f46e5"/></marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0891b2"/></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#d97706"/></marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#059669"/></marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+    <marker id="arr-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="920" height="470" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="460.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">现代特种阵列全家福：Quad Bayer · RYYB 高感代价 · X-Trans · DoFP 偏振与多光谱</text>
+  <text x="460.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">所有非传统 CFA 的设计本质，都是在“多抓光子（高 SNR）”、“少出伪彩（抗混叠）”与“色彩/偏振保真度”之间做物理权衡</text>
+  <rect x="24" y="62" width="426" height="194" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="38" y="84" font-size="12.5" font-weight="800" fill="#4338ca">1. Quad Bayer (4-cell)：暗光 Binning vs 亮光 Remosaic</text>
+  <rect x="44" y="104" width="22" height="22" rx="3" fill="#ef4444"/>
+  <text x="55" y="119" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">R</text>
+  <rect x="68" y="104" width="22" height="22" rx="3" fill="#ef4444"/>
+  <text x="79" y="119" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">R</text>
+  <rect x="92" y="104" width="22" height="22" rx="3" fill="#10b981"/>
+  <text x="103" y="119" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">G</text>
+  <rect x="116" y="104" width="22" height="22" rx="3" fill="#10b981"/>
+  <text x="127" y="119" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">G</text>
+  <rect x="44" y="128" width="22" height="22" rx="3" fill="#ef4444"/>
+  <text x="55" y="143" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">R</text>
+  <rect x="68" y="128" width="22" height="22" rx="3" fill="#ef4444"/>
+  <text x="79" y="143" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">R</text>
+  <rect x="92" y="128" width="22" height="22" rx="3" fill="#10b981"/>
+  <text x="103" y="143" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">G</text>
+  <rect x="116" y="128" width="22" height="22" rx="3" fill="#10b981"/>
+  <text x="127" y="143" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">G</text>
+  <rect x="44" y="152" width="22" height="22" rx="3" fill="#10b981"/>
+  <text x="55" y="167" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">G</text>
+  <rect x="68" y="152" width="22" height="22" rx="3" fill="#10b981"/>
+  <text x="79" y="167" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">G</text>
+  <rect x="92" y="152" width="22" height="22" rx="3" fill="#3b82f6"/>
+  <text x="103" y="167" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">B</text>
+  <rect x="116" y="152" width="22" height="22" rx="3" fill="#3b82f6"/>
+  <text x="127" y="167" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">B</text>
+  <rect x="44" y="176" width="22" height="22" rx="3" fill="#10b981"/>
+  <text x="55" y="191" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">G</text>
+  <rect x="68" y="176" width="22" height="22" rx="3" fill="#10b981"/>
+  <text x="79" y="191" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">G</text>
+  <rect x="92" y="176" width="22" height="22" rx="3" fill="#3b82f6"/>
+  <text x="103" y="191" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">B</text>
+  <rect x="116" y="176" width="22" height="22" rx="3" fill="#3b82f6"/>
+  <text x="127" y="191" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">B</text>
+  <text x="156" y="118" font-size="10.5" font-weight="800" fill="#059669">• 暗光 Binning（4 合 1）：</text>
+  <text x="156" y="136" font-size="9.5" fill="#1e293b">直接化身大像元标准 RGGB，4× 采光</text>
+  <text x="156" y="160" font-size="10.5" font-weight="800" fill="#4338ca">• 亮光 Remosaic（重排全像素）：</text>
+  <text x="156" y="178" font-size="9.5" fill="#1e293b">插值拆成 1×1 RGGB，代价是小块缺异色易糊</text>
+  <text x="156" y="202" font-size="10" font-weight="700" fill="#d97706">• 同框 QBC-HDR：2长+2短零鬼影单帧 HDR</text>
+  <text x="237" y="242" text-anchor="middle" font-size="9.5" fill="#475569">同理演进出手机 108MP Nona-cell (3×3) 与 200MP 16-in-1</text>
+  <rect x="470" y="62" width="426" height="194" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="484" y="84" font-size="12.5" font-weight="800" fill="#b45309">2. RYYB / RGBW 高进光阵列的代价 &amp;amp; Fujifilm X-Trans</text>
+  <rect x="488" y="96" width="390" height="82" rx="7" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="502" y="116" font-size="10.5" font-weight="800" fill="#b45309">为何不全换成多进 35% 光的 RYYB 或 RGBW？</text>
+  <text x="502" y="135" font-size="9.5" fill="#1e293b">宽带黄(Y≈R+G)或白(W)严重重叠 → 偏离正交性 → 还原出纯绿需靠矩阵相减</text>
+  <text x="502" y="152" font-size="10" font-weight="800" fill="#dc2626">G ≈ Y − R → CCM 条件数暴涨，R 与 Y 的散粒噪声在暗部被矩阵成倍放大为彩噪！</text>
+  <text x="502" y="168" font-size="9.5" fill="#475569">（且窄带 LED 下极易色偏，需深度标定或 AI 色彩模型压噪）</text>
+  <rect x="488" y="188" width="390" height="56" rx="7" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="502" y="208" font-size="10.5" font-weight="800" fill="#065f46">3. Fujifilm X-Trans（6×6 非周期阵列，每行每列均含 RGB）</text>
+  <text x="502" y="228" font-size="9.5" fill="#1e293b">打散周期混叠峰值，可放心取消 OLPF；代价是无法套用传统 2×2 硬件加速核</text>
+  <rect x="24" y="270" width="426" height="182" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="38" y="292" font-size="12.5" font-weight="800" fill="#0e7490">4. DoFP 片上偏振阵列（单帧解算 S₀, DoLP 与 AoP）</text>
+  <rect x="46" y="314" width="44" height="44" rx="5" fill="#cffafe" stroke="#0891b2" stroke-width="1.6"/>
+  <text x="68" y="341" text-anchor="middle" font-size="12" font-weight="800" fill="#0e7490">90°</text>
+  <rect x="94" y="314" width="44" height="44" rx="5" fill="#cffafe" stroke="#0891b2" stroke-width="1.6"/>
+  <text x="116" y="341" text-anchor="middle" font-size="12" font-weight="800" fill="#0e7490">45°</text>
+  <rect x="46" y="362" width="44" height="44" rx="5" fill="#cffafe" stroke="#0891b2" stroke-width="1.6"/>
+  <text x="68" y="389" text-anchor="middle" font-size="12" font-weight="800" fill="#0e7490">135°</text>
+  <rect x="94" y="362" width="44" height="44" rx="5" fill="#cffafe" stroke="#0891b2" stroke-width="1.6"/>
+  <text x="116" y="389" text-anchor="middle" font-size="12" font-weight="800" fill="#0e7490">0°</text>
+  <text x="160" y="324" font-size="10.5" font-weight="800" fill="#0e7490">光刻纳米金属线栅于像素上方：</text>
+  <text x="160" y="346" font-size="10" fill="#1e293b">• S₀ = I₀ + I₉₀（总强度）</text>
+  <text x="160" y="366" font-size="10" fill="#1e293b">• S₁ = I₀ − I₉₀,  S₂ = I₄₅ − I₁₃₅</text>
+  <text x="160" y="388" font-size="10" font-weight="700" fill="#4338ca">• DoLP = √(S₁²+S₂²)/S₀（区分反光）</text>
+  <text x="160" y="408" font-size="10" font-weight="700" fill="#4338ca">• AoP = ½ atan2(S₂, S₁)（表面法线）</text>
+  <text x="237" y="436" text-anchor="middle" font-size="9.5" fill="#dc2626">注意：相邻 2×2 空间坐标不同，直接相减会在边缘闹出偏振“拉链伪影”！</text>
+  <rect x="470" y="270" width="426" height="182" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="484" y="292" font-size="12.5" font-weight="800" fill="#6d28d9">5. 快照式片上多光谱阵列 MSFA（4×4 = 16 波段 / 5×5 = 25 波段）</text>
+  <rect x="490" y="314" width="22" height="22" rx="3" fill="hsl(0, 72%, 56%)" stroke="#ffffff"/>
+  <rect x="514" y="314" width="22" height="22" rx="3" fill="hsl(14, 72%, 56%)" stroke="#ffffff"/>
+  <rect x="538" y="314" width="22" height="22" rx="3" fill="hsl(29, 72%, 56%)" stroke="#ffffff"/>
+  <rect x="562" y="314" width="22" height="22" rx="3" fill="hsl(44, 72%, 56%)" stroke="#ffffff"/>
+  <rect x="490" y="338" width="22" height="22" rx="3" fill="hsl(58, 72%, 56%)" stroke="#ffffff"/>
+  <rect x="514" y="338" width="22" height="22" rx="3" fill="hsl(73, 72%, 56%)" stroke="#ffffff"/>
+  <rect x="538" y="338" width="22" height="22" rx="3" fill="hsl(88, 72%, 56%)" stroke="#ffffff"/>
+  <rect x="562" y="338" width="22" height="22" rx="3" fill="hsl(102, 72%, 56%)" stroke="#ffffff"/>
+  <rect x="490" y="362" width="22" height="22" rx="3" fill="hsl(117, 72%, 56%)" stroke="#ffffff"/>
+  <rect x="514" y="362" width="22" height="22" rx="3" fill="hsl(132, 72%, 56%)" stroke="#ffffff"/>
+  <rect x="538" y="362" width="22" height="22" rx="3" fill="hsl(146, 72%, 56%)" stroke="#ffffff"/>
+  <rect x="562" y="362" width="22" height="22" rx="3" fill="hsl(161, 72%, 56%)" stroke="#ffffff"/>
+  <rect x="490" y="386" width="22" height="22" rx="3" fill="hsl(176, 72%, 56%)" stroke="#ffffff"/>
+  <rect x="514" y="386" width="22" height="22" rx="3" fill="hsl(190, 72%, 56%)" stroke="#ffffff"/>
+  <rect x="538" y="386" width="22" height="22" rx="3" fill="hsl(205, 72%, 56%)" stroke="#ffffff"/>
+  <rect x="562" y="386" width="22" height="22" rx="3" fill="hsl(220, 72%, 56%)" stroke="#ffffff"/>
+  <text x="604" y="326" font-size="10.5" font-weight="800" fill="#6d28d9">破解“同色异谱”物料分选利器：</text>
+  <text x="604" y="348" font-size="10" fill="#1e293b">法布里–珀罗干涉窄带阵提取光谱指纹</text>
+  <text x="604" y="370" font-size="10" font-weight="700" fill="#dc2626">代价 1：单波段分辨率骤降至 1/16 或 1/25</text>
+  <text x="604" y="390" font-size="10" font-weight="700" fill="#dc2626">代价 2：边缘大 CRA 会诱发中心波长蓝移</text>
+  <text x="604" y="410" font-size="9.5" fill="#475569">（常需搭配低 CRA 远心镜头与光谱串扰矩阵）</text>
+</svg>
