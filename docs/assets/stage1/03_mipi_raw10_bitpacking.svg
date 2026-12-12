@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="410" viewBox="0 0 840 410" font-family="Segoe UI, Arial, sans-serif">
+  <title>MIPI CSI-2 RAW10 Bit Packing and PWL Companding</title>
+  <rect width="840" height="410" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <text x="420" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">MIPI CSI-2 RAW10 (4 Pixels / 5 Bytes) &amp; HDR Piecewise-Linear (PWL) Companding</text>
+  <rect x="40" y="58" width="120" height="56" rx="6" fill="#f8fafc" stroke="#6366f1" stroke-width="2"/>
+  <text x="100.0" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6366f1">Byte 0</text>
+  <text x="100.0" y="99" text-anchor="middle" font-size="11" fill="#1e293b">P0[9:2]</text>
+  <rect x="174" y="58" width="120" height="56" rx="6" fill="#f8fafc" stroke="#06b6d4" stroke-width="2"/>
+  <text x="234.0" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#06b6d4">Byte 1</text>
+  <text x="234.0" y="99" text-anchor="middle" font-size="11" fill="#1e293b">P1[9:2]</text>
+  <rect x="308" y="58" width="120" height="56" rx="6" fill="#f8fafc" stroke="#10b981" stroke-width="2"/>
+  <text x="368.0" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#10b981">Byte 2</text>
+  <text x="368.0" y="99" text-anchor="middle" font-size="11" fill="#1e293b">P2[9:2]</text>
+  <rect x="442" y="58" width="120" height="56" rx="6" fill="#f8fafc" stroke="#f59e0b" stroke-width="2"/>
+  <text x="502.0" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f59e0b">Byte 3</text>
+  <text x="502.0" y="99" text-anchor="middle" font-size="11" fill="#1e293b">P3[9:2]</text>
+  <rect x="576" y="58" width="230" height="56" rx="6" fill="#f8fafc" stroke="#ec4899" stroke-width="2"/>
+  <text x="691.0" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ec4899">Byte 4</text>
+  <text x="691.0" y="99" text-anchor="middle" font-size="11" fill="#1e293b">P3[1:0] P2[1:0] P1[1:0] P0[1:0]</text>
+  <line x1="84.0" y1="155" x2="84.0" y2="350" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="84.0" y1="350" x2="84.0" y2="354" stroke="#64748b" stroke-width="1"/>
+  <text x="84.0" y="367" text-anchor="middle" font-size="11" fill="#475569">0</text>
+  <line x1="256.3" y1="155" x2="256.3" y2="350" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="256.3" y1="350" x2="256.3" y2="354" stroke="#64748b" stroke-width="1"/>
+  <text x="256.3" y="367" text-anchor="middle" font-size="11" fill="#475569">262k</text>
+  <line x1="428.5" y1="155" x2="428.5" y2="350" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="428.5" y1="350" x2="428.5" y2="354" stroke="#64748b" stroke-width="1"/>
+  <text x="428.5" y="367" text-anchor="middle" font-size="11" fill="#475569">524k</text>
+  <line x1="600.8" y1="155" x2="600.8" y2="350" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="600.8" y1="350" x2="600.8" y2="354" stroke="#64748b" stroke-width="1"/>
+  <text x="600.8" y="367" text-anchor="middle" font-size="11" fill="#475569">786k</text>
+  <line x1="773.1" y1="155" x2="773.1" y2="350" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="773.1" y1="350" x2="773.1" y2="354" stroke="#64748b" stroke-width="1"/>
+  <text x="773.1" y="367" text-anchor="middle" font-size="11" fill="#475569">1048k (20-bit)</text>
+  <line x1="84" y1="350.0" x2="774" y2="350.0" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="80" y1="350.0" x2="84" y2="350.0" stroke="#64748b" stroke-width="1"/>
+  <text x="76" y="354.0" text-anchor="end" font-size="11" fill="#475569">0</text>
+  <line x1="84" y1="302.5" x2="774" y2="302.5" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="80" y1="302.5" x2="84" y2="302.5" stroke="#64748b" stroke-width="1"/>
+  <text x="76" y="306.5" text-anchor="end" font-size="11" fill="#475569">1024</text>
+  <line x1="84" y1="254.9" x2="774" y2="254.9" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="80" y1="254.9" x2="84" y2="254.9" stroke="#64748b" stroke-width="1"/>
+  <text x="76" y="258.9" text-anchor="end" font-size="11" fill="#475569">2048</text>
+  <line x1="84" y1="207.4" x2="774" y2="207.4" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="80" y1="207.4" x2="84" y2="207.4" stroke="#64748b" stroke-width="1"/>
+  <text x="76" y="211.4" text-anchor="end" font-size="11" fill="#475569">3072</text>
+  <line x1="84" y1="159.9" x2="774" y2="159.9" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="80" y1="159.9" x2="84" y2="159.9" stroke="#64748b" stroke-width="1"/>
+  <text x="76" y="163.9" text-anchor="end" font-size="11" fill="#475569">4095 (12-bit)</text>
+  <rect x="84" y="155" width="690" height="195" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="429.0" y="386" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">Linear Photon Signal (20-bit)</text>
+  <text x="42" y="252.5" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b" transform="rotate(-90 42 252.5)">MIPI Transmitted PWL (12-bit)</text>
+  <polyline fill="none" stroke="#8b5cf6" stroke-width="2.8" points="84.00,350.00 85.35,254.91 105.53,207.37 256.27,171.71 773.06,159.88"/>
+  <circle cx="84.0" cy="350.0" r="4.5" fill="#ec4899" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="85.3" cy="254.9" r="4.5" fill="#ec4899" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="105.5" cy="207.4" r="4.5" fill="#ec4899" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="256.3" cy="171.7" r="4.5" fill="#ec4899" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="773.1" cy="159.9" r="4.5" fill="#ec4899" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="304" y="217" font-size="11" font-weight="600" fill="#6d28d9">Steep 1× dark slope preserves low-light precision; compressed highlight slope fits 12-bit bus</text>
+</svg>

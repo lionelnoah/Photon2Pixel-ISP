@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="410" viewBox="0 0 820 410" font-family="Segoe UI, Arial, sans-serif">
+  <title>EMVA 1288 Photon Transfer Curve</title>
+  <rect width="820" height="410" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">EMVA 1288 Photon Transfer Curve (Two-Frame Difference Removes 1.5% PRNU)</text>
+  <line x1="78.0" y1="56" x2="78.0" y2="341" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="78.0" y1="341" x2="78.0" y2="345" stroke="#64748b" stroke-width="1"/>
+  <text x="78.0" y="358" text-anchor="middle" font-size="11" fill="#475569">1</text>
+  <line x1="262.2" y1="56" x2="262.2" y2="341" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="262.2" y1="341" x2="262.2" y2="345" stroke="#64748b" stroke-width="1"/>
+  <text x="262.2" y="358" text-anchor="middle" font-size="11" fill="#475569">10</text>
+  <line x1="446.4" y1="56" x2="446.4" y2="341" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="446.4" y1="341" x2="446.4" y2="345" stroke="#64748b" stroke-width="1"/>
+  <text x="446.4" y="358" text-anchor="middle" font-size="11" fill="#475569">100</text>
+  <line x1="630.6" y1="56" x2="630.6" y2="341" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="630.6" y1="341" x2="630.6" y2="345" stroke="#64748b" stroke-width="1"/>
+  <text x="630.6" y="358" text-anchor="middle" font-size="11" fill="#475569">1000</text>
+  <line x1="741.2" y1="56" x2="741.2" y2="341" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="741.2" y1="341" x2="741.2" y2="345" stroke="#64748b" stroke-width="1"/>
+  <text x="741.2" y="358" text-anchor="middle" font-size="11" fill="#475569">4000</text>
+  <line x1="78" y1="303.8" x2="778" y2="303.8" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="74" y1="303.8" x2="78" y2="303.8" stroke="#64748b" stroke-width="1"/>
+  <text x="70" y="307.8" text-anchor="end" font-size="11" fill="#475569">1</text>
+  <line x1="78" y1="241.9" x2="778" y2="241.9" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="74" y1="241.9" x2="78" y2="241.9" stroke="#64748b" stroke-width="1"/>
+  <text x="70" y="245.9" text-anchor="end" font-size="11" fill="#475569">3.16</text>
+  <line x1="78" y1="179.9" x2="778" y2="179.9" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="74" y1="179.9" x2="78" y2="179.9" stroke="#64748b" stroke-width="1"/>
+  <text x="70" y="183.9" text-anchor="end" font-size="11" fill="#475569">10</text>
+  <line x1="78" y1="118.0" x2="778" y2="118.0" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="74" y1="118.0" x2="78" y2="118.0" stroke="#64748b" stroke-width="1"/>
+  <text x="70" y="122.0" text-anchor="end" font-size="11" fill="#475569">31.6</text>
+  <line x1="78" y1="56.0" x2="778" y2="56.0" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="74" y1="56.0" x2="78" y2="56.0" stroke="#64748b" stroke-width="1"/>
+  <text x="70" y="60.0" text-anchor="end" font-size="11" fill="#475569">100</text>
+  <rect x="78" y="56" width="700" height="285" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="428.0" y="377" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">Net Mean Signal μ_DN (DN, log10)</text>
+  <text x="36" y="198.5" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b" transform="rotate(-90 36 198.5)">Temporal Noise σ_DN (DN, log10)</text>
+  <polyline fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="5 4" points="188.53,285.14 195.20,283.77 201.87,282.36 208.54,280.91 215.21,279.42 221.88,277.88 228.56,276.30 235.23,274.69 241.90,273.04 248.57,271.35 255.24,269.63 261.91,267.88 268.59,266.10 275.26,264.28 281.93,262.44 288.60,260.57 295.27,258.68 301.94,256.76 308.62,254.82 315.29,252.85 321.96,250.87 328.63,248.87 335.30,246.85 341.97,244.82 348.65,242.77 355.32,240.70 361.99,238.63 368.66,236.54 375.33,234.44 382.00,232.32 388.68,230.20 395.35,228.07 402.02,225.93 408.69,223.78 415.36,221.63 422.03,219.46 428.71,217.30 435.38,215.12 442.05,212.94 448.72,210.76 455.39,208.57 462.06,206.37 468.74,204.18 475.41,201.98 482.08,199.77 488.75,197.56 495.42,195.35 502.09,193.14 508.77,190.92 515.44,188.71 522.11,186.49 528.78,184.26 535.45,182.04 542.12,179.82 548.80,177.59 555.47,175.36 562.14,173.13 568.81,170.90 575.48,168.67 582.15,166.44 588.82,164.20 595.50,161.97 602.17,159.73 608.84,157.50 615.51,155.26 622.18,153.03 628.85,150.79 635.53,148.55 642.20,146.31 648.87,144.07 655.54,141.83 662.21,139.59 668.88,137.35 675.56,135.11 682.23,132.87 688.90,130.63 695.57,128.39 702.24,126.15 708.91,123.91 715.59,121.67"/>
+  <polyline fill="none" stroke="#0f172a" stroke-width="2.2" points="451.92,209.86 507.35,190.83 539.84,180.76 562.84,173.64 580.70,166.89 595.29,161.83 607.60,157.61 618.30,154.21 627.71,151.26 636.14,148.09 643.76,145.54 650.74,144.02 657.12,141.43 663.06,138.84 668.57,137.46 673.73,135.95 678.57,133.95 683.16,132.60 687.49,130.88 691.59,130.01 695.50,128.77 699.21,127.22 702.77,126.30 706.18,125.07 709.45,123.41 712.58,123.08 715.59,122.88 717.94,144.75 718.51,231.28 718.52,310.17 718.52,309.96 718.52,309.68 718.52,310.19 718.52,310.25 718.52,309.88"/>
+  <circle cx="451.9" cy="209.9" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="507.4" cy="190.8" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="539.8" cy="180.8" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="562.8" cy="173.6" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="580.7" cy="166.9" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="595.3" cy="161.8" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="607.6" cy="157.6" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="618.3" cy="154.2" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="627.7" cy="151.3" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="636.1" cy="148.1" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="643.8" cy="145.5" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="650.7" cy="144.0" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="657.1" cy="141.4" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="663.1" cy="138.8" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="668.6" cy="137.5" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="673.7" cy="136.0" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="678.6" cy="134.0" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="683.2" cy="132.6" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="687.5" cy="130.9" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="691.6" cy="130.0" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="695.5" cy="128.8" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="699.2" cy="127.2" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="702.8" cy="126.3" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="706.2" cy="125.1" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="709.4" cy="123.4" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="712.6" cy="123.1" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="715.6" cy="122.9" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="717.9" cy="144.7" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="718.5" cy="231.3" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="718.5" cy="310.2" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="718.5" cy="310.0" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="718.5" cy="309.7" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="718.5" cy="310.2" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="718.5" cy="310.2" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <circle cx="718.5" cy="309.9" r="3.2" fill="#06b6d4" stroke="#0f172a" stroke-width="0.8"/>
+  <rect x="96" y="72" width="310" height="82" rx="6" fill="#ffffff" stroke="#cbd5e1"/>  <text x="106" y="92" font-size="11.5" font-weight="700" fill="#0f172a">Recovered Sensor Parameters:</text>  <text x="106" y="110" font-size="11" fill="#334155">System Gain K = 0.301 DN/e⁻ (True: 0.300)</text>  <text x="106" y="127" font-size="11" fill="#334155">Read Noise σ_r = 2.98 e⁻ | FWC ≈ 9608 e⁻</text>  <text x="106" y="144" font-size="11" fill="#334155">Dynamic Range DR ≈ 70.2 dB (Slope = 1/2)</text>
+</svg>

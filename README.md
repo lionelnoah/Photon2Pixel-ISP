@@ -190,6 +190,7 @@ flowchart TD
 
 | Resource | Path | Highlights |
 | :--- | :--- | :--- |
+| **Interactive Web Textbook & Labs** | **[Online Reader](https://lionelnoah.github.io/Photon2Pixel-ISP/reader.html)** · **[Virtual Labs](https://lionelnoah.github.io/Photon2Pixel-ISP/labs.html)** | 浏览器端直接阅读主文/附文/附件（KaTeX+Mermaid+微交互速算）与运行 4 个实时 Canvas/SVG 实验 |
 | **Theory & Deep-Dive Docs** | [`docs/`](docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C.md) | 主文 + 2200+ 行概念公式附文 + 红外/CMOS/RAW/Bayer 四大专题附件 |
 | **Python Simulation Suite** | [`src/python/`](src/python/README.md) | 光子预算、EMVA 1288 PTC 标定拟合、MIPI 解包/BLC/PWL、Bayer 2D FFT 与偏振解算 |
 | **C++17 Core Operators** | [`src/cpp/`](src/cpp/README.md) | CMake 静态库：MIPI RAW10/12 解包、带符号 BLC、PWL 反压扩、DPC 与双帧统计 |

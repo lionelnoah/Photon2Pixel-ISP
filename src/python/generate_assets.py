@@ -14,6 +14,7 @@ import numpy as np
 PY_ROOT = Path(__file__).resolve().parent
 REPO_ROOT = PY_ROOT.parents[1]
 ASSETS_DIR = REPO_ROOT / "assets" / "stage1"
+DOCS_ASSETS_DIR = REPO_ROOT / "docs" / "assets" / "stage1"
 if str(PY_ROOT) not in sys.path:
     sys.path.insert(0, str(PY_ROOT))
 
@@ -494,6 +495,7 @@ def gen_04_bayer_2d_fft() -> None:
 
 def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    DOCS_ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     gen_01_planck_vs_silicon()
     gen_01_qe_and_absorption()
     gen_01_psf_mtf_system()
@@ -503,7 +505,11 @@ def main() -> None:
     gen_02_emva1288_ptc()
     gen_03_mipi_raw10_pwl()
     gen_04_bayer_2d_fft()
-    print(f"Generated 9 Stage 1 assets in {ASSETS_DIR}")
+    for svg_file in ASSETS_DIR.glob("*.svg"):
+        (DOCS_ASSETS_DIR / svg_file.name).write_text(
+            svg_file.read_text(encoding="utf-8"), encoding="utf-8"
+        )
+    print(f"Generated 9 Stage 1 assets in {ASSETS_DIR} and mirrored to {DOCS_ASSETS_DIR}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photon2Pixel · Stage 1 交互式虚拟实验室</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.1);
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: #263244;
+      --accent: #818cf8;
+      --accent-soft: rgba(129, 140, 248, 0.14);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .lab-tabs { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+    .lab-tab {
+      border: 1px solid var(--border); background: transparent; color: var(--text-muted);
+      padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .lab-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 22px 20px 56px; }
+    .lab-panel { display: none; }
+    .lab-panel.active { display: block; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 24px; box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1.32rem; }
+    .card p.lead { margin: 0 0 16px; color: var(--text-muted); font-size: 13px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .ctrl-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px; padding: 14px; background: var(--surface-alt); border-radius: 10px;
+      border: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .ctrl label {
+      display: flex; justify-content: space-between; font-size: 12px; font-weight: 600;
+      color: var(--text-muted); margin-bottom: 4px;
+    }
+    .ctrl input[type="range"], .ctrl select { width: 100%; accent-color: var(--accent); }
+    .ctrl select {
+      padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 12px;
+    }
+    .kpi-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+    .kpi {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 12px; font-size: 12.5px;
+    }
+    .kpi b { color: var(--accent); }
+    .viz-box {
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+      background: var(--surface-alt); text-align: center;
+    }
+    .viz-box h4 { margin: 0 0 8px; font-size: 12.5px; color: var(--text-muted); }
+    canvas {
+      image-rendering: pixelated; border-radius: 8px; border: 1px solid var(--border);
+      background: #0f172a; max-width: 100%; height: auto;
+    }
+    svg.plot {
+      width: 100%; height: auto; background: #ffffff; border-radius: 8px;
+      border: 1px solid var(--border); display: block;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="btn" href="index.html">← Roadmap</a>
+    <a class="btn" id="docJumpBtn" href="reader.html?doc=app">📖 对应教材章节</a>
+    <div class="lab-tabs">
+      <button class="lab-tab active" data-lab="lab1" onclick="selectLab('lab1')">🔬 Lab 01 · 光子/MTF/频闪</button>
+      <button class="lab-tab" data-lab="lab2" onclick="selectLab('lab2')">📡 Lab 02 · EMVA 1288 PTC</button>
+      <button class="lab-tab" data-lab="lab3" onclick="selectLab('lab3')">📸 Lab 03 · BLC 截断与 PWL</button>
+      <button class="lab-tab" data-lab="lab4" onclick="selectLab('lab4')">🟩 Lab 04 · Bayer 混叠与偏振</button>
+    </div>
+    <button class="btn" id="themeBtn" onclick="toggleTheme()">🌙 深色</button>
+  </header>
+
+  <main class="wrap">
+    <!-- ==================== LAB 1 ==================== -->
+    <section class="lab-panel active" id="lab1">
+      <div class="card">
+        <h2>Lab 01 · 曝光 vs 数字增益、系统级联 MTF 与 Rolling 频闪条带</h2>
+        <p class="lead">对应 <b>附文 A10–A13</b> 与 Python 实验 <code>01_a13_verification.py</code>：直观体验“数字增益不增加光子，无法改善 SNR”以及曝光时间与市电闪烁频率的共振关系。</p>
+
+        <div class="ctrl-grid">
+          <div class="ctrl"><label>基准短曝电子数 μ_e <span id="l1MuVal">80 e⁻</span></label><input id="l1Mu" type="range" min="30" max="400" step="10" value="80" oninput="runLab1()"></div>
+          <div class="ctrl"><label>数字增益倍数 / 真曝光倍率 <span id="l1MulVal">4.0×</span></label><input id="l1Mul" type="range" min="1" max="8" step="0.5" value="4" oninput="runLab1()"></div>
+          <div class="ctrl"><label>读出噪声 σ_r <span id="l1RnVal">3.0 e⁻</span></label><input id="l1Rn" type="range" min="1" max="8" step="0.5" value="3" oninput="runLab1()"></div>
+          <div class="ctrl"><label>工作光圈 f/# <span id="l1FnumVal">f/4.0</span></label><input id="l1Fnum" type="range" min="2.0" max="16" step="0.5" value="4.0" oninput="runLab1()"></div>
+          <div class="ctrl"><label>像面运动模糊 <span id="l1MotVal">3.5 μm</span></label><input id="l1Mot" type="range" min="0" max="14" step="0.5" value="3.5" oninput="runLab1()"></div>
+          <div class="ctrl"><label>Rolling 曝光 (100Hz 闪烁) <span id="l1ExpVal">3.0 ms</span></label><input id="l1Exp" type="range" min="1" max="20" step="0.5" value="3.0" oninput="runLab1()"></div>
+        </div>
+
+        <div class="kpi-row" id="l1Kpi"></div>
+
+        <div class="grid-2">
+          <div class="viz-box">
+            <h4>左半：短曝 × 数字增益放大 ｜ 右半：真实延长曝光收集更多光子（相同均值亮度对比）</h4>
+            <canvas id="l1NoiseCanvas" width="220" height="160"></canvas>
+          </div>
+          <div class="viz-box">
+            <h4>Rolling Shutter 100 Hz PWM 闪烁条带模拟（试着把曝光调到 10.0 ms 或 20.0 ms！）</h4>
+            <canvas id="l1FlickerCanvas" width="220" height="160"></canvas>
+          </div>
+        </div>
+        <div class="viz-box" style="margin-top:16px;">
+          <h4>预采样系统 MTF 级联（像素 3.45 μm，红色虚线为 Nyquist ≈ 145 lp/mm）</h4>
+          <svg id="l1MtfSvg" class="plot" viewBox="0 0 760 250"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LAB 2 ==================== -->
+    <section class="lab-panel" id="lab2">
+      <div class="card">
+        <h2>Lab 02 · EMVA 1288 光子转移曲线（PTC）虚拟标定台</h2>
+        <p class="lead">对应 <b>附件 02 第 5 节</b> 与 <code>02_emva1288_ptc_lab.py</code>：观察未剔除 PRNU 时单帧空间方差如何严重偏离理论直线，并验证同条件双帧差分还原系统增益 <i>K</i> 与读出噪声。</p>
+
+        <div class="ctrl-grid">
+          <div class="ctrl"><label>真实增益 K <span id="l2KVal">0.32 DN/e⁻</span></label><input id="l2K" type="range" min="0.10" max="0.60" step="0.02" value="0.32" oninput="runLab2()"></div>
+          <div class="ctrl"><label>读出噪声 σ_r <span id="l2RnVal">2.5 e⁻</span></label><input id="l2Rn" type="range" min="0.8" max="8.0" step="0.2" value="2.5" oninput="runLab2()"></div>
+          <div class="ctrl"><label>满阱容量 FWC <span id="l2FwcVal">10000 e⁻</span></label><input id="l2Fwc" type="range" min="4000" max="15000" step="500" value="10000" oninput="runLab2()"></div>
+          <div class="ctrl"><label>像素间 PRNU 非均匀性 <span id="l2PrnuVal">1.5%</span></label><input id="l2Prnu" type="range" min="0.0" max="3.0" step="0.1" value="1.5" oninput="runLab2()"></div>
+        </div>
+
+        <div class="kpi-row" id="l2Kpi"></div>
+        <div class="viz-box">
+          <h4>双对数 PTC 曲线：青色实线 = EMVA 双帧差分（斜率 1/2 反演真值）｜ 红色虚线 = 单帧方差（被 PRNU 斜率 1 污染）</h4>
+          <svg id="l2PtcSvg" class="plot" viewBox="0 0 780 320"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LAB 3 ==================== -->
+    <section class="lab-panel" id="lab3">
+      <div class="card">
+        <h2>Lab 03 · 暗部 BLC 零截断偏差直方图 &amp; 20-bit→12-bit PWL 分段压扩</h2>
+        <p class="lead">对应 <b>附件 03 第 4 节</b> 与 <code>03_raw_unpack_blc_pwl.py</code>：直观查看黑电平扣减时若做 <code>max(0, x-B)</code> 截断如何抬高暗部均值并摧毁对称高斯分布，以及 PWL 曲线各斜率段的噪声缩放效应。</p>
+
+        <div class="ctrl-grid">
+          <div class="ctrl"><label>暗光净信号均值 <span id="l3SigVal">0.0 e⁻</span></label><input id="l3Sig" type="range" min="0" max="10" step="0.5" value="0" oninput="runLab3()"></div>
+          <div class="ctrl"><label>读出噪声 σ_r <span id="l3RnVal">3.0 DN</span></label><input id="l3Rn" type="range" min="1.0" max="8.0" step="0.5" value="3.0" oninput="runLab3()"></div>
+          <div class="ctrl"><label>PWL 拐点压缩比（高光段） <span id="l3PwlVal">1/32×</span></label><input id="l3Pwl" type="range" min="4" max="64" step="4" value="32" oninput="runLab3()"></div>
+        </div>
+
+        <div class="kpi-row" id="l3Kpi"></div>
+        <div class="grid-2">
+          <div class="viz-box">
+            <h4>暗部 BLC 分布对照：蓝 = 保留有符号浮点 ｜ 红 = 过早 Zero-Clipping 堆出零点尖峰</h4>
+            <svg id="l3HistSvg" class="plot" viewBox="0 0 420 260"></svg>
+          </div>
+          <div class="viz-box">
+            <h4>PWL 分段线性压扩曲线（高光段压缩后解压噪声方差按斜率平方放大）</h4>
+            <svg id="l3PwlSvg" class="plot" viewBox="0 0 420 260"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LAB 4 ==================== -->
+    <section class="lab-panel" id="lab4">
+      <div class="card">
+        <h2>Lab 04 · Bayer 采样混叠摩尔纹、2D FFT 频谱与 DoFP 偏振求解</h2>
+        <p class="lead">对应 <b>附件 04</b> 与 <code>04_bayer_fft_moire_pol.py</code>：在径向高频靶上实时观察 RGGB 采样伪彩与双折射 OLPF 抑制效果，通过实时 2D FFT 定位 <i>L</i> / <i>C</i><sub>1</sub> / <i>C</i><sub>2</sub> 边带，并交互调节入射角验证 Brewster 角偏振态。</p>
+
+        <div class="ctrl-grid">
+          <div class="ctrl"><label>空间采样显示模式</label>
+            <select id="l4Mode" onchange="runLab4()">
+              <option value="bayer_demosaic">RGGB 采样 + 简易插值（暴露彩色摩尔纹）</option>
+              <option value="olpf_bayer">加装双折射 OLPF 后再 RGGB 采样插值</option>
+              <option value="gt">理想连续原图（无 CFA 采样损失）</option>
+              <option value="mosaic">原始单通道 RGGB 马赛克灰度图</option>
+            </select>
+          </div>
+          <div class="ctrl"><label>物体表面倾角（空气→玻璃 n₂=1.5） <span id="l4AngVal">56°</span></label><input id="l4Ang" type="range" min="0" max="85" step="1" value="56" oninput="runLab4()"></div>
+          <div class="ctrl"><label>表面方位角 AoP <span id="l4AopVal">35°</span></label><input id="l4Aop" type="range" min="-90" max="90" step="5" value="35" oninput="runLab4()"></div>
+        </div>
+
+        <div class="kpi-row" id="l4Kpi"></div>
+        <div class="grid-2" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));">
+          <div class="viz-box">
+            <h4>192×192 径向高频靶图实时重建对比</h4>
+            <canvas id="l4ZoneCanvas" width="192" height="192"></canvas>
+          </div>
+          <div class="viz-box">
+            <h4>64×64 RGGB 马赛克实时 2D FFT 频谱（中心 L · 四角 C₁ · 边中点 C₂）</h4>
+            <canvas id="l4FftCanvas" width="192" height="192"></canvas>
+          </div>
+          <div class="viz-box">
+            <h4>DoFP 偏振球反射模拟：左图 S₀ 总光强 ｜ 右图 DoLP 偏振度热力</h4>
+            <canvas id="l4PolCanvas" width="192" height="192"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const LAB_DOCS = {
+      lab1: "reader.html?doc=app#experiments",
+      lab2: "reader.html?doc=att02#emva1288-ptc",
+      lab3: "reader.html?doc=att03#blc-ob",
+      lab4: "reader.html?doc=att04#bayer-modulation"
+    };
+
+    function initTheme() {
+      const saved = localStorage.getItem("p2p_theme") || "light";
+      document.documentElement.setAttribute("data-theme", saved);
+      document.getElementById("themeBtn").textContent = saved === "dark" ? "☀️ 浅色" : "🌙 深色";
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", cur);
+      localStorage.setItem("p2p_theme", cur);
+      document.getElementById("themeBtn").textContent = cur === "dark" ? "☀️ 浅色" : "🌙 深色";
+    }
+
+    function selectLab(id) {
+      if (!LAB_DOCS[id]) id = "lab1";
+      document.querySelectorAll(".lab-tab").forEach(b => b.classList.toggle("active", b.dataset.lab === id));
+      document.querySelectorAll(".lab-panel").forEach(p => p.classList.toggle("active", p.id === id));
+      document.getElementById("docJumpBtn").href = LAB_DOCS[id];
+      history.replaceState(null, "", "#" + id);
+      if (id === "lab1") runLab1();
+      if (id === "lab2") runLab2();
+      if (id === "lab3") runLab3();
+      if (id === "lab4") runLab4();
+    }
+
+    /* Deterministic lightweight PRNG + Gaussian helper */
+    function mulberry32(a) {
+      return function() {
+        let t = a += 0x6D2B79F5;
+        t = Math.imul(t ^ t >>> 15, t | 1);
+        t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    function randn(rng) {
+      const u1 = Math.max(1e-9, rng());
+      const u2 = rng();
+      return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+    }
+    function poissonApprox(lam, rng) {
+      if (lam <= 0) return 0;
+      if (lam > 30) return Math.max(0, Math.round(lam + Math.sqrt(lam) * randn(rng)));
+      let L = Math.exp(-lam), k = 0, p = 1;
+      do { k++; p *= rng(); } while (p > L);
+      return k - 1;
+    }
+    const sinc = x => Math.abs(x) < 1e-9 ? 1.0 : Math.sin(Math.PI * x) / (Math.PI * x);
+
+    /* ==================== LAB 1 ==================== */
+    function runLab1() {
+      const mu = Number(document.getElementById("l1Mu").value);
+      const mul = Number(document.getElementById("l1Mul").value);
+      const rn = Number(document.getElementById("l1Rn").value);
+      const fnum = Number(document.getElementById("l1Fnum").value);
+      const motUm = Number(document.getElementById("l1Mot").value);
+      const expMs = Number(document.getElementById("l1Exp").value);
+
+      document.getElementById("l1MuVal").textContent = `${mu} e⁻`;
+      document.getElementById("l1MulVal").textContent = `${mul.toFixed(1)}×`;
+      document.getElementById("l1RnVal").textContent = `${rn.toFixed(1)} e⁻`;
+      document.getElementById("l1FnumVal").textContent = `f/${fnum.toFixed(1)}`;
+      document.getElementById("l1MotVal").textContent = `${motUm.toFixed(1)} μm`;
+      document.getElementById("l1ExpVal").textContent = `${expMs.toFixed(1)} ms`;
+
+      const snrShort = mu / Math.sqrt(mu + rn * rn);
+      const muLong = mu * mul;
+      const snrLong = muLong / Math.sqrt(muLong + rn * rn);
+      const airy = 2.44 * 0.55 * fnum;
+
+      document.getElementById("l1Kpi").innerHTML = `
+        <div class="kpi">短曝 + ${mul}×数字增益 SNR: <b>${snrShort.toFixed(1)}</b></div>
+        <div class="kpi">真 ${mul}×延长曝光 (${muLong.toFixed(0)} e⁻) SNR: <b>${snrLong.toFixed(1)}</b></div>
+        <div class="kpi">550 nm Airy 斑直径: <b>${airy.toFixed(2)} μm</b></div>`;
+
+      // Render Side-by-Side Noise Canvas
+      const c1 = document.getElementById("l1NoiseCanvas"), ctx1 = c1.getContext("2d");
+      const img1 = ctx1.createImageData(220, 160);
+      const rng = mulberry32(42);
+      const dispScale = 160 / Math.max(muLong * 1.25, 1);
+      for (let y = 0; y < 160; y++) {
+        for (let x = 0; x < 220; x++) {
+          const idx = (y * 220 + x) * 4;
+          if (Math.abs(x - 110) < 1) {
+            img1.data[idx] = 99; img1.data[idx+1] = 102; img1.data[idx+2] = 241; img1.data[idx+3] = 255; continue;
+          }
+          // Weak 12% sine detail pattern
+          const mod = 1 + 0.12 * Math.sin(0.28 * x + 0.14 * y);
+          let val;
+          if (x < 110) {
+            const e = poissonApprox(mu * mod, rng) + rn * randn(rng);
+            val = e * mul * dispScale;
+          } else {
+            const e = poissonApprox(muLong * mod, rng) + rn * randn(rng);
+            val = e * dispScale;
+          }
+          const u = Math.max(0, Math.min(255, Math.round(val)));
+          img1.data[idx] = u; img1.data[idx+1] = u; img1.data[idx+2] = u; img1.data[idx+3] = 255;
+        }
+      }
+      ctx1.putImageData(img1, 0, 0);
+
+      // Render Rolling Shutter Flicker Canvas (100 Hz light, row read time = 62.5 us -> 160 rows = 10 ms)
+      const c2 = document.getElementById("l1FlickerCanvas"), ctx2 = c2.getContext("2d");
+      const img2 = ctx2.createImageData(220, 160);
+      const tRow = 62.5e-6, tExp = expMs * 1e-3, omega = 2 * Math.PI * 100;
+      for (let y = 0; y < 160; y++) {
+        const ts = y * tRow;
+        const avg = 1 + 0.55 * (Math.cos(omega * ts) - Math.cos(omega * (ts + tExp))) / (omega * tExp);
+        const u = Math.max(0, Math.min(255, Math.round(avg * 170)));
+        for (let x = 0; x < 220; x++) {
+          const idx = (y * 220 + x) * 4;
+          img2.data[idx] = u; img2.data[idx+1] = u; img2.data[idx+2] = Math.min(255, u + 10); img2.data[idx+3] = 255;
+        }
+      }
+      ctx2.putImageData(img2, 0, 0);
+
+      // Render Cascaded MTF SVG
+      const svg = document.getElementById("l1MtfSvg");
+      const px0 = 55, py0 = 20, pw = 675, ph = 185, maxNu = 250;
+      const nyq = 1 / (2 * 0.00345);
+      const ptsDiff = [], ptsPix = [], ptsMot = [], ptsTot = [];
+      const nuC = 1 / (0.00055 * fnum);
+      for (let i = 0; i <= 120; i++) {
+        const nu = (i / 120) * maxNu;
+        const r = Math.min(1, nu / nuC);
+        const mDiff = nu >= nuC ? 0 : (2 / Math.PI) * (Math.acos(r) - r * Math.sqrt(1 - r * r));
+        const mPix = Math.abs(sinc(0.00345 * nu));
+        const mMot = motUm > 0 ? Math.abs(sinc(motUm * 1e-3 * nu)) : 1.0;
+        const mTot = mDiff * mPix * mMot;
+        const xp = (px0 + (nu / maxNu) * pw).toFixed(1);
+        ptsDiff.push(`${xp},${(py0 + ph * (1 - mDiff)).toFixed(1)}`);
+        ptsPix.push(`${xp},${(py0 + ph * (1 - mPix)).toFixed(1)}`);
+        ptsMot.push(`${xp},${(py0 + ph * (1 - mMot)).toFixed(1)}`);
+        ptsTot.push(`${xp},${(py0 + ph * (1 - mTot)).toFixed(1)}`);
+      }
+      const xNyq = (px0 + (nyq / maxNu) * pw).toFixed(1);
+      svg.innerHTML = `
+        <rect x="${px0}" y="${py0}" width="${pw}" height="${ph}" fill="none" stroke="#94a3b8"/>
+        <line x1="${xNyq}" y1="${py0}" x2="${xNyq}" y2="${py0+ph}" stroke="#ef4444" stroke-dasharray="5 4" stroke-width="1.5"/>
+        <text x="${Number(xNyq)+5}" y="${py0+15}" font-size="11" fill="#ef4444" font-weight="700">Nyquist ~145 lp/mm</text>
+        <polyline fill="none" stroke="#6366f1" stroke-width="1.8" points="${ptsDiff.join(" ")}"/>
+        <polyline fill="none" stroke="#06b6d4" stroke-width="1.8" points="${ptsPix.join(" ")}"/>
+        <polyline fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 3" points="${ptsMot.join(" ")}"/>
+        <polyline fill="none" stroke="#0f172a" stroke-width="2.8" points="${ptsTot.join(" ")}"/>
+        <text x="${px0+pw/2}" y="${py0+ph+24}" text-anchor="middle" font-size="11.5" fill="#334155">空间频率 (lp/mm) ｜ 紫=衍射 · 青=像元sinc · 橙=运动 · 黑=总MTF</text>
+        <text x="${px0-8}" y="${py0+10}" text-anchor="end" font-size="10.5" fill="#475569">1.0</text>
+        <text x="${px0-8}" y="${py0+ph}" text-anchor="end" font-size="10.5" fill="#475569">0.0</text>`;
+    }
+
+    /* ==================== LAB 2 ==================== */
+    function runLab2() {
+      const kTrue = Number(document.getElementById("l2K").value);
+      const rnTrue = Number(document.getElementById("l2Rn").value);
+      const fwc = Number(document.getElementById("l2Fwc").value);
+      const prnu = Number(document.getElementById("l2Prnu").value) / 100;
+
+      document.getElementById("l2KVal").textContent = `${kTrue.toFixed(2)} DN/e⁻`;
+      document.getElementById("l2RnVal").textContent = `${rnTrue.toFixed(1)} e⁻`;
+      document.getElementById("l2FwcVal").textContent = `${fwc} e⁻`;
+      document.getElementById("l2PrnuVal").textContent = `${(prnu*100).toFixed(1)}%`;
+
+      const rng = mulberry32(2026);
+      const nPix = 2500;
+      const prnuMap = Array.from({length: nPix}, () => 1 + prnu * randn(rng));
+      const levels = [];
+      for (let i = 0; i < 24; i++) levels.push(Math.pow(10, 0.7 + (i / 23) * (Math.log10(fwc * 1.2) - 0.7)));
+
+      const mus = [], sigDiff = [], sigSingle = [];
+      for (const muE of levels) {
+        let sumA = 0, sumB = 0, sumSqA = 0, sumDiff = 0, sumDiffSq = 0;
+        for (let i = 0; i < nPix; i++) {
+          const lam = muE * prnuMap[i];
+          const ea = Math.min(fwc, poissonApprox(lam, rng));
+          const eb = Math.min(fwc, poissonApprox(lam, rng));
+          const a = kTrue * (ea + rnTrue * randn(rng));
+          const b = kTrue * (eb + rnTrue * randn(rng));
+          sumA += a; sumB += b; sumSqA += a * a;
+          const d = a - b; sumDiff += d; sumDiffSq += d * d;
+        }
+        const m = 0.5 * (sumA + sumB) / nPix;
+        const mA = sumA / nPix;
+        const vSingle = Math.max(1e-6, sumSqA / nPix - mA * mA);
+        const vDiff = Math.max(1e-6, 0.5 * (sumDiffSq / nPix - (sumDiff / nPix) ** 2));
+        mus.push(Math.max(1.0, m));
+        sigSingle.push(Math.sqrt(vSingle));
+        sigDiff.push(Math.sqrt(vDiff));
+      }
+
+      // Find peak diff variance and linear fit [5%..70%]
+      let peakIdx = 0;
+      for (let i = 1; i < sigDiff.length; i++) if (sigDiff[i] > sigDiff[peakIdx]) peakIdx = i;
+      const satDn = mus[peakIdx];
+      let sx = 0, sy = 0, sxx = 0, sxy = 0, cnt = 0;
+      for (let i = 0; i <= peakIdx; i++) {
+        if (mus[i] >= 0.05 * satDn && mus[i] <= 0.70 * satDn) {
+          const x = mus[i], y = sigDiff[i] ** 2;
+          sx += x; sy += y; sxx += x * x; sxy += x * y; cnt++;
+        }
+      }
+      const kRec = cnt >= 2 ? (cnt * sxy - sx * sy) / Math.max(1e-9, cnt * sxx - sx * sx) : kTrue;
+      const rnDnRec = sigDiff[0];
+      const rnERec = rnDnRec / Math.max(kRec, 1e-6);
+      const satERec = satDn / Math.max(kRec, 1e-6);
+      const drDb = 20 * Math.log10(Math.max(1, satERec / Math.max(0.1, rnERec)));
+
+      document.getElementById("l2Kpi").innerHTML = `
+        <div class="kpi">反演系统增益 K: <b>${kRec.toFixed(3)}</b> (真值 ${kTrue.toFixed(2)})</div>
+        <div class="kpi">反演读出噪声 σ_r: <b>${rnERec.toFixed(2)} e⁻</b> (真值 ${rnTrue.toFixed(1)})</div>
+        <div class="kpi">反演饱和容量: <b>${satERec.toFixed(0)} e⁻</b> (真值 ${fwc})</div>
+        <div class="kpi">动态范围 DR: <b>${drDb.toFixed(1)} dB</b></div>`;
+
+      const svg = document.getElementById("l2PtcSvg");
+      const px0 = 64, py0 = 20, pw = 680, ph = 250;
+      const lxMin = 0, lxMax = 4.0, lyMin = -0.5, lyMax = 2.6;
+      const mapX = lx => px0 + ((lx - lxMin) / (lxMax - lxMin)) * pw;
+      const mapY = ly => py0 + ph - ((ly - lyMin) / (lyMax - lyMin)) * ph;
+
+      const ptsD = mus.map((m, i) => `${mapX(Math.log10(m)).toFixed(1)},${mapY(Math.log10(sigDiff[i])).toFixed(1)}`);
+      const ptsS = mus.map((m, i) => `${mapX(Math.log10(m)).toFixed(1)},${mapY(Math.log10(sigSingle[i])).toFixed(1)}`);
+      svg.innerHTML = `
+        <rect x="${px0}" y="${py0}" width="${pw}" height="${ph}" fill="none" stroke="#94a3b8"/>
+        <polyline fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 4" points="${ptsS.join(" ")}"/>
+        <polyline fill="none" stroke="#06b6d4" stroke-width="2.6" points="${ptsD.join(" ")}"/>
+        ${mus.map((m, i) => `<circle cx="${mapX(Math.log10(m)).toFixed(1)}" cy="${mapY(Math.log10(sigDiff[i])).toFixed(1)}" r="3.2" fill="#0f172a"/>`).join("")}
+        <text x="${px0+pw/2}" y="${py0+ph+28}" text-anchor="middle" font-size="12" fill="#334155">log₁₀(净均值信号 μ_DN) ｜ 纵轴: log₁₀(噪声标准差 σ_DN)</text>`;
+    }
+
+    /* ==================== LAB 3 ==================== */
+    function runLab3() {
+      const sig = Number(document.getElementById("l3Sig").value);
+      const rn = Number(document.getElementById("l3Rn").value);
+      const ratio = Number(document.getElementById("l3Pwl").value);
+      document.getElementById("l3SigVal").textContent = `${sig.toFixed(1)} e⁻`;
+      document.getElementById("l3RnVal").textContent = `${rn.toFixed(1)} DN`;
+      document.getElementById("l3PwlVal").textContent = `1/${ratio}×`;
+
+      const rng = mulberry32(99);
+      const N = 12000;
+      const bins = 41; // [-20 .. +20]
+      const hSigned = new Array(bins).fill(0);
+      const hClip = new Array(bins).fill(0);
+      let sumS = 0, sumC = 0;
+      for (let i = 0; i < N; i++) {
+        const val = Math.round(sig + rn * randn(rng));
+        const valClip = Math.max(0, val);
+        sumS += val; sumC += valClip;
+        const b1 = Math.max(0, Math.min(bins - 1, val + 20));
+        const b2 = Math.max(0, Math.min(bins - 1, valClip + 20));
+        hSigned[b1]++; hClip[b2]++;
+      }
+      const meanS = sumS / N, meanC = sumC / N;
+      document.getElementById("l3Kpi").innerHTML = `
+        <div class="kpi">真实期望均值: <b>${sig.toFixed(2)} DN</b></div>
+        <div class="kpi">保留有符号 BLC 实测均值: <b>${meanS.toFixed(2)} DN</b> (无偏!)</div>
+        <div class="kpi">Zero-Clipping 截断均值: <b style="color:#ef4444;">+${meanC.toFixed(2)} DN (偏高 ${(meanC-meanS).toFixed(2)} DN!)</b></div>
+        <div class="kpi">高光段 PWL 反压扩噪声方差放大: <b>${(ratio*ratio)}×</b></div>`;
+
+      const hSvg = document.getElementById("l3HistSvg");
+      const maxH = Math.max(...hSigned, ...hClip, 1);
+      const bw = 350 / bins;
+      let bars = "";
+      for (let b = 0; b < bins; b++) {
+        const x = 35 + b * bw;
+        const hs = (hSigned[b] / maxH) * 185;
+        const hc = (hClip[b] / maxH) * 185;
+        bars += `<rect x="${x.toFixed(1)}" y="${(210-hs).toFixed(1)}" width="${(bw*0.8).toFixed(1)}" height="${hs.toFixed(1)}" fill="#3b82f6" opacity="0.55"/>`;
+        bars += `<rect x="${(x+bw*0.2).toFixed(1)}" y="${(210-hc).toFixed(1)}" width="${(bw*0.6).toFixed(1)}" height="${hc.toFixed(1)}" fill="#ef4444" opacity="0.55"/>`;
+      }
+      const xZero = 35 + 20 * bw;
+      hSvg.innerHTML = `<rect x="35" y="18" width="350" height="192" fill="none" stroke="#94a3b8"/>
+        <line x1="${xZero.toFixed(1)}" y1="18" x2="${xZero.toFixed(1)}" y2="210" stroke="#0f172a" stroke-dasharray="4 3"/>
+        ${bars}
+        <text x="${xZero.toFixed(1)}" y="228" text-anchor="middle" font-size="11" fill="#0f172a">0 DN (黑电平扣清后)</text>`;
+
+      // PWL curve SVG
+      const pSvg = document.getElementById("l3PwlSvg");
+      const k1 = 1024;
+      const y1 = 1024;
+      const k2 = 16384;
+      const y2 = 1024 + (k2 - k1) / 4;
+      const kMax = k2 + (4095 - y2) * ratio;
+      const pts = [[0,0],[k1,y1],[k2,y2],[kMax,4095]].map(([lx, cy]) =>
+        `${(45 + (lx / kMax) * 340).toFixed(1)},${(210 - (cy / 4095) * 185).toFixed(1)}`
+      );
+      pSvg.innerHTML = `<rect x="45" y="18" width="340" height="192" fill="none" stroke="#94a3b8"/>
+        <polyline fill="none" stroke="#8b5cf6" stroke-width="2.8" points="${pts.join(" ")}"/>
+        <text x="215" y="232" text-anchor="middle" font-size="11" fill="#334155">线性光子域 (0 ~ ${Math.round(kMax).toLocaleString()}) → 12-bit PWL (0~4095)</text>`;
+    }
+
+    /* ==================== LAB 4 ==================== */
+    function fft1D(re, im, invert = false) {
+      const n = re.length;
+      for (let i = 1, j = 0; i < n; i++) {
+        let bit = n >> 1;
+        for (; j & bit; bit >>= 1) j ^= bit;
+        j ^= bit;
+        if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; }
+      }
+      for (let len = 2; len <= n; len <<= 1) {
+        const ang = 2 * Math.PI / len * (invert ? 1 : -1);
+        const wlenRe = Math.cos(ang), wlenIm = Math.sin(ang);
+        for (let i = 0; i < n; i += len) {
+          let wRe = 1, wIm = 0;
+          for (let j = 0; j < len / 2; j++) {
+            const uRe = re[i + j], uIm = im[i + j];
+            const vRe = re[i + j + len / 2] * wRe - im[i + j + len / 2] * wIm;
+            const vIm = re[i + j + len / 2] * wIm + im[i + j + len / 2] * wRe;
+            re[i + j] = uRe + vRe; im[i + j] = uIm + vIm;
+            re[i + j + len / 2] = uRe - vRe; im[i + j + len / 2] = uIm - vIm;
+            const nextW = wRe * wlenRe - wIm * wlenIm;
+            wIm = wRe * wlenIm + wIm * wlenRe;
+            wRe = nextW;
+          }
+        }
+      }
+    }
+
+    function runLab4() {
+      const mode = document.getElementById("l4Mode").value;
+      const angDeg = Number(document.getElementById("l4Ang").value);
+      const aopDeg = Number(document.getElementById("l4Aop").value);
+      document.getElementById("l4AngVal").textContent = `${angDeg}°`;
+      document.getElementById("l4AopVal").textContent = `${aopDeg}°`;
+
+      // Zone Plate 192x192
+      const S = 192;
+      const gtR = new Float32Array(S * S), gtG = new Float32Array(S * S), gtB = new Float32Array(S * S);
+      const scale = S * 0.25;
+      const evalZP = (xx, yy) => 0.5 + 0.45 * Math.cos(Math.PI * scale * (xx * xx + yy * yy));
+      for (let y = 0; y < S; y++) {
+        const ny = (y / (S - 1)) * 2 - 1;
+        for (let x = 0; x < S; x++) {
+          const nx = (x / (S - 1)) * 2 - 1;
+          let lum;
+          if (mode === "olpf_bayer") {
+            // 4-point birefringent OLPF split by delta = 1 px
+            const dx = 1 / (S - 1), dy = 1 / (S - 1);
+            lum = 0.25 * (evalZP(nx - dx, ny - dy) + evalZP(nx + dx, ny - dy) + evalZP(nx - dx, ny + dy) + evalZP(nx + dx, ny + dy));
+          } else {
+            lum = evalZP(nx, ny);
+          }
+          const idx = y * S + x;
+          gtR[idx] = lum * 1.0; gtG[idx] = lum * 0.92; gtB[idx] = lum * 0.80;
+        }
+      }
+
+      // Sample RGGB mosaic
+      const mosaic = new Float32Array(S * S);
+      for (let y = 0; y < S; y++) {
+        for (let x = 0; x < S; x++) {
+          const idx = y * S + x;
+          const rp = y & 1, cp = x & 1;
+          if (rp === 0 && cp === 0) mosaic[idx] = gtR[idx];
+          else if (rp === 1 && cp === 1) mosaic[idx] = gtB[idx];
+          else mosaic[idx] = gtG[idx];
+        }
+      }
+
+      // Draw Zone Plate Canvas
+      const zc = document.getElementById("l4ZoneCanvas"), zctx = zc.getContext("2d");
+      const zImg = zctx.createImageData(S, S);
+      for (let y = 0; y < S; y++) {
+        for (let x = 0; x < S; x++) {
+          const idx = y * S + x, p = idx * 4;
+          let r, g, b;
+          if (mode === "gt") {
+            r = gtR[idx]; g = gtG[idx]; b = gtB[idx];
+          } else if (mode === "mosaic") {
+            r = g = b = mosaic[idx];
+          } else {
+            // Simple nearest/bilinear RGGB demosaic intentionally exposing Moire vs OLPF suppression
+            const x0 = Math.max(0, x - 1), x1 = Math.min(S - 1, x + 1);
+            const y0 = Math.max(0, y - 1), y1 = Math.min(S - 1, y + 1);
+            const rp = y & 1, cp = x & 1;
+            if (rp === 0 && cp === 0) {
+              r = mosaic[idx];
+              g = 0.25 * (mosaic[y*S+x0] + mosaic[y*S+x1] + mosaic[y0*S+x] + mosaic[y1*S+x]);
+              b = 0.25 * (mosaic[y0*S+x0] + mosaic[y0*S+x1] + mosaic[y1*S+x0] + mosaic[y1*S+x1]);
+            } else if (rp === 1 && cp === 1) {
+              b = mosaic[idx];
+              g = 0.25 * (mosaic[y*S+x0] + mosaic[y*S+x1] + mosaic[y0*S+x] + mosaic[y1*S+x]);
+              r = 0.25 * (mosaic[y0*S+x0] + mosaic[y0*S+x1] + mosaic[y1*S+x0] + mosaic[y1*S+x1]);
+            } else if (rp === 0 && cp === 1) {
+              g = mosaic[idx];
+              r = 0.5 * (mosaic[y*S+x0] + mosaic[y*S+x1]);
+              b = 0.5 * (mosaic[y0*S+x] + mosaic[y1*S+x]);
+            } else {
+              g = mosaic[idx];
+              b = 0.5 * (mosaic[y*S+x0] + mosaic[y*S+x1]);
+              r = 0.5 * (mosaic[y0*S+x] + mosaic[y1*S+x]);
+            }
+          }
+          zImg.data[p] = Math.max(0, Math.min(255, Math.round(r * 255)));
+          zImg.data[p+1] = Math.max(0, Math.min(255, Math.round(g * 255)));
+          zImg.data[p+2] = Math.max(0, Math.min(255, Math.round(b * 255)));
+          zImg.data[p+3] = 255;
+        }
+      }
+      zctx.putImageData(zImg, 0, 0);
+
+      // Compute 64x64 2D FFT of center 64x64 mosaic patch (or whole downsampled)
+      const F = 64;
+      const reGrid = Array.from({length: F}, () => new Float64Array(F));
+      const imGrid = Array.from({length: F}, () => new Float64Array(F));
+      const off = (S - F) >> 1;
+      let meanM = 0;
+      for (let y = 0; y < F; y++) for (let x = 0; x < F; x++) meanM += mosaic[(y * 2 + 32) * S + (x * 2 + 32)]; // Wait: step 1 preserves Nyquist!
+      // Use central crop step=1 for exact Bayer modulation frequencies
+      meanM = 0;
+      for (let y = 0; y < F; y++) for (let x = 0; x < F; x++) meanM += mosaic[(y + off) * S + (x + off)];
+      meanM /= (F * F);
+      for (let y = 0; y < F; y++) {
+        const wy = 0.5 * (1 - Math.cos(2 * Math.PI * y / (F - 1)));
+        for (let x = 0; x < F; x++) {
+          const wx = 0.5 * (1 - Math.cos(2 * Math.PI * x / (F - 1)));
+          reGrid[y][x] = (mosaic[(y + off) * S + (x + off)] - meanM) * wx * wy;
+        }
+        fft1D(reGrid[y], imGrid[y]);
+      }
+      for (let x = 0; x < F; x++) {
+        const colRe = new Float64Array(F), colIm = new Float64Array(F);
+        for (let y = 0; y < F; y++) { colRe[y] = reGrid[y][x]; colIm[y] = imGrid[y][x]; }
+        fft1D(colRe, colIm);
+        for (let y = 0; y < F; y++) { reGrid[y][x] = colRe[y]; imGrid[y][x] = colIm[y]; }
+      }
+      const magDb = new Float32Array(F * F);
+      let maxMag = 1e-9;
+      for (let y = 0; y < F; y++) for (let x = 0; x < F; x++) {
+        const m = Math.hypot(reGrid[y][x], imGrid[y][x]);
+        if (m > maxMag) maxMag = m;
+      }
+      const fc = document.getElementById("l4FftCanvas"), fctx = fc.getContext("2d");
+      const fImg = fctx.createImageData(192, 192);
+      for (let sy = 0; sy < 192; sy++) {
+        const fy = ((Math.floor(sy / 3) + F / 2) % F);
+        for (let sx = 0; sx < 192; sx++) {
+          const fx = ((Math.floor(sx / 3) + F / 2) % F);
+          const db = 20 * Math.log10(Math.hypot(reGrid[fy][fx], imGrid[fy][fx]) / maxMag + 1e-5);
+          const v = Math.max(0, Math.min(1, (db + 55) / 55));
+          const p = (sy * 192 + sx) * 4;
+          fImg.data[p] = Math.round(255 * Math.pow(v, 0.7));
+          fImg.data[p+1] = Math.round(255 * Math.pow(v, 1.8));
+          fImg.data[p+2] = Math.round(255 * Math.sin(v * Math.PI * 0.8));
+          fImg.data[p+3] = 255;
+        }
+      }
+      fctx.putImageData(fImg, 0, 0);
+      fctx.fillStyle = "#38bdf8"; fctx.font = "bold 11px sans-serif";
+      fctx.fillText("L(0,0)", 82, 100);
+      fctx.fillStyle = "#4ade80"; fctx.fillText("C1", 6, 14); fctx.fillText("C1", 172, 14);
+      fctx.fillStyle = "#facc15"; fctx.fillText("C2", 88, 14); fctx.fillText("C2", 6, 100);
+
+      // Fresnel + DoFP Polarization calculation
+      const ti = angDeg * Math.PI / 180;
+      const sinT = Math.sin(ti) / 1.5;
+      const cosI = Math.cos(ti), cosT = Math.sqrt(Math.max(0, 1 - sinT * sinT));
+      const rs = ((cosI - 1.5 * cosT) / (cosI + 1.5 * cosT)) ** 2;
+      const rp = ((cosT - 1.5 * cosI) / (cosT + 1.5 * cosI)) ** 2;
+      const dolp = Math.abs(rs - rp) / Math.max(1e-8, rs + rp);
+      const rUnpol = 0.5 * (rs + rp);
+
+      document.getElementById("l4Kpi").innerHTML = `
+        <div class="kpi">Fresnel R_s: <b>${(rs*100).toFixed(1)}%</b></div>
+        <div class="kpi">Fresnel R_p: <b>${(rp*100).toFixed(2)}%</b> (56.3° Brewster 角归零)</div>
+        <div class="kpi">镜面反光偏振度 DoLP: <b>${dolp.toFixed(3)}</b></div>
+        <div class="kpi">设定偏振角 AoP: <b>${aopDeg}°</b></div>`;
+
+      const pc = document.getElementById("l4PolCanvas"), pctx = pc.getContext("2d");
+      const pImg = pctx.createImageData(192, 192);
+      for (let y = 0; y < 192; y++) {
+        for (let x = 0; x < 192; x++) {
+          const idx = (y * 192 + x) * 4;
+          const dx = (x % 96) - 48, dy = y - 96;
+          const dist = Math.hypot(dx, dy);
+          let val = 0.25;
+          let localDolp = 0.05;
+          if (dist < 38) {
+            // Sphere highlight gradient + diffuse base
+            const spec = Math.exp(-((dx + 14) ** 2 + (dy + 14) ** 2) / 180) * (0.4 + 0.6 * rUnpol * 4);
+            val = Math.min(1, 0.35 + spec);
+            localDolp = Math.min(1, spec * dolp / Math.max(0.2, val));
+          }
+          if (x < 96) {
+            const u = Math.round(val * 255);
+            pImg.data[idx] = u; pImg.data[idx+1] = u; pImg.data[idx+2] = u;
+          } else {
+            pImg.data[idx] = Math.round(255 * Math.pow(localDolp, 0.7));
+            pImg.data[idx+1] = Math.round(160 * Math.sin(localDolp * Math.PI));
+            pImg.data[idx+2] = Math.round(255 * (1 - localDolp * 0.8));
+          }
+          pImg.data[idx+3] = 255;
+        }
+      }
+      pctx.putImageData(pImg, 0, 0);
+      pctx.fillStyle = "#e2e8f0"; pctx.font = "bold 11px sans-serif";
+      pctx.fillText("S0 强度", 26, 18); pctx.fillText("DoLP 偏振度", 114, 18);
+    }
+
+    (function bootstrap() {
+      initTheme();
+      const h = (location.hash || "").replace(/^#/, "");
+      selectLab(LAB_DOCS[h] ? h : "lab1");
+    })();
+  </script>
+</body>
+</html>

@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photon2Pixel-ISP · ISP Learning Roadmap</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     /* Animated gradient background */
@@ -107,6 +110,16 @@
         From photons to pixels — a comprehensive journey through the modern camera image processing pipeline.
         <br>Click any module to explore its connections.
       </p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <a href="reader.html?doc=main" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md transition-transform hover:-translate-y-0.5"
+           style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+          📖 打开 Stage 1 交互式教材（主文 / 附文 / 附件）
+        </a>
+        <a href="labs.html#lab1" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border transition-transform hover:-translate-y-0.5"
+           style="background: rgba(6,182,212,0.1); border-color: rgba(6,182,212,0.45); color: #0891b2;">
+          🧪 进入浏览器端 Stage 1 虚拟实验室（4 个互动 Lab）
+        </a>
+      </div>
     </div>
 
     <!-- Legend -->
@@ -143,9 +156,10 @@
                 </div>
                 <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">光子特性、辐射度量、CIE/Luther-Ives、远心/色差、CRA 与偏振</p>
                 <div class="mt-2 flex flex-wrap gap-2 text-[10px] font-semibold">
-                  <a href="https://github.com/lionelnoah/Photon2Pixel-ISP/blob/master/docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C.md" target="_blank" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">📖 主文</a>
-                  <a href="https://github.com/lionelnoah/Photon2Pixel-ISP/blob/master/docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C_%E9%99%84.md" target="_blank" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">📐 附文 A0–A14</a>
-                  <a href="https://github.com/lionelnoah/Photon2Pixel-ISP/blob/master/experiments/01_a13_verification.ipynb" target="_blank" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">🧪 Lab 01</a>
+                  <a href="reader.html?doc=main" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">📖 交互主文</a>
+                  <a href="reader.html?doc=app" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">📐 附文 A0–A14</a>
+                  <a href="reader.html?doc=att01" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">🌡️ 附件 01 红外</a>
+                  <a href="labs.html#lab1" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">🧪 Lab 01</a>
                 </div>
               </div>
             </div>
@@ -166,8 +180,8 @@
                 </div>
                 <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">4T/GS 像素、RS/GS 触发同步、DCG/PDAF 与 EMVA 1288 PTC</p>
                 <div class="mt-2 flex flex-wrap gap-2 text-[10px] font-semibold">
-                  <a href="https://github.com/lionelnoah/Photon2Pixel-ISP/blob/master/docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C_%E9%99%84_%E9%99%84%E4%BB%B602.md" target="_blank" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">📖 附件 02</a>
-                  <a href="https://github.com/lionelnoah/Photon2Pixel-ISP/blob/master/experiments/02_emva1288_ptc_lab.ipynb" target="_blank" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">🧪 PTC Lab</a>
+                  <a href="reader.html?doc=att02" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">📡 交互附件 02</a>
+                  <a href="labs.html#lab2" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">🧪 PTC 标定台</a>
                 </div>
               </div>
             </div>
@@ -202,8 +216,8 @@
                 </div>
                 <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">MIPI/PFNC/DNG 解码、OB 黑电平（禁早截断）、PWL 线性化</p>
                 <div class="mt-2 flex flex-wrap gap-2 text-[10px] font-semibold">
-                  <a href="https://github.com/lionelnoah/Photon2Pixel-ISP/blob/master/docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C_%E9%99%84_%E9%99%84%E4%BB%B603.md" target="_blank" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">📖 附件 03</a>
-                  <a href="https://github.com/lionelnoah/Photon2Pixel-ISP/blob/master/experiments/03_raw_unpack_blc_pwl.ipynb" target="_blank" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">🧪 RAW Lab</a>
+                  <a href="reader.html?doc=att03" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">📸 交互附件 03</a>
+                  <a href="labs.html#lab3" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">🧪 BLC/PWL 实验室</a>
                 </div>
               </div>
             </div>
@@ -221,8 +235,8 @@
                 </div>
                 <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">RGGB 陷阱、2D 傅里叶频谱混叠推导、Quad/RYYB 与偏振阵列</p>
                 <div class="mt-2 flex flex-wrap gap-2 text-[10px] font-semibold">
-                  <a href="https://github.com/lionelnoah/Photon2Pixel-ISP/blob/master/docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C_%E9%99%84_%E9%99%84%E4%BB%B604.md" target="_blank" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">📖 附件 04</a>
-                  <a href="https://github.com/lionelnoah/Photon2Pixel-ISP/blob/master/experiments/04_bayer_fft_moire_pol.ipynb" target="_blank" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">🧪 CFA Lab</a>
+                  <a href="reader.html?doc=att04" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">🟩 交互附件 04</a>
+                  <a href="labs.html#lab4" onclick="event.stopPropagation()" class="px-2 py-0.5 rounded border" style="border-color: var(--cat-border); color: var(--cat);">🧪 2D FFT / 偏振 Lab</a>
                 </div>
               </div>
             </div>

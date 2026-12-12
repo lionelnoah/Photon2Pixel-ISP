@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photon2Pixel · 交互式教材阅读器</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.1);
+      --code-bg: #f1f5f9;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: #263244;
+      --accent: #818cf8;
+      --accent-soft: rgba(129, 140, 248, 0.14);
+      --code-bg: #1e293b;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Reading progress bar */
+    #progressBar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 200;
+      background: linear-gradient(90deg, #6366f1, #06b6d4, #10b981, #ec4899);
+      transition: width 0.08s linear;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 120;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text);
+      font-weight: 800; font-size: 14px; padding: 5px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .brand:hover { border-color: var(--accent); color: var(--accent); }
+    .doc-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; flex: 1; align-items: center;
+    }
+    .doc-tab {
+      border: 1px solid var(--border); background: transparent; color: var(--text-muted);
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s; white-space: nowrap;
+    }
+    .doc-tab:hover { border-color: var(--accent); color: var(--accent); }
+    .doc-tab.active {
+      background: var(--accent); color: #ffffff; border-color: var(--accent);
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; border: none;
+    }
+    .btn-primary:hover { opacity: 0.92; color: #fff; }
+
+    /* Main Split Layout */
+    .layout {
+      max-width: 1440px; margin: 0 auto; display: grid;
+      grid-template-columns: 290px minmax(0, 1fr); gap: 24px; padding: 20px 24px 60px;
+    }
+    .sidebar {
+      position: sticky; top: 72px; align-self: start;
+      max-height: calc(100vh - 92px); overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; box-shadow: var(--shadow);
+    }
+    .search-input {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--text); font-size: 12px; outline: none;
+      margin-bottom: 10px;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .toc-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+      color: var(--text-muted); margin-bottom: 8px;
+    }
+    .toc-list { list-style: none; padding: 0; margin: 0; }
+    .toc-item a {
+      display: block; padding: 4px 8px; border-radius: 6px; text-decoration: none;
+      color: var(--text-muted); font-size: 12.5px; line-height: 1.45;
+      border-left: 2px solid transparent; transition: all 0.12s;
+    }
+    .toc-item.h3 a { padding-left: 18px; font-size: 12px; }
+    .toc-item.h4 a { padding-left: 28px; font-size: 11.5px; opacity: 0.9; }
+    .toc-item a:hover, .toc-item a.active {
+      color: var(--accent); background: var(--accent-soft); border-left-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Main Content Card */
+    .main-col { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+
+    /* Interactive Micro-Widget Card */
+    .widget-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 20px; box-shadow: var(--shadow);
+      border-top: 3px solid var(--accent);
+    }
+    .widget-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .widget-badge {
+      font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft);
+      padding: 3px 9px; border-radius: 999px; letter-spacing: 0.5px;
+    }
+    .widget-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px; align-items: end;
+    }
+    .ctrl label {
+      display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600;
+      color: var(--text-muted); margin-bottom: 4px;
+    }
+    .ctrl input[type="range"], .ctrl select, .ctrl input[type="number"] {
+      width: 100%; accent-color: var(--accent);
+    }
+    .ctrl select, .ctrl input[type="number"] {
+      padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--text); font-size: 12px;
+    }
+    .kpi-strip {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .kpi {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 11px; font-size: 12px;
+    }
+    .kpi b { color: var(--accent); }
+
+    /* Article Body */
+    .article-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 30px 38px; box-shadow: var(--shadow); min-width: 0;
+    }
+    .article-body h1 {
+      font-size: 1.9rem; line-height: 1.25; margin-top: 0; padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+    .article-body h2 {
+      font-size: 1.38rem; margin-top: 2.2rem; padding-bottom: 6px;
+      border-bottom: 1px solid var(--border); scroll-margin-top: 80px;
+    }
+    .article-body h3 { font-size: 1.14rem; margin-top: 1.7rem; scroll-margin-top: 80px; }
+    .article-body h4 { font-size: 1.02rem; margin-top: 1.3rem; scroll-margin-top: 80px; color: var(--accent); }
+    .article-body a[id] { scroll-margin-top: 84px; }
+    .article-body a { color: var(--accent); text-decoration: none; border-bottom: 1px dashed rgba(99,102,241,0.4); }
+    .article-body a:hover { border-bottom-style: solid; }
+    .article-body blockquote {
+      margin: 14px 0; padding: 10px 16px; border-left: 4px solid var(--accent);
+      background: var(--accent-soft); border-radius: 0 8px 8px 0; color: var(--text);
+    }
+    .article-body table {
+      width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px;
+      display: block; overflow-x: auto;
+    }
+    .article-body th, .article-body td {
+      border: 1px solid var(--border); padding: 8px 11px; text-align: left;
+    }
+    .article-body th { background: var(--surface-alt); font-weight: 700; }
+    .article-body pre {
+      background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.5;
+    }
+    .article-body code {
+      background: var(--code-bg); padding: 1.5px 5px; border-radius: 5px;
+      font-family: "Cascadia Code", Consolas, monospace; font-size: 0.88em;
+    }
+    .article-body pre code { background: none; padding: 0; }
+    .article-body img {
+      max-width: 100%; height: auto; display: block; margin: 18px auto;
+      border-radius: 10px; border: 1px solid var(--border); cursor: zoom-in;
+      background: #ffffff; padding: 4px;
+    }
+    .katex-display {
+      overflow-x: auto; overflow-y: hidden; padding: 8px 4px; margin: 12px 0;
+    }
+    .mermaid-box {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; margin: 16px 0; overflow-x: auto; text-align: center;
+    }
+
+    /* Lightbox Modal */
+    #lightbox {
+      display: none; position: fixed; inset: 0; z-index: 300;
+      background: rgba(15, 23, 42, 0.86); align-items: center; justify-content: center;
+      padding: 24px; cursor: zoom-out;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-width: 95vw; max-height: 92vh; background: #fff; border-radius: 12px; padding: 8px; }
+
+    /* Byte / CFA micro styles */
+    .byte-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .byte-box {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-alt); font-family: Consolas, monospace; font-size: 11.5px;
+    }
+    .cfa-grid {
+      display: inline-grid; grid-template-columns: repeat(2, 42px); gap: 4px; vertical-align: middle;
+    }
+    .cfa-cell {
+      width: 42px; height: 34px; display: flex; align-items: center; justify-content: center;
+      border-radius: 6px; font-weight: 800; color: #fff; font-size: 12px;
+    }
+
+    .mobile-toc-btn { display: none; }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar {
+        position: fixed; top: 56px; left: 12px; right: 12px; z-index: 150;
+        display: none; max-height: 75vh;
+      }
+      .sidebar.open { display: block; }
+      .mobile-toc-btn { display: inline-flex; }
+      .article-card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progressBar"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">← Roadmap</a>
+    <button class="btn mobile-toc-btn" onclick="toggleMobileToc()">📑 目录</button>
+    <div class="doc-tabs" id="docTabs"></div>
+    <div class="top-actions">
+      <a class="btn btn-primary" id="labLinkBtn" href="labs.html">🧪 交互实验室</a>
+      <a class="btn" id="githubSrcBtn" href="https://github.com/lionelnoah/Photon2Pixel-ISP" target="_blank">GitHub 源码</a>
+      <button class="btn" id="themeBtn" onclick="toggleTheme()">🌙 深色</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <input id="tocSearch" class="search-input" type="search" placeholder="筛选本章小节标题..." oninput="filterToc(this.value)">
+      <div class="toc-title">本章目录</div>
+      <ul class="toc-list" id="tocList"></ul>
+    </aside>
+
+    <main class="main-col">
+      <section class="widget-card" id="microWidget"></section>
+      <article class="article-card">
+        <div class="article-body" id="articleBody">
+          <p style="color:var(--text-muted);">正在加载交互式章节内容...</p>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <div id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" alt="Zoomed Diagram">
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script>
+    const DOCS = [
+      { id: "main", file: "01_一个光子的旅行.md", label: "📖 01 主文", lab: "labs.html#lab1" },
+      { id: "app", file: "01_一个光子的旅行_附.md", label: "📐 附文 A0–A14", lab: "labs.html#lab1" },
+      { id: "att01", file: "01_一个光子的旅行_附_附件01.md", label: "🌡️ 附件 01 · 红外", lab: "labs.html#lab1" },
+      { id: "att02", file: "01_一个光子的旅行_附_附件02.md", label: "📡 附件 02 · CMOS", lab: "labs.html#lab2" },
+      { id: "att03", file: "01_一个光子的旅行_附_附件03.md", label: "📸 附件 03 · RAW", lab: "labs.html#lab3" },
+      { id: "att04", file: "01_一个光子的旅行_附_附件04.md", label: "🟩 附件 04 · Bayer", lab: "labs.html#lab4" }
+    ];
+
+    const FILE_TO_ID = Object.fromEntries(DOCS.map(d => [d.file, d.id]));
+    let currentDocId = "main";
+
+    function initTheme() {
+      const saved = localStorage.getItem("p2p_theme") || "light";
+      document.documentElement.setAttribute("data-theme", saved);
+      document.getElementById("themeBtn").textContent = saved === "dark" ? "☀️ 浅色" : "🌙 深色";
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", cur);
+      localStorage.setItem("p2p_theme", cur);
+      document.getElementById("themeBtn").textContent = cur === "dark" ? "☀️ 浅色" : "🌙 深色";
+    }
+    function toggleMobileToc() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    function renderDocTabs() {
+      const box = document.getElementById("docTabs");
+      box.innerHTML = DOCS.map(d =>
+        `<button class="doc-tab ${d.id === currentDocId ? "active" : ""}" onclick="loadDoc('${d.id}')">${d.label}</button>`
+      ).join("");
+      const cur = DOCS.find(d => d.id === currentDocId) || DOCS[0];
+      document.getElementById("labLinkBtn").href = cur.lab;
+      document.getElementById("githubSrcBtn").href =
+        "https://github.com/lionelnoah/Photon2Pixel-ISP/blob/master/docs/" + encodeURIComponent(cur.file);
+    }
+
+    /* Protect math blocks from marked emphasis/subscript mangling */
+    function renderMarkdownWithMath(mdText) {
+      const mathTokens = [];
+      // 1. Protect fenced code blocks temporarily
+      const codeBlocks = [];
+      let protectedMd = mdText.replace(/```[\s\S]*?```/g, m => {
+        const key = `@@CODEBLOCK_${codeBlocks.length}@@`;
+        codeBlocks.push(m);
+        return key;
+      });
+      // Protect inline code temporarily
+      const inlineCodes = [];
+      protectedMd = protectedMd.replace(/`[^`\n]+`/g, m => {
+        const key = `@@INLINECODE_${inlineCodes.length}@@`;
+        inlineCodes.push(m);
+        return key;
+      });
+      // 2. Extract display math $$...$$
+      protectedMd = protectedMd.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => {
+        const key = `@@MATH_DISP_${mathTokens.length}@@`;
+        mathTokens.push({ display: true, tex: tex.trim() });
+        return `\n\n${key}\n\n`;
+      });
+      // 3. Extract inline math $...$ (single line, non-empty; skip prose sentences spanning two currency $)
+      protectedMd = protectedMd.replace(/\$([^\n$]+?)\$/g, (full, tex) => {
+        if (/^\s*\d[\d,.]*\s+[\u4e00-\u9fffA-Za-z]{2,}/.test(tex)) return full;
+        const key = `@@MATH_INL_${mathTokens.length}@@`;
+        mathTokens.push({ display: false, tex: tex.trim() });
+        return key;
+      });
+      // Restore code blocks & inline code before marked
+      protectedMd = protectedMd.replace(/@@INLINECODE_(\d+)@@/g, (_, i) => inlineCodes[Number(i)]);
+      protectedMd = protectedMd.replace(/@@CODEBLOCK_(\d+)@@/g, (_, i) => codeBlocks[Number(i)]);
+
+      let html = window.marked
+        ? window.marked.parse(protectedMd, { gfm: true, breaks: false })
+        : `<pre style="white-space:pre-wrap">${protectedMd.replace(/</g, "&lt;")}</pre>`;
+
+      // 4. Restore and render math with KaTeX
+      html = html.replace(/@@MATH_(DISP|INL)_(\d+)@@/g, (_, kind, idxStr) => {
+        const item = mathTokens[Number(idxStr)];
+        if (window.katex) {
+          try {
+            return window.katex.renderToString(item.tex, {
+              displayMode: item.display,
+              throwOnError: false,
+              strict: false
+            });
+          } catch (e) { /* fallback below */ }
+        }
+        return item.display ? `<pre>${item.tex}</pre>` : `<code>${item.tex}</code>`;
+      });
+      return html;
+    }
+
+    function cleanHeadingText(el) {
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll(".katex-mathml, annotation").forEach(n => n.remove());
+      return clone.textContent.replace(/\s+/g, " ").trim();
+    }
+
+    function slugifyHeading(text) {
+      return text.trim().toLowerCase()
+        .replace(/[^\w\u4e00-\u9fff\s-]/g, "")
+        .replace(/\s+/g, "-");
+    }
+
+    function postProcessArticle() {
+      const container = document.getElementById("articleBody");
+
+      // Rewrite relative asset paths (../assets/ -> ./assets/) for GitHub Pages /docs root
+      container.querySelectorAll("img").forEach(img => {
+        const src = img.getAttribute("src") || "";
+        if (src.startsWith("../assets/")) {
+          img.setAttribute("src", src.replace("../assets/", "./assets/"));
+        }
+        img.addEventListener("click", () => {
+          document.getElementById("lightboxImg").src = img.src;
+          document.getElementById("lightbox").classList.add("open");
+        });
+      });
+
+      // Intercept internal doc links so navigation stays inside reader.html
+      container.querySelectorAll("a").forEach(a => {
+        const href = a.getAttribute("href") || "";
+        if (!href || href.startsWith("http://") || href.startsWith("https://")) {
+          if (href.startsWith("http")) a.setAttribute("target", "_blank");
+          return;
+        }
+        if (href.startsWith("#")) {
+          a.addEventListener("click", e => {
+            e.preventDefault();
+            scrollToAnchor(decodeURIComponent(href.slice(1)));
+          });
+          return;
+        }
+        const [rawPath, hashPart] = href.split("#");
+        const cleanFile = decodeURIComponent(rawPath).replace(/^\.\//, "");
+        if (FILE_TO_ID[cleanFile]) {
+          a.addEventListener("click", e => {
+            e.preventDefault();
+            loadDoc(FILE_TO_ID[cleanFile], hashPart ? decodeURIComponent(hashPart) : "");
+          });
+        } else if (cleanFile === "../README.md") {
+          a.setAttribute("href", "https://github.com/lionelnoah/Photon2Pixel-ISP#readme");
+          a.setAttribute("target", "_blank");
+        }
+      });
+
+      // Convert mermaid code blocks into live rendered diagrams
+      const mermaids = [];
+      container.querySelectorAll("pre > code.language-mermaid").forEach((codeEl, idx) => {
+        const div = document.createElement("div");
+        div.className = "mermaid-box";
+        const mDiv = document.createElement("div");
+        mDiv.className = "mermaid";
+        mDiv.textContent = codeEl.textContent;
+        div.appendChild(mDiv);
+        codeEl.parentElement.replaceWith(div);
+        mermaids.push(mDiv);
+      });
+      if (window.mermaid && mermaids.length) {
+        try {
+          window.mermaid.initialize({ startOnLoad: false, theme: "default" });
+          window.mermaid.run({ nodes: mermaids });
+        } catch (err) { console.warn("Mermaid render warning:", err); }
+      }
+
+      // Build Sidebar TOC
+      const tocList = document.getElementById("tocList");
+      tocList.innerHTML = "";
+      const headings = container.querySelectorAll("h2, h3, h4");
+      headings.forEach((h, i) => {
+        const label = cleanHeadingText(h);
+        if (!h.id) h.id = slugifyHeading(label) || `sec-${i}`;
+        const li = document.createElement("li");
+        li.className = `toc-item ${h.tagName.toLowerCase()}`;
+        const link = document.createElement("a");
+        link.href = `#${h.id}`;
+        link.textContent = label;
+        link.addEventListener("click", e => {
+          e.preventDefault();
+          h.scrollIntoView({ behavior: "smooth", block: "start" });
+          document.getElementById("sidebar").classList.remove("open");
+        });
+        li.appendChild(link);
+        tocList.appendChild(li);
+      });
+      document.getElementById("tocSearch").value = "";
+    }
+
+    function scrollToAnchor(anchor) {
+      if (!anchor) return;
+      const container = document.getElementById("articleBody");
+      const target = document.getElementById(anchor)
+        || container.querySelector(`[id="${CSS.escape(anchor)}"]`)
+        || Array.from(container.querySelectorAll("h1,h2,h3,h4")).find(
+          h => slugifyHeading(h.textContent) === anchor.toLowerCase()
+        );
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function filterToc(query) {
+      const q = query.trim().toLowerCase();
+      document.querySelectorAll("#tocList .toc-item").forEach(li => {
+        li.style.display = !q || li.textContent.toLowerCase().includes(q) ? "" : "none";
+      });
+    }
+
+    /* Contextual Micro-Interactive Widgets matched to each chapter */
+    function renderMicroWidget(docId) {
+      const box = document.getElementById("microWidget");
+      if (docId === "main" || docId === "app") {
+        box.innerHTML = `
+          <div class="widget-header">
+            <span class="widget-badge">⚡ 本章微交互 · 单色光子预算与 Airy 斑速算器</span>
+            <a class="btn" href="labs.html#lab1">进入完整 Lab 01 →</a>
+          </div>
+          <div class="widget-grid">
+            <div class="ctrl"><label>波长 λ <span id="wLamVal">550 nm</span></label><input id="wLam" type="range" min="400" max="940" step="10" value="550" oninput="updPhysWidget()"></div>
+            <div class="ctrl"><label>工作光圈 f/# <span id="wFnumVal">f/4.0</span></label><input id="wFnum" type="range" min="1.4" max="16" step="0.2" value="4.0" oninput="updPhysWidget()"></div>
+            <div class="ctrl"><label>像元尺寸 p <span id="wPixVal">3.45 μm</span></label><input id="wPix" type="range" min="1.0" max="6.0" step="0.05" value="3.45" oninput="updPhysWidget()"></div>
+            <div class="ctrl"><label>曝光时间 t <span id="wExpVal">10 ms</span></label><input id="wExp" type="range" min="1" max="50" step="1" value="10" oninput="updPhysWidget()"></div>
+          </div>
+          <div class="kpi-strip" id="wPhysOut"></div>`;
+        updPhysWidget();
+      } else if (docId === "att01") {
+        box.innerHTML = `
+          <div class="widget-header">
+            <span class="widget-badge">⚡ 附件 01 微交互 · Wien 热辐射峰值 vs 硅 1.12 eV 带隙判据</span>
+            <a class="btn" href="labs.html#lab1">查看光热对照实验 →</a>
+          </div>
+          <div class="widget-grid">
+            <div class="ctrl"><label>物体绝对温度 T <span id="wTempVal">300 K (27 °C)</span></label><input id="wTemp" type="range" min="250" max="6000" step="50" value="300" oninput="updThermWidget()"></div>
+          </div>
+          <div class="kpi-strip" id="wThermOut"></div>`;
+        updThermWidget();
+      } else if (docId === "att02") {
+        box.innerHTML = `
+          <div class="widget-header">
+            <span class="widget-badge">⚡ 附件 02 微交互 · 频闪条带周期 &amp; 传感器动态范围计算器</span>
+            <a class="btn" href="labs.html#lab2">打开 EMVA 1288 PTC 标定台 →</a>
+          </div>
+          <div class="widget-grid">
+            <div class="ctrl"><label>照明闪烁频率 <span id="wFlkVal">100 Hz</span></label><input id="wFlk" type="range" min="50" max="400" step="10" value="100" oninput="updCmosWidget()"></div>
+            <div class="ctrl"><label>行读出时间 t_row <span id="wTrowVal">10 μs</span></label><input id="wTrow" type="range" min="5" max="40" step="1" value="10" oninput="updCmosWidget()"></div>
+            <div class="ctrl"><label>满阱 FWC <span id="wFwcVal">10000 e⁻</span></label><input id="wFwc" type="range" min="2000" max="40000" step="500" value="10000" oninput="updCmosWidget()"></div>
+            <div class="ctrl"><label>读出噪声 σ_r <span id="wRnVal">2.5 e⁻</span></label><input id="wRn" type="range" min="0.8" max="10" step="0.1" value="2.5" oninput="updCmosWidget()"></div>
+          </div>
+          <div class="kpi-strip" id="wCmosOut"></div>`;
+        updCmosWidget();
+      } else if (docId === "att03") {
+        box.innerHTML = `
+          <div class="widget-header">
+            <span class="widget-badge">⚡ 附件 03 微交互 · MIPI CSI-2 RAW10 (4px → 5 Bytes) 实时位打包器</span>
+            <a class="btn" href="labs.html#lab3">打开 BLC 截断偏差与 PWL 实验室 →</a>
+          </div>
+          <div class="widget-grid">
+            <div class="ctrl"><label>P0 (0–1023)</label><input id="rp0" type="number" min="0" max="1023" value="515" oninput="updMipiWidget()"></div>
+            <div class="ctrl"><label>P1 (0–1023)</label><input id="rp1" type="number" min="0" max="1023" value="261" oninput="updMipiWidget()"></div>
+            <div class="ctrl"><label>P2 (0–1023)</label><input id="rp2" type="number" min="0" max="1023" value="774" oninput="updMipiWidget()"></div>
+            <div class="ctrl"><label>P3 (0–1023)</label><input id="rp3" type="number" min="0" max="1023" value="1023" oninput="updMipiWidget()"></div>
+          </div>
+          <div class="byte-strip" id="wMipiOut"></div>`;
+        updMipiWidget();
+      } else {
+        box.innerHTML = `
+          <div class="widget-header">
+            <span class="widget-badge">⚡ 附件 04 微交互 · Bayer ROI 奇数裁剪与翻转相位模拟器</span>
+            <a class="btn" href="labs.html#lab4">打开 Bayer 2D FFT 混叠与偏振实验室 →</a>
+          </div>
+          <div class="widget-grid">
+            <div class="ctrl"><label>原始 CFA</label><select id="cfaInit" onchange="updCfaWidget()"><option>RGGB</option><option>BGGR</option><option>GRBG</option><option>GBRG</option></select></div>
+            <div class="ctrl"><label>起始列 x₀ 奇偶</label><select id="cfaX0" onchange="updCfaWidget()"><option value="0">偶数 (x₀ % 2 = 0)</option><option value="1">奇数 (x₀ % 2 = 1)</option></select></div>
+            <div class="ctrl"><label>起始行 y₀ 奇偶</label><select id="cfaY0" onchange="updCfaWidget()"><option value="0">偶数 (y₀ % 2 = 0)</option><option value="1">奇数 (y₀ % 2 = 1)</option></select></div>
+            <div class="ctrl"><label>镜像 / 翻转</label><select id="cfaFlip" onchange="updCfaWidget()"><option value="none">无翻转</option><option value="h">水平镜像 (H-Flip)</option><option value="v">垂直翻转 (V-Flip)</option><option value="hv">180° 旋转 (H+V)</option></select></div>
+          </div>
+          <div class="kpi-strip" id="wCfaOut" style="align-items:center;"></div>`;
+        updCfaWidget();
+      }
+    }
+
+    function updPhysWidget() {
+      const lam = Number(document.getElementById("wLam").value);
+      const fn = Number(document.getElementById("wFnum").value);
+      const pix = Number(document.getElementById("wPix").value);
+      const expMs = Number(document.getElementById("wExp").value);
+      document.getElementById("wLamVal").textContent = `${lam} nm`;
+      document.getElementById("wFnumVal").textContent = `f/${fn.toFixed(1)}`;
+      document.getElementById("wPixVal").textContent = `${pix.toFixed(2)} μm`;
+      document.getElementById("wExpVal").textContent = `${expMs} ms`;
+      const eEv = 1239.84 / lam;
+      const airy = 2.44 * (lam * 1e-3) * fn;
+      // Same A12 scene (E_obj=1 W/m2, rho=0.6, tau=0.8, QE=0.6)
+      const eImg = 0.8 * (0.6 / Math.PI) * (Math.PI / (4 * fn * fn));
+      const nGamma = (eImg * (pix * 1e-6) ** 2 * (expMs * 1e-3)) / (eEv * 1.60218e-19);
+      const muE = 0.6 * nGamma;
+      const snr = muE / Math.sqrt(muE + 9.0);
+      document.getElementById("wPhysOut").innerHTML = `
+        <div class="kpi">单光子能量: <b>${eEv.toFixed(2)} eV</b></div>
+        <div class="kpi">Airy 斑直径: <b>${airy.toFixed(2)} μm</b> (${(airy/pix).toFixed(2)}× 像元)</div>
+        <div class="kpi">期望入射光子: <b>${nGamma.toFixed(0)} γ</b></div>
+        <div class="kpi">期望信号电子: <b>${muE.toFixed(0)} e⁻</b></div>
+        <div class="kpi">理论 SNR (σ_r=3e⁻): <b>${snr.toFixed(1)} (${(20*Math.log10(Math.max(snr,1e-6))).toFixed(1)} dB)</b></div>`;
+    }
+    function updThermWidget() {
+      const T = Number(document.getElementById("wTemp").value);
+      document.getElementById("wTempVal").textContent = `${T} K (${T-273} °C)`;
+      const lamPeak = 2897.77 / T;
+      const eEv = 1.23984 / lamPeak;
+      const canSi = lamPeak < 1.15 ? "✅ 落在硅可响应波段内" : "❌ 远超硅 1.1 μm 截止边界（普通硅相机不可见）";
+      document.getElementById("wThermOut").innerHTML = `
+        <div class="kpi">黑体辐射峰 λ_max: <b>${lamPeak.toFixed(2)} μm</b></div>
+        <div class="kpi">峰值单光子能量: <b>${eEv.toFixed(3)} eV</b></div>
+        <div class="kpi">普通硅传感器响应: <b>${canSi}</b></div>`;
+    }
+    function updCmosWidget() {
+      const flk = Number(document.getElementById("wFlk").value);
+      const trow = Number(document.getElementById("wTrow").value) * 1e-6;
+      const fwc = Number(document.getElementById("wFwc").value);
+      const rn = Number(document.getElementById("wRn").value);
+      document.getElementById("wFlkVal").textContent = `${flk} Hz`;
+      document.getElementById("wTrowVal").textContent = `${(trow*1e6).toFixed(0)} μs`;
+      document.getElementById("wFwcVal").textContent = `${fwc} e⁻`;
+      document.getElementById("wRnVal").textContent = `${rn.toFixed(1)} e⁻`;
+      const periodRows = 1.0 / (flk * trow);
+      const dr = 20 * Math.log10(fwc / rn);
+      document.getElementById("wCmosOut").innerHTML = `
+        <div class="kpi">Rolling 条带空间周期: <b>${periodRows.toFixed(0)} 行/周期</b></div>
+        <div class="kpi">消频闪整数快门基数: <b>${(1000/flk).toFixed(2)} ms</b></div>
+        <div class="kpi">传感器线性动态范围 DR: <b>${dr.toFixed(1)} dB</b></div>`;
+    }
+    function updMipiWidget() {
+      const p = ["rp0","rp1","rp2","rp3"].map(id => Math.max(0, Math.min(1023, Number(document.getElementById(id).value) || 0)));
+      const b0 = p[0] >> 2, b1 = p[1] >> 2, b2 = p[2] >> 2, b3 = p[3] >> 2;
+      const b4 = (p[0] & 3) | ((p[1] & 3) << 2) | ((p[2] & 3) << 4) | ((p[3] & 3) << 6);
+      const hex = v => "0x" + v.toString(16).toUpperCase().padStart(2, "0");
+      const bin = v => v.toString(2).padStart(8, "0");
+      document.getElementById("wMipiOut").innerHTML = [
+        { name: "Byte 0 (P0[9:2])", v: b0, c: "#6366f1" },
+        { name: "Byte 1 (P1[9:2])", v: b1, c: "#06b6d4" },
+        { name: "Byte 2 (P2[9:2])", v: b2, c: "#10b981" },
+        { name: "Byte 3 (P3[9:2])", v: b3, c: "#f59e0b" },
+        { name: "Byte 4 (LSB 2-bit 拼接)", v: b4, c: "#ec4899" }
+      ].map(item => `<div class="byte-box" style="border-color:${item.c};"><b style="color:${item.c};">${item.name}</b><br>${hex(item.v)} (${bin(item.v)})</div>`).join("");
+    }
+    function updCfaWidget() {
+      const maps = {
+        RGGB: [["R","G"],["G","B"]], BGGR: [["B","G"],["G","R"]],
+        GRBG: [["G","R"],["B","G"]], GBRG: [["G","B"],["R","G"]]
+      };
+      let g = maps[document.getElementById("cfaInit").value].map(r => [...r]);
+      if (document.getElementById("cfaY0").value === "1") g = [g[1], g[0]];
+      if (document.getElementById("cfaX0").value === "1") g = [[g[0][1], g[0][0]], [g[1][1], g[1][0]]];
+      const flip = document.getElementById("cfaFlip").value;
+      if (flip === "h" || flip === "hv") g = [[g[0][1], g[0][0]], [g[1][1], g[1][0]]];
+      if (flip === "v" || flip === "hv") g = [g[1], g[0]];
+      const res = g[0][0] + g[0][1] + g[1][0] + g[1][1];
+      const col = ch => ch === "R" ? "#ef4444" : (ch === "G" ? "#10b981" : "#3b82f6");
+      document.getElementById("wCfaOut").innerHTML = `
+        <div class="cfa-grid">
+          <div class="cfa-cell" style="background:${col(g[0][0])}">${g[0][0]}</div>
+          <div class="cfa-cell" style="background:${col(g[0][1])}">${g[0][1]}</div>
+          <div class="cfa-cell" style="background:${col(g[1][0])}">${g[1][0]}</div>
+          <div class="cfa-cell" style="background:${col(g[1][1])}">${g[1][1]}</div>
+        </div>
+        <div class="kpi">变换后实际 CFA 相位: <b style="font-size:15px;">${res}</b></div>`;
+    }
+
+    async function loadDoc(docId, anchor = "") {
+      if (!DOCS.some(d => d.id === docId)) docId = "main";
+      currentDocId = docId;
+      renderDocTabs();
+      renderMicroWidget(docId);
+
+      const urlParams = new URLSearchParams();
+      urlParams.set("doc", docId);
+      const newUrl = `${location.pathname}?${urlParams.toString()}${anchor ? "#" + encodeURIComponent(anchor) : ""}`;
+      history.replaceState(null, "", newUrl);
+
+      const doc = DOCS.find(d => d.id === docId);
+      const bodyEl = document.getElementById("articleBody");
+      bodyEl.innerHTML = `<p style="color:var(--text-muted);">正在加载 ${doc.file}...</p>`;
+
+      try {
+        const resp = await fetch("./" + encodeURIComponent(doc.file));
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const md = await resp.text();
+        bodyEl.innerHTML = renderMarkdownWithMath(md);
+        postProcessArticle();
+        if (anchor) {
+          setTimeout(() => scrollToAnchor(anchor), 80);
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      } catch (err) {
+        const fileTip = location.protocol === "file:"
+          ? "当前为 file:// 本地文件打开，浏览器出于安全策略会拦截本地 Markdown 读取。请在仓库根目录运行 <code>python -m http.server -d docs 8080</code> 后访问 <code>http://localhost:8080/reader.html</code>，或直接访问线上 GitHub Pages。"
+          : `加载失败（${err.message}）。请确认文件 <code>docs/${doc.file}</code> 已部署。`;
+        bodyEl.innerHTML = `<div style="padding:18px;border:1px solid #f59e0b;border-radius:10px;background:rgba(245,158,11,0.1);">
+          <h3>无法读取章节文件</h3><p>${fileTip}</p></div>`;
+      }
+    }
+
+    window.addEventListener("scroll", () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+      document.getElementById("progressBar").style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    });
+
+    (function bootstrap() {
+      initTheme();
+      const params = new URLSearchParams(location.search);
+      const docParam = params.get("doc");
+      const hash = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+      loadDoc(docParam || "main", hash);
+    })();
+  </script>
+</body>
+</html>

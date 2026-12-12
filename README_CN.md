@@ -10,6 +10,11 @@ Photon → Optics → CMOS Sensor → RAW → ISP → Computational Photography 
 
 第一阶段覆盖工业精密测量（EMVA 1288、Global Shutter 触发同步、线阵/偏振、远心与标定）与消费级/手机相机链路（MIPI RAW/DNG、DCG/DOL-HDR、Quad Bayer、CRA/LSC）双重视角：
 
+### 0. 在线交互式体验（推荐 · 无需本地配置）
+- **交互式在线路线图**：[https://lionelnoah.github.io/Photon2Pixel-ISP/](https://lionelnoah.github.io/Photon2Pixel-ISP/)
+- **交互式双栏教材阅读器**（支持 KaTeX 公式、Mermaid 图表、章节微交互速算与大图缩放）：[reader.html](https://lionelnoah.github.io/Photon2Pixel-ISP/reader.html)
+- **浏览器端 Stage 1 虚拟实验室**（曝光/增益/MTF/频闪、EMVA PTC、BLC 截断直方图、Bayer 2D FFT 与偏振）：[labs.html](https://lionelnoah.github.io/Photon2Pixel-ISP/labs.html)
+
 ### 1. 文档体系（`docs/`）
 - **01 Photon & Imaging Physics**
   - 主文：[一个光子的旅行](docs/01_一个光子的旅行.md)
