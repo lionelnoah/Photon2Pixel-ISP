@@ -493,9 +493,181 @@ def gen_04_bayer_2d_fft() -> None:
     (ASSETS_DIR / "04_bayer_2d_fft_aliasing.svg").write_text("\n".join(parts), encoding="utf-8")
 
 
+def gen_01_four_light_models() -> None:
+    """2x2 visual overview comparing the four physical models of light in imaging."""
+    w, h = 860, 460
+    parts = [_svg_header(w, h, "Four Physical Models of Light in Camera Imaging")]
+    parts.append('  <text x="430" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Four Complementary Models of Light Along the Same Imaging Chain</text>')
+
+    panels = [
+        (26, 48, 394, 185, "#6366f1", "#eef2ff", "1. Geometric Optics (Where Rays Go)"),
+        (440, 48, 394, 185, "#06b6d4", "#ecfeff", "2. Wave / EM Optics (Phase, Diffraction, Polarization)"),
+        (26, 250, 394, 185, "#f59e0b", "#fffbeb", "3. Quantum Description (Photons &amp; Shot Noise)"),
+        (440, 250, 394, 185, "#10b981", "#ecfdf5", "4. Semiconductor Physics (Absorption → e⁻/h⁺ Pair)"),
+    ]
+    for x, y, pw, ph, col, bg, title in panels:
+        parts.append(f'  <rect x="{x}" y="{y}" width="{pw}" height="{ph}" rx="10" fill="{bg}" stroke="{col}" stroke-width="1.8"/>')
+        parts.append(f'  <text x="{x+14}" y="{y+24}" font-size="13" font-weight="700" fill="{col}">{title}</text>')
+
+    # Panel 1: Geometric ray optics through lens
+    # Object arrow, lens oval, converged inverted image arrow
+    parts.append('  <line x1="65" y1="185" x2="395" y2="185" stroke="#94a3b8" stroke-dasharray="4 3"/>')
+    parts.append('  <line x1="85" y1="185" x2="85" y2="112" stroke="#1e293b" stroke-width="2.5"/>')
+    parts.append('  <polygon points="85,105 80,115 90,115" fill="#1e293b"/>')
+    parts.append('  <text x="85" y="203" text-anchor="middle" font-size="10.5" fill="#334155">Object (u)</text>')
+    parts.append('  <ellipse cx="220" cy="145" rx="11" ry="52" fill="#c7d2fe" stroke="#6366f1" stroke-width="2"/>')
+    parts.append('  <text x="220" y="212" text-anchor="middle" font-size="10.5" fill="#4338ca">Lens (f, D)</text>')
+    # Rays
+    parts.append('  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="85,112 220,112 340,175"/>')
+    parts.append('  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="85,112 220,145 340,175"/>')
+    parts.append('  <polyline fill="none" stroke="#6366f1" stroke-width="1.6" points="85,112 220,178 340,175"/>')
+    parts.append('  <line x1="340" y1="100" x2="340" y2="195" stroke="#0f172a" stroke-width="2"/>')
+    parts.append('  <circle cx="282" cy="145" r="3" fill="#ef4444"/>')
+    parts.append('  <text x="282" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">F\'</text>')
+    parts.append('  <text x="340" y="212" text-anchor="middle" font-size="10.5" fill="#0f172a">Sensor (v)</text>')
+
+    # Panel 2: Wave optics (sine wave + aperture diffraction pattern)
+    wave_pts = []
+    for i in range(90):
+        px = 465 + i * 2.0
+        py = 148 + 26 * math.sin(i * 0.35) * math.exp(-((i - 45) / 36) ** 2)
+        wave_pts.append(f"{px:.1f},{py:.1f}")
+    parts.append(f'  <polyline fill="none" stroke="#0891b2" stroke-width="2.2" points="{" ".join(wave_pts)}"/>')
+    # Aperture slit + Airy envelope
+    parts.append('  <line x1="665" y1="92" x2="665" y2="132" stroke="#0f172a" stroke-width="4"/>')
+    parts.append('  <line x1="665" y1="164" x2="665" y2="205" stroke="#0f172a" stroke-width="4"/>')
+    airy_pts = []
+    for i in range(81):
+        u_val = (i - 40) * 0.12
+        amp = 1.0 if abs(u_val) < 1e-6 else (math.sin(math.pi * u_val) / (math.pi * u_val)) ** 2
+        px = 795 - amp * 85
+        py = 96 + i * 1.35
+        airy_pts.append(f"{px:.1f},{py:.1f}")
+    parts.append('  <line x1="795" y1="94" x2="795" y2="206" stroke="#94a3b8"/>')
+    parts.append(f'  <polyline fill="none" stroke="#0284c7" stroke-width="2.2" points="{" ".join(airy_pts)}"/>')
+    parts.append('  <text x="555" y="214" text-anchor="middle" font-size="10.5" fill="#0e7490">Phase Δφ, Polarization</text>')
+    parts.append('  <text x="745" y="221" text-anchor="middle" font-size="10.5" fill="#0e7490">Airy PSF (2.44λN)</text>')
+
+    # Panel 3: Quantum photons + Poisson distribution bars
+    for k, (px, py) in enumerate([(62, 315), (95, 338), (128, 305), (160, 345), (192, 325)]):
+        parts.append(f'  <circle cx="{px}" cy="{py}" r="5.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>')
+        parts.append(f'  <line x1="{px-24}" y1="{py}" x2="{px-8}" y2="{py}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>')
+    parts.append('  <text x="128" y="388" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">Discrete Photons: E_γ = hν = hc/λ₀</text>')
+    # Mini Poisson histogram
+    probs = [0.08, 0.18, 0.30, 0.38, 0.36, 0.25, 0.14, 0.06]
+    for i, pval in enumerate(probs):
+        bx = 248 + i * 18
+        bh = pval * 200
+        parts.append(f'  <rect x="{bx}" y="{395-bh:.1f}" width="13" height="{bh:.1f}" rx="2" fill="#f59e0b" opacity="0.85"/>')
+    parts.append('  <text x="320" y="418" text-anchor="middle" font-size="10.5" fill="#92400e">Poisson(μ_γ) → Shot Noise √μ</text>')
+
+    # Panel 4: Semiconductor band diagram (Conduction / Valence + e-h pair)
+    parts.append('  <rect x="468" y="294" width="215" height="24" rx="4" fill="#a7f3d0" stroke="#059669"/>')
+    parts.append('  <text x="592" y="310" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Conduction Band (E_c)</text>')
+    parts.append('  <rect x="468" y="368" width="215" height="24" rx="4" fill="#d1fae5" stroke="#059669"/>')
+    parts.append('  <text x="592" y="384" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Valence Band (E_v)</text>')
+    parts.append('  <line x1="560" y1="366" x2="560" y2="322" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>')
+    parts.append('  <polygon points="560,319 556,327 564,327" fill="#dc2626"/>')
+    parts.append('  <text x="570" y="348" font-size="10.5" font-weight="700" fill="#dc2626">hν ≥ E_g (1.12 eV)</text>')
+    parts.append('  <circle cx="486" cy="306" r="7" fill="#2563eb"/><text x="486" y="309.5" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">e⁻</text>')
+    parts.append('  <circle cx="486" cy="380" r="7" fill="#fff" stroke="#dc2626" stroke-width="1.8"/><text x="486" y="383.5" text-anchor="middle" font-size="9" font-weight="700" fill="#dc2626">h⁺</text>')
+    parts.append('  <rect x="705" y="295" width="110" height="96" rx="6" fill="#ffffff" stroke="#10b981"/>')
+    parts.append('  <text x="760" y="320" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Collection (QE)</text>')
+    parts.append('  <text x="760" y="340" text-anchor="middle" font-size="10" fill="#334155">Drift / Diffusion</text>')
+    parts.append('  <text x="760" y="358" text-anchor="middle" font-size="10" fill="#334155">− Recombination</text>')
+    parts.append('  <text x="760" y="378" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">→ Charge Q → RAW</text>')
+    parts.append('  <text x="637" y="418" text-anchor="middle" font-size="10.5" fill="#065f46">Absorption depth α(λ) &amp; photodiode depletion collection</text>')
+
+    parts.append("</svg>")
+    (ASSETS_DIR / "01_four_light_models.svg").write_text("\n".join(parts), encoding="utf-8")
+
+
+def gen_01_geometric_optics_concepts() -> None:
+    """Comprehensive schematic clarifying f, u, v, WD vs u, FOV, Stop/Pupil, and Defocus."""
+    w, h = 880, 470
+    parts = [_svg_header(w, h, "Geometric Optics Concepts: f, u, v, WD, FOV, and Aperture Stop")]
+    parts.append('  <text x="440" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Geometric Optics: Focal Length (f), Principal Planes (H/H\'), u vs WD, FOV (W/S_w) &amp; Aperture (N=f/D)</text>')
+
+    # Optical axis
+    axis_y = 205
+    parts.append(f'  <line x1="35" y1="{axis_y}" x2="845" y2="{axis_y}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6 4"/>')
+
+    # Multi-element lens barrel schematic (showing physical front differs from Principal Planes H, H')
+    lens_x0, lens_x1 = 365, 495
+    parts.append(f'  <rect x="{lens_x0}" y="112" width="{lens_x1-lens_x0}" height="186" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>')
+    parts.append(f'  <text x="{(lens_x0+lens_x1)/2:.0f}" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Multi-Element Lens Barrel</text>')
+
+    # Principal planes H (x=405) and H' (x=460)
+    h1, h2 = 405, 460
+    parts.append(f'  <line x1="{h1}" y1="118" x2="{h1}" y2="292" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="4 3"/>')
+    parts.append(f'  <line x1="{h2}" y1="118" x2="{h2}" y2="292" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="4 3"/>')
+    parts.append(f'  <text x="{h1}" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">H</text>')
+    parts.append(f'  <text x="{h2}" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">H\'</text>')
+
+    # Aperture Stop / Entrance Pupil inside barrel
+    parts.append('  <line x1="432" y1="118" x2="432" y2="162" stroke="#f59e0b" stroke-width="5"/>')
+    parts.append('  <line x1="432" y1="248" x2="432" y2="292" stroke="#f59e0b" stroke-width="5"/>')
+    parts.append('  <text x="432" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">Stop D</text>')
+
+    # Object plane (x=95) with full FOV height [130..280]
+    obj_x = 95
+    parts.append(f'  <line x1="{obj_x}" y1="125" x2="{obj_x}" y2="285" stroke="#0f172a" stroke-width="3"/>')
+    parts.append(f'  <polygon points="{obj_x},120 {obj_x-5},130 {obj_x+5},130" fill="#0f172a"/>')
+    parts.append(f'  <polygon points="{obj_x},290 {obj_x-5},280 {obj_x+5},280" fill="#0f172a"/>')
+    parts.append(f'  <text x="{obj_x-12}" y="205" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" transform="rotate(-90 {obj_x-12} 205)">Object FOV Width W</text>')
+
+    # Focal point F' at h2 + f (f = 135 -> F' at 595), conjugate image plane at v = 230 (x = 690)
+    f_px = 135
+    fp_x = h2 + f_px  # 595
+    img_x = 690
+    parts.append(f'  <circle cx="{fp_x}" cy="{axis_y}" r="4" fill="#ef4444"/>')
+    parts.append(f'  <text x="{fp_x}" y="{axis_y-10}" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">F\' (∞ focus)</text>')
+
+    # Sensor placed at conjugate plane img_x (height [146..264] -> S_w, matching similar-triangle magnification)
+    parts.append(f'  <rect x="{img_x}" y="145" width="8" height="120" rx="2" fill="#10b981" stroke="#065f46"/>')
+    parts.append(f'  <text x="{img_x+16}" y="188" font-size="11" font-weight="700" fill="#065f46">Sensor S_w</text>')
+    # Defocused plane example (shifted right)
+    defoc_x = 760
+    parts.append(f'  <line x1="{defoc_x}" y1="145" x2="{defoc_x}" y2="265" stroke="#ec4899" stroke-width="1.8" stroke-dasharray="3 3"/>')
+    parts.append(f'  <text x="{defoc_x}" y="280" text-anchor="middle" font-size="10" font-weight="700" fill="#db2777">Defocus Blur Spot</text>')
+
+    # Marginal rays from on-axis object point (obj_x, axis_y) through aperture edges -> converge at (img_x, axis_y) -> expand to defoc_x
+    parts.append(f'  <polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="{obj_x},{axis_y} {h1},162 {h2},162 {img_x},{axis_y} {defoc_x},218"/>')
+    parts.append(f'  <polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="{obj_x},{axis_y} {h1},248 {h2},248 {img_x},{axis_y} {defoc_x},192"/>')
+    # Parallel ray (for infinity focus illustration, thin cyan)
+    parts.append(f'  <polyline fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="5 3" points="280,145 {h2},145 {fp_x},{axis_y}"/>')
+
+    # Chief rays from FOV top (obj_x, 125) and bottom (obj_x, 285) through Stop/Principal center (H/H', axis_y) to Sensor edges
+    parts.append(f'  <polyline fill="none" stroke="#6366f1" stroke-width="1.8" points="{obj_x},125 {h1},{axis_y} {h2},{axis_y} {img_x},264"/>')
+    parts.append(f'  <polyline fill="none" stroke="#6366f1" stroke-width="1.8" points="{obj_x},285 {h1},{axis_y} {h2},{axis_y} {img_x},146"/>')
+
+    # Dimension callout bars at bottom (y=332, 362, 392)
+    def dim_bar(x1: float, x2: float, y: float, col: str, text: str) -> None:
+        parts.append(f'  <line x1="{x1}" y1="{y-6}" x2="{x1}" y2="{y+6}" stroke="{col}" stroke-width="1.5"/>')
+        parts.append(f'  <line x1="{x2}" y1="{y-6}" x2="{x2}" y2="{y+6}" stroke="{col}" stroke-width="1.5"/>')
+        parts.append(f'  <line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" stroke="{col}" stroke-width="1.8"/>')
+        parts.append(f'  <text x="{(x1+x2)/2:.1f}" y="{y-5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="{col}">{text}</text>')
+
+    dim_bar(obj_x, lens_x0, 336, "#0284c7", "Working Distance (WD: Object → Front Housing)")
+    dim_bar(obj_x, h1, 372, "#4338ca", "Object Distance (u: Object → Front Principal Plane H)")
+    dim_bar(h2, fp_x, 336, "#dc2626", "Effective Focal Length (f: H\' → F\')")
+    dim_bar(h2, img_x, 372, "#059669", "Image Distance (v = fu / (u - f))")
+
+    # Summary takeaway bar
+    parts.append('  <rect x="35" y="402" width="810" height="50" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>')
+    parts.append('  <text x="50" y="423" font-size="11" font-weight="700" fill="#0f172a">Key Takeaways:</text>')
+    parts.append('  <text x="145" y="423" font-size="11" fill="#334155">1) WD ≠ u (barrel length shifts front face);  2) Finite u focuses at v &gt; f, not at F\';</text>')
+    parts.append('  <text x="145" y="441" font-size="11" fill="#334155">3) Aperture Stop (N = f/D) narrows the yellow marginal ray cone (light &amp; blur), NOT the blue FOV chief-ray bounds (W = S_w / |m|).</text>')
+
+    parts.append("</svg>")
+    (ASSETS_DIR / "01_geometric_optics_concepts.svg").write_text("\n".join(parts), encoding="utf-8")
+
+
 def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     DOCS_ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    gen_01_four_light_models()
+    gen_01_geometric_optics_concepts()
     gen_01_planck_vs_silicon()
     gen_01_qe_and_absorption()
     gen_01_psf_mtf_system()
@@ -509,7 +681,7 @@ def main() -> None:
         (DOCS_ASSETS_DIR / svg_file.name).write_text(
             svg_file.read_text(encoding="utf-8"), encoding="utf-8"
         )
-    print(f"Generated 9 Stage 1 assets in {ASSETS_DIR} and mirrored to {DOCS_ASSETS_DIR}")
+    print(f"Generated 11 Stage 1 assets in {ASSETS_DIR} and mirrored to {DOCS_ASSETS_DIR}")
 
 
 if __name__ == "__main__":

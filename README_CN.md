@@ -13,7 +13,7 @@ Photon → Optics → CMOS Sensor → RAW → ISP → Computational Photography 
 ### 0. 在线交互式体验（推荐 · 无需本地配置）
 - **交互式在线路线图**：[https://lionelnoah.github.io/Photon2Pixel-ISP/](https://lionelnoah.github.io/Photon2Pixel-ISP/)
 - **交互式双栏教材阅读器**（支持 KaTeX 公式、Mermaid 图表、章节微交互速算与大图缩放）：[reader.html](https://lionelnoah.github.io/Photon2Pixel-ISP/reader.html)
-- **浏览器端 Stage 1 虚拟实验室**（曝光/增益/MTF/频闪、EMVA PTC、BLC 截断直方图、Bayer 2D FFT 与偏振）：[labs.html](https://lionelnoah.github.io/Photon2Pixel-ISP/labs.html)
+- **浏览器端 Stage 1 虚拟实验室**（几何光路追踪与 4 光模型、曝光/增益/MTF/频闪、EMVA PTC、BLC 截断直方图、Bayer 2D FFT 与偏振）：[labs.html](https://lionelnoah.github.io/Photon2Pixel-ISP/labs.html)
 
 ### 1. 文档体系（`docs/`）
 - **01 Photon & Imaging Physics**

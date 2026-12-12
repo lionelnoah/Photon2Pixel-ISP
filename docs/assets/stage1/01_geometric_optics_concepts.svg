@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" font-family="Segoe UI, Arial, sans-serif">
+  <title>Geometric Optics Concepts: f, u, v, WD, FOV, and Aperture Stop</title>
+  <rect width="880" height="470" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <text x="440" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Geometric Optics: Focal Length (f), Principal Planes (H/H'), u vs WD, FOV (W/S_w) &amp; Aperture (N=f/D)</text>
+  <line x1="35" y1="205" x2="845" y2="205" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="365" y="112" width="130" height="186" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="430" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Multi-Element Lens Barrel</text>
+  <line x1="405" y1="118" x2="405" y2="292" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <line x1="460" y1="118" x2="460" y2="292" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="405" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">H</text>
+  <text x="460" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">H'</text>
+  <line x1="432" y1="118" x2="432" y2="162" stroke="#f59e0b" stroke-width="5"/>
+  <line x1="432" y1="248" x2="432" y2="292" stroke="#f59e0b" stroke-width="5"/>
+  <text x="432" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">Stop D</text>
+  <line x1="95" y1="125" x2="95" y2="285" stroke="#0f172a" stroke-width="3"/>
+  <polygon points="95,120 90,130 100,130" fill="#0f172a"/>
+  <polygon points="95,290 90,280 100,280" fill="#0f172a"/>
+  <text x="83" y="205" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" transform="rotate(-90 83 205)">Object FOV Width W</text>
+  <circle cx="595" cy="205" r="4" fill="#ef4444"/>
+  <text x="595" y="195" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">F' (∞ focus)</text>
+  <rect x="690" y="145" width="8" height="120" rx="2" fill="#10b981" stroke="#065f46"/>
+  <text x="706" y="188" font-size="11" font-weight="700" fill="#065f46">Sensor S_w</text>
+  <line x1="760" y1="145" x2="760" y2="265" stroke="#ec4899" stroke-width="1.8" stroke-dasharray="3 3"/>
+  <text x="760" y="280" text-anchor="middle" font-size="10" font-weight="700" fill="#db2777">Defocus Blur Spot</text>
+  <polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="95,205 405,162 460,162 690,205 760,218"/>
+  <polyline fill="none" stroke="#f59e0b" stroke-width="1.8" points="95,205 405,248 460,248 690,205 760,192"/>
+  <polyline fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="5 3" points="280,145 460,145 595,205"/>
+  <polyline fill="none" stroke="#6366f1" stroke-width="1.8" points="95,125 405,205 460,205 690,264"/>
+  <polyline fill="none" stroke="#6366f1" stroke-width="1.8" points="95,285 405,205 460,205 690,146"/>
+  <line x1="95" y1="330" x2="95" y2="342" stroke="#0284c7" stroke-width="1.5"/>
+  <line x1="365" y1="330" x2="365" y2="342" stroke="#0284c7" stroke-width="1.5"/>
+  <line x1="95" y1="336" x2="365" y2="336" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="230.0" y="331" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284c7">Working Distance (WD: Object → Front Housing)</text>
+  <line x1="95" y1="366" x2="95" y2="378" stroke="#4338ca" stroke-width="1.5"/>
+  <line x1="405" y1="366" x2="405" y2="378" stroke="#4338ca" stroke-width="1.5"/>
+  <line x1="95" y1="372" x2="405" y2="372" stroke="#4338ca" stroke-width="1.8"/>
+  <text x="250.0" y="367" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca">Object Distance (u: Object → Front Principal Plane H)</text>
+  <line x1="460" y1="330" x2="460" y2="342" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="595" y1="330" x2="595" y2="342" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="460" y1="336" x2="595" y2="336" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="527.5" y="331" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Effective Focal Length (f: H' → F')</text>
+  <line x1="460" y1="366" x2="460" y2="378" stroke="#059669" stroke-width="1.5"/>
+  <line x1="690" y1="366" x2="690" y2="378" stroke="#059669" stroke-width="1.5"/>
+  <line x1="460" y1="372" x2="690" y2="372" stroke="#059669" stroke-width="1.8"/>
+  <text x="575.0" y="367" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">Image Distance (v = fu / (u - f))</text>
+  <rect x="35" y="402" width="810" height="50" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="50" y="423" font-size="11" font-weight="700" fill="#0f172a">Key Takeaways:</text>
+  <text x="145" y="423" font-size="11" fill="#334155">1) WD ≠ u (barrel length shifts front face);  2) Finite u focuses at v &gt; f, not at F';</text>
+  <text x="145" y="441" font-size="11" fill="#334155">3) Aperture Stop (N = f/D) narrows the yellow marginal ray cone (light &amp; blur), NOT the blue FOV chief-ray bounds (W = S_w / |m|).</text>
+</svg>
