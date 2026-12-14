@@ -1,4 +1,4 @@
-"""Generate all 32 Stage 1 bilingual SVG charts & schematics into assets/stage1/ and docs/assets/stage1/."""
+"""Generate all 33 Stage 1 bilingual SVG charts & schematics into assets/stage1/ and docs/assets/stage1/."""
 
 from __future__ import annotations
 
@@ -30,6 +30,7 @@ from svg_stage1_part1 import (
 )
 from svg_stage1_part2 import (
     gen_01_cra_shading,
+    gen_01_em_spectrum_imaging_map,
     gen_01_optical_stack_olpf_ir,
     gen_01_pixel_sampling_sinc_aliasing,
     gen_01_psf_mtf_system,
@@ -67,12 +68,14 @@ GENERATORS = [
     gen_01_dof_aberrations_telecentric,
     gen_01_psf_to_otf_mtf_intuition,
     gen_01_cra_shading,
+    gen_01_em_spectrum_imaging_map,
     gen_01_optical_stack_olpf_ir,
     gen_01_qe_and_absorption,
     gen_01_silicon_bandgap_carrier_transport,
     gen_01_pixel_sampling_sinc_aliasing,
     gen_01_psf_mtf_system,
     gen_01_thermal_vs_nir_imaging,
+    gen_01_em_spectrum_imaging_map,
     gen_02_pixel_4t_ppd_cds_well,
     gen_02_fsi_bsi_stacked_dti,
     gen_02_timing_schematic,

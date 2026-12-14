@@ -19,7 +19,7 @@ Photon → Optics → CMOS Sensor → RAW → ISP → Computational Photography 
 - **01 Photon & Imaging Physics**
   - 主文：[一个光子的旅行](docs/01_一个光子的旅行.md)
   - 概念、推导与验证实验附文：[一个光子的旅行：附文（A0–A14）](docs/01_一个光子的旅行_附.md)（含 CIE 1931/Luther–Ives、景深/远心/色差、CRA Shading、Fresnel 偏振与 OLPF）
-  - 专题扩展：[附件 01 · 近红外成像与室温热成像](docs/01_一个光子的旅行_附_附件01.md)
+  - 专题扩展：[附件 01 · 全波谱成像机理、黑体辐射、近红外与室温热成像](docs/01_一个光子的旅行_附_附件01.md)
 - **02 CMOS Image Sensor**：[附件 02 · CMOS 架构、快门时序、DCG/PDAF 与 EMVA 1288 PTC 标定](docs/01_一个光子的旅行_附_附件02.md)
 - **03 RAW Image**：[附件 03 · MIPI/PFNC/DNG 解码、OB 黑电平校正、PWL 线性化与 DPC](docs/01_一个光子的旅行_附_附件03.md)
 - **04 Bayer CFA**：[附件 04 · RGGB 陷阱、2D 傅里叶频谱混叠推导与 Quad/RYYB/DoFP 偏振阵列](docs/01_一个光子的旅行_附_附件04.md)
@@ -27,7 +27,7 @@ Photon → Optics → CMOS Sensor → RAW → ISP → Computational Photography 
 ### 2. 代码、实验、图表与工具（`src/`、`experiments/`、`assets/`、`tools/`、`references/`）
 - **Python 物理仿真与标定套件**：[`src/python/`](src/python/README.md)（`stage1_physics`、`stage1_sensor`、`stage1_raw`、`stage1_cfa`）
 - **C++17 底层 RAW 算子库（CMake）**：[`src/cpp/`](src/cpp/README.md)（MIPI RAW10/12 解包、BLC、PWL 反压扩、DPC、PTC 双帧统计）
-- **定量图表资产**：[`assets/stage1/`](assets/stage1/)（由 `src/python/generate_assets.py` 程序化导出 32 张中英双语教学矢量 SVG）
+- **定量图表资产**：[`assets/stage1/`](assets/stage1/)（由 `src/python/generate_assets.py` 程序化导出 33 张中英双语教学矢量 SVG）
 - **可复现实验与数据集指南**：[`experiments/stage1_index.md`](experiments/stage1_index.md) · [`experiments/datasets.md`](experiments/datasets.md)
 - **工具速查与文献索引**：[`tools/stage1_tools.md`](tools/stage1_tools.md) · [`references/stage1_references.md`](references/stage1_references.md)
 

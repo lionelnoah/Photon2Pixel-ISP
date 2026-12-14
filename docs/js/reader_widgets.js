@@ -410,7 +410,7 @@
         document.getElementById("rw16lV").textContent = `${l} nm`;
         document.getElementById("rw16o").innerHTML = `
           <div class="kpi">单光子能量: <b>${ev.toFixed(2)} eV</b></div>
-          <div class="kpi">硅 1/e 吸收深度: <b>${l > 1107 ? "无法带间吸收 (&gt;1.1μm 穿透)" : d.toFixed(2) + " μm"}</b></div>
+          <div class="kpi">硅 1/e 吸收深度: <b>${l > 1107 ? "无法带间吸收 (&gt;1107 nm 穿透)" : d.toFixed(2) + " μm"}</b></div>
           <div class="kpi">命运提示: <b>${l < 460 ? "表层极浅吸收 (注意界面复合)" : (l <= 700 ? "耗尽区高效收集" : (l <= 1107 ? "深层扩散，易跨像素电学串扰" : "需要 InGaAs/热像仪"))}</b></div>`;
       };
       document.getElementById("rw16l").addEventListener("input", upd);
@@ -469,11 +469,11 @@
       const upd = () => {
         const T = Number(document.getElementById("rw19t").value), f = document.getElementById("rw19f").value;
         document.getElementById("rw19tV").textContent = `${T} K (${T - 273}°C)`;
-        const pk = 2897.77 / T, ev = 1.23984 / pk;
+        const pkNm = 2897772 / T, ev = 1239.84 / pkNm;
         const fTxt = f === "1" ? "400–675 nm 可见光" : (f === "2" ? "⚠ 仅微弱过渡泄漏" : "850 nm 近红外反射（仍看不到室温热辐射!）");
         document.getElementById("rw19o").innerHTML = `
-          <div class="kpi">Wien 辐射峰 λ_max: <b>${pk.toFixed(2)} μm (${ev.toFixed(3)} eV)</b></div>
-          <div class="kpi">普通硅相机能看见热发光？: <b>${pk < 1.15 ? "✅ 是" : "❌ 否 (&lt;1.12 eV)"}</b></div>
+          <div class="kpi">Wien 辐射峰 λ_max: <b>${pkNm.toFixed(0)} nm (${ev.toFixed(3)} eV)</b></div>
+          <div class="kpi">普通硅相机能看见热发光？: <b>${pkNm <= 1107 ? "✅ 是" : "❌ 否 (&lt;1.12 eV)"}</b></div>
           <div class="kpi">滤镜通带结果: <b>${fTxt}</b></div>`;
       };
       body.querySelectorAll("input,select").forEach((el) => el.addEventListener("input", upd));

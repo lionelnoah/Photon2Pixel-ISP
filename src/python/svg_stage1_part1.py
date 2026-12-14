@@ -120,7 +120,7 @@ def gen_00_energy_to_light_mechanisms(assets_dir: Path) -> None:
         (616, 66, 280, 175, "#d97706", "#fffbeb", "3. 热辐射 · 热振动连续黑体谱", [
             "灯丝或物体因温度 T 发生热激发辐射",
             "并非孤立两能级跃迁，覆盖极宽连续波长",
-            "室温(300 K)峰在 ~9.7 μm 长波红外",
+            "室温(300 K)峰在 ~9660 nm 长波红外",
             "升温(3000 K+)才进入可见光（红热→白热）",
         ]),
         (24, 256, 428, 172, "#0891b2", "#ecfeff", "4. 荧光转换（Stokes Shift）与白光 LED 秘密", [
@@ -442,36 +442,37 @@ def gen_01_wave_optics_mechanisms(assets_dir: Path) -> None:
 
 
 def gen_01_planck_vs_silicon(assets_dir: Path) -> None:
-    """#6 (Upgraded Bilingual): Blackbody radiation vs photopic vision vs Si 1.12 eV cutoff."""
+    """#6 (Upgraded Bilingual): Blackbody radiation vs photopic vision vs Si 1.12 eV cutoff (nm scale)."""
     w, h = 860, 440
     px0, py0, pw, ph = 80, 66, 735, 298
-    log_lam = np.linspace(math.log10(0.3), math.log10(20.0), 500)
-    lam_um = np.power(10.0, log_lam)
-    lam_m = lam_um * 1e-6
+    log_lam = np.linspace(math.log10(300.0), math.log10(20000.0), 500)
+    lam_nm = np.power(10.0, log_lam)
+    lam_m = lam_nm * 1e-9
 
     parts = svg_header(
         w,
         h,
         "黑体热辐射谱 vs 人眼明视觉 V(λ) 与硅带隙 1.12 eV 探测截止边界",
-        "为何 300 K 常温热辐射峰在 ~9.7 μm 长波红外，而普通硅传感器在 ~1.1 μm 之后即“失明”",
+        "为何 300 K 常温热辐射峰在 ~9660 nm 长波红外，而普通硅传感器在 ~1107 nm 之后即“失明”",
     )
 
-    x_v0 = float(map_x(math.log10(0.38), math.log10(0.3), math.log10(20.0), px0, pw))
-    x_v1 = float(map_x(math.log10(0.78), math.log10(0.3), math.log10(20.0), px0, pw))
-    x_si = float(map_x(math.log10(1.10), math.log10(0.3), math.log10(20.0), px0, pw))
-    x_lw0 = float(map_x(math.log10(8.0), math.log10(0.3), math.log10(20.0), px0, pw))
-    x_lw1 = float(map_x(math.log10(14.0), math.log10(0.3), math.log10(20.0), px0, pw))
+    xmin_l, xmax_l = math.log10(300.0), math.log10(20000.0)
+    x_v0 = float(map_x(math.log10(380.0), xmin_l, xmax_l, px0, pw))
+    x_v1 = float(map_x(math.log10(780.0), xmin_l, xmax_l, px0, pw))
+    x_si = float(map_x(math.log10(1107.0), xmin_l, xmax_l, px0, pw))
+    x_lw0 = float(map_x(math.log10(8000.0), xmin_l, xmax_l, px0, pw))
+    x_lw1 = float(map_x(math.log10(14000.0), xmin_l, xmax_l, px0, pw))
 
     parts.append(f'  <rect x="{x_v0:.1f}" y="{py0}" width="{x_v1 - x_v0:.1f}" height="{ph}" fill="#fef3c7" opacity="0.58"/>')
     parts.append(f'  <rect x="{x_v1:.1f}" y="{py0}" width="{x_si - x_v1:.1f}" height="{ph}" fill="#e0f2fe" opacity="0.58"/>')
     parts.append(f'  <rect x="{x_lw0:.1f}" y="{py0}" width="{x_lw1 - x_lw0:.1f}" height="{ph}" fill="#fce7f3" opacity="0.58"/>')
     parts.append(f'  <line x1="{x_si:.1f}" y1="{py0}" x2="{x_si:.1f}" y2="{py0 + ph}" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 4"/>')
 
-    xticks = [(math.log10(v), s) for v, s in [(0.4, "0.4"), (0.7, "0.7"), (1.1, "1.1"), (2.0, "2"), (5.0, "5"), (10.0, "10"), (14.0, "14"), (20.0, "20")]]
+    xticks = [(math.log10(v), s) for v, s in [(380, "380"), (780, "780"), (1107, "1107"), (2000, "2000"), (5000, "5000"), (10000, "10000"), (14000, "14000"), (20000, "20000")]]
     yticks = [(0.0, "0.0"), (0.25, "0.25"), (0.5, "0.50"), (0.75, "0.75"), (1.0, "1.00")]
-    draw_axes(parts, px0, py0, pw, ph, math.log10(0.3), math.log10(20.0), 0.0, 1.08, xticks, yticks, "波长 λ (μm, 对数坐标)", "归一化光谱辐亮度 / 光视效率")
+    draw_axes(parts, px0, py0, pw, ph, xmin_l, xmax_l, 0.0, 1.08, xticks, yticks, "波长 λ (nm, 对数坐标)", "归一化光谱辐亮度 / 光视效率")
 
-    xs_px = map_x(log_lam, math.log10(0.3), math.log10(20.0), px0, pw)
+    xs_px = map_x(log_lam, xmin_l, xmax_l, px0, pw)
     for temp, col in [(5800.0, "#f59e0b"), (3000.0, "#ef4444"), (300.0, "#db2777")]:
         b = planck_spectral_radiance(lam_m, temp)
         b_norm = b / np.max(b)
@@ -480,20 +481,21 @@ def gen_01_planck_vs_silicon(assets_dir: Path) -> None:
 
     lam_vis_nm = np.linspace(380.0, 780.0, 120)
     v_lam = photopic_v_lambda(lam_vis_nm)
-    xs_vis = map_x(np.log10(lam_vis_nm * 1e-3), math.log10(0.3), math.log10(20.0), px0, pw)
+    xs_vis = map_x(np.log10(lam_vis_nm), xmin_l, xmax_l, px0, pw)
     ys_vis = map_y(v_lam, 0.0, 1.08, py0, ph)
     parts.append(f'  <polyline fill="none" stroke="#10b981" stroke-width="2.2" stroke-dasharray="4 2" points="{polyline_points(xs_vis, ys_vis)}"/>')
 
     parts.append(f'  <text x="{(x_v0 + x_v1)/2:.1f}" y="{py0 + 18}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">可见光</text>')
-    parts.append(f'  <text x="{x_si + 6:.1f}" y="{py0 + 34}" font-size="10.5" font-weight="800" fill="#0369a1">硅截止界 ~1.1 μm (1.12 eV)</text>')
-    parts.append(f'  <text x="{(x_lw0 + x_lw1)/2:.1f}" y="{py0 + 18}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9d174d">LWIR 热像仪窗口 (8–14 μm)</text>')
+    parts.append(f'  <text x="{x_si + 6:.1f}" y="{py0 + 34}" font-size="10.5" font-weight="800" fill="#0369a1">硅截止界 ~1107 nm (1.12 eV)</text>')
+    parts.append(f'  <text x="{(x_lw0 + x_lw1)/2:.1f}" y="{py0 + 18}" text-anchor="middle" font-size="10" font-weight="800" fill="#9d174d">LWIR 热像仪窗口</text>')
+    parts.append(f'  <text x="{(x_lw0 + x_lw1)/2:.1f}" y="{py0 + 32}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9d174d">(8000–14000 nm)</text>')
 
-    lx, ly = px0 + 360, py0 + 52
-    parts.append(f'  <rect x="{lx}" y="{ly}" width="358" height="96" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#cbd5e1"/>')
+    lx, ly = px0 + 338, py0 + 52
+    parts.append(f'  <rect x="{lx}" y="{ly}" width="380" height="96" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#cbd5e1"/>')
     legend_rows = [
-        ("#f59e0b", "5800 K 日光黑体（峰 ~0.50 μm，正中可见光区）", ""),
-        ("#ef4444", "3000 K 白炽灯丝（峰 ~0.97 μm，大部能量在近红外）", ""),
-        ("#db2777", "300 K 常温物体（峰 ~9.7 μm，单光子仅 ~0.124 eV）", ""),
+        ("#f59e0b", "5800 K 日光黑体（峰 ~500 nm，正中可见光区）", ""),
+        ("#ef4444", "3000 K 白炽灯丝（峰 ~966 nm，大部能量在近红外）", ""),
+        ("#db2777", "300 K 常温物体（峰 ~9660 nm，单光子仅 ~0.124 eV）", ""),
         ("#10b981", "人眼明视觉 V(λ)（555 nm 峰值 = 683 lm/W）", "4 2"),
     ]
     for idx, (col, lbl, dash) in enumerate(legend_rows):

@@ -689,7 +689,7 @@
     document.getElementById("l3TempVal").textContent = `${tempK} K (${tempK - 273} °C)`;
 
     const deltaCra = Math.abs(lensCra - sensCra);
-    const wienPeak = 2897.77 / tempK;
+    const wienPeakNm = 2897772 / tempK;
     const depthUm = P.siliconAbsDepthUm(lamNm);
     const eEv = P.photonEnergyEv(lamNm);
     const xtalkPct = lamNm > 1107 ? 0 : (siArch === "dti" ? Math.min(4, depthUm * 0.08) : (siArch === "bsi" ? Math.min(28, depthUm * 0.75) : Math.min(35, 6 + depthUm * 0.9)));
@@ -697,14 +697,14 @@
     const noteTxt = {
       cra: `<b>1. CRA 失配造成 Color Shading</b>：当前镜头边缘 CRA=${lensCra}° vs 传感器微透镜=${sensCra}°（失配 Δ=${deltaCra}°），红光透入更深串扰异于蓝绿，导致四角发暗且偏洋红或偏绿，须靠 2D LSC 修复。`,
       si_depth: `<b>2. 硅吸收深度与 DTI</b>：${lamNm} nm 光子 1/e 吸收深度 <b>${depthUm.toFixed(1)} μm</b>（${lamNm <= 1107 ? eEv.toFixed(2) + " eV ≥ 1.12 eV" : "能量不足 1.12 eV，穿透失灵!"}）；在 ${siArch.toUpperCase()} 下跨像素串扰约 <b>${xtalkPct.toFixed(1)}%</b>。`,
-      thermal_nir: `<b>3. 室温热辐射 vs 近红外边界</b>：${tempK} K 黑体峰在 <b>${wienPeak.toFixed(2)} μm</b>（${wienPeak < 1.15 ? "✅ 落入硅带间响应区" : "❌ 远超硅 1.1μm 截止，普通相机无法拍室温"}）；当前滤镜模式为 ${irFilter}。`
+      thermal_nir: `<b>3. 室温热辐射 vs 近红外边界</b>：${tempK} K 黑体峰在 <b>${wienPeakNm.toFixed(0)} nm</b>（${wienPeakNm <= 1107 ? "✅ 落入硅带间响应区" : "❌ 远超硅 1107 nm 截止，普通相机无法拍室温"}）；当前滤镜模式为 ${irFilter}。`
     };
     document.getElementById("l3ConceptNote").innerHTML = noteTxt[lab3Concept] || noteTxt.cra;
     document.getElementById("l3Kpi").innerHTML = `
       <div class="kpi">CRA 失配 Δ: <b>${deltaCra}°</b></div>
       <div class="kpi">硅 1/e 吸收深度 (${lamNm}nm): <b>${lamNm > 1107 ? "穿透不吸收" : depthUm.toFixed(2) + " μm"}</b></div>
       <div class="kpi">相邻像素串扰率: <b>${xtalkPct.toFixed(1)}%</b></div>
-      <div class="kpi">Wien 热辐射峰 (${tempK}K): <b>${wienPeak.toFixed(2)} μm</b></div>`;
+      <div class="kpi">Wien 热辐射峰 (${tempK}K): <b>${wienPeakNm.toFixed(0)} nm</b></div>`;
 
     // Render 2D CRA Shading preview canvas (white flat-field card)
     const cc = document.getElementById("l3CraCanvas"), cctx = cc.getContext("2d");

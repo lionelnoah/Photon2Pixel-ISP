@@ -628,11 +628,11 @@
     function updThermWidget() {
       const T = Number(document.getElementById("wTemp").value);
       document.getElementById("wTempVal").textContent = `${T} K (${T-273} °C)`;
-      const lamPeak = 2897.77 / T;
-      const eEv = 1.23984 / lamPeak;
-      const canSi = lamPeak < 1.15 ? "✅ 落在硅可响应波段内" : "❌ 远超硅 1.1 μm 截止边界（普通硅相机不可见）";
+      const lamPeakNm = 2897772 / T;
+      const eEv = 1239.84 / lamPeakNm;
+      const canSi = lamPeakNm <= 1107 ? "✅ 落在硅可响应波段内" : "❌ 远超硅 1107 nm 截止边界（普通硅相机不可见）";
       document.getElementById("wThermOut").innerHTML = `
-        <div class="kpi">黑体辐射峰 λ_max: <b>${lamPeak.toFixed(2)} μm</b></div>
+        <div class="kpi">黑体辐射峰 λ_max: <b>${lamPeakNm.toFixed(0)} nm</b></div>
         <div class="kpi">峰值单光子能量: <b>${eEv.toFixed(3)} eV</b></div>
         <div class="kpi">普通硅传感器响应: <b>${canSi}</b></div>`;
     }

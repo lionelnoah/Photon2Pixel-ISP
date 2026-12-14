@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="560" viewBox="0 0 940 560" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
+  <title>全电磁波谱成像全景图：从 &lt; 10 nm 到 &gt; 10⁹ nm（统一 nm 标尺）</title>
+  <defs>
+    <marker id="arr-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#475569"/></marker>
+    <marker id="arr-indigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#4f46e5"/></marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0891b2"/></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#d97706"/></marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#059669"/></marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#e11d48"/></marker>
+    <marker id="arr-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="940" height="560" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>
+  <text x="470.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">全电磁波谱成像全景图：从 &lt; 10 nm 到 &gt; 10⁹ nm（统一 nm 标尺）</text>
+  <text x="470.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">波长跨越 10+ 数量级，单光子能量从电离辐射一路降至微电子伏，彻底改写了聚焦光学与探测机理</text>
+  <rect x="24" y="62" width="892" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="32.0" y="72" width="84.6" height="56" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.4"/>
+  <text x="74.3" y="90" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6d28d9">伽马射线</text>
+  <text x="74.3" y="105" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">&lt; 0.01 nm</text>
+  <text x="74.3" y="119" text-anchor="middle" font-size="8" fill="#475569">&gt; 124 keV</text>
+  <rect x="119.6" y="72" width="84.6" height="56" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/>
+  <text x="161.9" y="90" text-anchor="middle" font-size="9.5" font-weight="800" fill="#4f46e5">X 射线</text>
+  <text x="161.9" y="105" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">0.01–10 nm</text>
+  <text x="161.9" y="119" text-anchor="middle" font-size="8" fill="#475569">0.124–124 keV</text>
+  <rect x="207.2" y="72" width="84.6" height="56" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="249.5" y="90" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7c3aed">紫外 EUV/UV</text>
+  <text x="249.5" y="105" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">10–380 nm</text>
+  <text x="249.5" y="119" text-anchor="middle" font-size="8" fill="#475569">3.26–124 eV</text>
+  <rect x="294.8" y="72" width="84.6" height="56" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.4"/>
+  <text x="337.1" y="90" text-anchor="middle" font-size="9.5" font-weight="800" fill="#059669">可见光</text>
+  <text x="337.1" y="105" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">380–780 nm</text>
+  <text x="337.1" y="119" text-anchor="middle" font-size="8" fill="#475569">1.59–3.26 eV</text>
+  <rect x="382.4" y="72" width="84.6" height="56" rx="6" fill="#cffafe" stroke="#0891b2" stroke-width="1.4"/>
+  <text x="424.7" y="90" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0891b2">近红外 NIR</text>
+  <text x="424.7" y="105" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">780–1100 nm</text>
+  <text x="424.7" y="119" text-anchor="middle" font-size="8" fill="#475569">1.13–1.59 eV</text>
+  <rect x="470.0" y="72" width="84.6" height="56" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+  <text x="512.3" y="90" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0284c7">短波红外 SWIR</text>
+  <text x="512.3" y="105" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">1100–3000 nm</text>
+  <text x="512.3" y="119" text-anchor="middle" font-size="8" fill="#475569">0.41–1.13 eV</text>
+  <rect x="557.6" y="72" width="84.6" height="56" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="599.9" y="90" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">中/长波红外</text>
+  <text x="599.9" y="105" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">3000–14000 nm</text>
+  <text x="599.9" y="119" text-anchor="middle" font-size="8" fill="#475569">0.089–0.41 eV</text>
+  <rect x="645.2" y="72" width="84.6" height="56" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="687.5" y="90" text-anchor="middle" font-size="9.5" font-weight="800" fill="#d97706">太赫兹 THz</text>
+  <text x="687.5" y="105" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">10⁵–10⁷ nm</text>
+  <text x="687.5" y="119" text-anchor="middle" font-size="8" fill="#475569">0.124–12.4 meV</text>
+  <rect x="732.8" y="72" width="84.6" height="56" rx="6" fill="#ffedd5" stroke="#b45309" stroke-width="1.4"/>
+  <text x="775.1" y="90" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">微波/毫米波</text>
+  <text x="775.1" y="105" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">10⁶–10⁹ nm</text>
+  <text x="775.1" y="119" text-anchor="middle" font-size="8" fill="#475569">1.24 μeV–1.24 meV</text>
+  <rect x="820.4" y="72" width="84.6" height="56" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+  <text x="862.7" y="90" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569">射电波 ≥1 m</text>
+  <text x="862.7" y="105" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">&gt; 10⁹ nm</text>
+  <text x="862.7" y="119" text-anchor="middle" font-size="8" fill="#475569">&lt; 1.24 μeV</text>
+  <text x="163" y="145" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6">◄ 电离辐射区 (&lt; 100 nm) · 难以普通折射聚焦 ►</text>
+  <text x="415" y="145" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857">人眼窄窗 380–780 nm ｜ 硅截止 1107 nm</text>
+  <text x="775" y="145" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">◄ 宏观波动/天线采相位区 (&gt; 10⁵ nm) ►</text>
+  <rect x="24" y="166" width="214" height="174" rx="10" fill="#faf5ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="38" y="188" font-size="12.5" font-weight="800" fill="#6d28d9">1. 伽马射线 (&lt; 0.01 nm)</text>
+  <rect x="34" y="198" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="41" y="214" font-size="9.5" fill="#1e293b">聚焦：无折射透镜 · 铅准直器/符合线</text>
+  <rect x="34" y="229" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="41" y="245" font-size="9.5" fill="#1e293b">探测：LYSO/NaI 闪烁体+SiPM · CdZnTe</text>
+  <rect x="34" y="260" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="41" y="276" font-size="9.5" fill="#1e293b">机理：核衰变示踪与康普顿散射</text>
+  <rect x="34" y="291" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="41" y="307" font-size="9.5" fill="#1e293b">实例：PET/CT 肿瘤显像 · 厚钢探伤</text>
+  <rect x="250" y="166" width="214" height="174" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="264" y="188" font-size="12.5" font-weight="800" fill="#4f46e5">2. X 射线 (0.01–10 nm)</text>
+  <rect x="260" y="198" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="267" y="214" font-size="9.5" fill="#1e293b">聚焦：透射锥束投影 · 掠入射反射</text>
+  <rect x="260" y="229" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="267" y="245" font-size="9.5" fill="#1e293b">探测：CsI 闪烁平板 / a-Se 直接转换</text>
+  <rect x="260" y="260" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="267" y="276" font-size="9.5" fill="#1e293b">机理：光电吸收衰减 (∝ Z³λ³)</text>
+  <rect x="260" y="291" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="267" y="307" font-size="9.5" fill="#1e293b">实例：医用 CT · PCB/BGA 焊球检测</text>
+  <rect x="476" y="166" width="214" height="174" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="490" y="188" font-size="12.5" font-weight="800" fill="#7c3aed">3. 紫外光 (10–380 nm)</text>
+  <rect x="486" y="198" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="493" y="214" font-size="9.5" fill="#1e293b">聚焦：Mo/Si 布拉格镜(13.5nm) · 石英</text>
+  <rect x="486" y="229" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="493" y="245" font-size="9.5" fill="#1e293b">探测：减薄 UV-CMOS · GaN/SiC 日盲</text>
+  <rect x="486" y="260" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="493" y="276" font-size="9.5" fill="#1e293b">机理：表层光电激发 · 荧光激发</text>
+  <rect x="486" y="291" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="493" y="307" font-size="9.5" fill="#1e293b">实例：13.5nm EUV 光刻 · 电晕放电</text>
+  <rect x="702" y="166" width="214" height="174" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="716" y="188" font-size="12.5" font-weight="800" fill="#059669">4. 可见光 (380–780 nm)</text>
+  <rect x="712" y="198" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="719" y="214" font-size="9.5" fill="#1e293b">聚焦：普通硅酸盐多片玻璃镜头</text>
+  <rect x="712" y="229" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="719" y="245" font-size="9.5" fill="#1e293b">探测：硅带间光电 (≥1.12 eV) + CFA</text>
+  <rect x="712" y="260" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="719" y="276" font-size="9.5" fill="#1e293b">机理：太阳峰与表面反射率差异</text>
+  <rect x="712" y="291" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="719" y="307" font-size="9.5" fill="#1e293b">实例：消费摄影 · ADAS · 工业外观质检</text>
+  <rect x="24" y="354" width="214" height="174" rx="10" fill="#fff1f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="38" y="376" font-size="12.5" font-weight="800" fill="#dc2626">5. 红外全家族 (780–10⁶ nm)</text>
+  <rect x="34" y="386" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="41" y="402" font-size="9.5" fill="#1e293b">聚焦：玻璃(NIR/SWIR) · Ge/ZnSe(LWIR)</text>
+  <rect x="34" y="417" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="41" y="433" font-size="9.5" fill="#1e293b">探测：硅(≤1107nm) · InGaAs · 微测热计</text>
+  <rect x="34" y="448" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="41" y="464" font-size="9.5" fill="#1e293b">机理：主动反射透视 vs 9660nm 自发辐射</text>
+  <rect x="34" y="479" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="41" y="495" font-size="9.5" fill="#1e293b">实例：850/940nm夜视 · 硅片透视 · 测温</text>
+  <rect x="250" y="354" width="214" height="174" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="264" y="376" font-size="12.5" font-weight="800" fill="#d97706">6. 太赫兹 (10⁵–10⁷ nm)</text>
+  <rect x="260" y="386" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="267" y="402" font-size="9.5" fill="#1e293b">聚焦：高阻硅/PTFE 透镜 · 抛物面镜</text>
+  <rect x="260" y="417" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="267" y="433" font-size="9.5" fill="#1e293b">探测：THz-TDS 光电导天线 · 微测热计</text>
+  <rect x="260" y="448" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="267" y="464" font-size="9.5" fill="#1e293b">机理：穿透衣物塑料 · 水强吸收 · 采相位</text>
+  <rect x="260" y="479" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="267" y="495" font-size="9.5" fill="#1e293b">实例：人体无辐射安检 · 古画分层检测</text>
+  <rect x="476" y="354" width="214" height="174" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="490" y="376" font-size="12.5" font-weight="800" fill="#0891b2">7. 微波/毫米波 (10⁶–10⁹ nm)</text>
+  <rect x="486" y="386" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="493" y="402" font-size="9.5" fill="#1e293b">聚焦：相控阵 MIMO · 合成孔径 SAR</text>
+  <rect x="486" y="417" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="493" y="433" font-size="9.5" fill="#1e293b">探测：天线感应电流直接 I/Q 采振幅相位</text>
+  <rect x="486" y="448" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="493" y="464" font-size="9.5" fill="#1e293b">机理：主动发射回波测距 · 多普勒测速</text>
+  <rect x="486" y="479" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="493" y="495" font-size="9.5" fill="#1e293b">实例：77GHz(~3.9×10⁶nm)车雷 · 穿云SAR</text>
+  <rect x="702" y="354" width="214" height="174" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="716" y="376" font-size="12.5" font-weight="800" fill="#334155">8. 射电波 (&gt; 10⁹ nm, ≥1 m)</text>
+  <rect x="712" y="386" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="719" y="402" font-size="9.5" fill="#1e293b">聚焦：抛物面干涉阵 · 梯度磁场编码</text>
+  <rect x="712" y="417" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="719" y="433" font-size="9.5" fill="#1e293b">探测：超外差接收机 + VLBI / 傅里叶重建</text>
+  <rect x="712" y="448" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="719" y="464" font-size="9.5" fill="#1e293b">机理：相干长基线干涉 / 质子核自旋共振</text>
+  <rect x="712" y="479" width="194" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="719" y="495" font-size="9.5" fill="#1e293b">实例：FAST/黑洞 VLBI · 医用 MRI 脑成像</text>
+</svg>

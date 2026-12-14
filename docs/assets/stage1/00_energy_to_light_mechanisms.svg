@@ -39,7 +39,7 @@
   <rect x="628" y="128" width="256" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
   <text x="636" y="143" font-size="10.5" fill="#1e293b">并非孤立两能级跃迁，覆盖极宽连续波长</text>
   <rect x="628" y="156" width="256" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
-  <text x="636" y="171" font-size="10.5" fill="#1e293b">室温(300 K)峰在 ~9.7 μm 长波红外</text>
+  <text x="636" y="171" font-size="10.5" fill="#1e293b">室温(300 K)峰在 ~9660 nm 长波红外</text>
   <rect x="628" y="184" width="256" height="23" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#e2e8f0"/>
   <text x="636" y="199" font-size="10.5" fill="#1e293b">升温(3000 K+)才进入可见光（红热→白热）</text>
   <rect x="24" y="256" width="428" height="172" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>

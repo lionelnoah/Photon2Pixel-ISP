@@ -13,7 +13,7 @@
   <text x="460.0" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">第六站核心物理：硅的“间接带隙（需声子踹一脚）”与载流子生死竞速</text>
   <text x="460.0" y="48" text-anchor="middle" font-size="11.5" fill="#475569">在此光子把接力棒彻底交给电子–空穴对：吸收深度、耗尽区漂移、扩散串扰与复合损耗共同决定 QE</text>
   <rect x="24" y="62" width="360" height="366" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
-  <text x="38" y="84" font-size="12.5" font-weight="800" fill="#4338ca">A. 硅为什么在 1.1 μm 边沿吸收如此缓慢？</text>
+  <text x="38" y="84" font-size="12.5" font-weight="800" fill="#4338ca">A. 硅为什么在 1107 nm 边沿吸收如此缓慢？</text>
   <rect x="40" y="96" width="328" height="222" rx="8" fill="#ffffff" stroke="#c7d2fe"/>
   <line x1="76" y1="292" x2="340" y2="292" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-slate)"/>
   <line x1="76" y1="292" x2="76" y2="112" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-slate)"/>

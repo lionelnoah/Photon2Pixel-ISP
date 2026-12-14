@@ -170,7 +170,7 @@ def gen_01_silicon_bandgap_carrier_transport(assets_dir: Path) -> None:
     )
 
     # Left: Indirect bandgap E-k diagram
-    draw_panel(parts, 24, 62, 360, 366, "A. 硅为什么在 1.1 μm 边沿吸收如此缓慢？", "#4f46e5", "#eef2ff", "#4338ca")
+    draw_panel(parts, 24, 62, 360, 366, "A. 硅为什么在 1107 nm 边沿吸收如此缓慢？", "#4f46e5", "#eef2ff", "#4338ca")
     parts.append('  <rect x="40" y="96" width="328" height="222" rx="8" fill="#ffffff" stroke="#c7d2fe"/>')
     # E-k axes
     parts.append('  <line x1="76" y1="292" x2="340" y2="292" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-slate)"/>')
@@ -369,7 +369,7 @@ def gen_01_thermal_vs_nir_imaging(assets_dir: Path) -> None:
         w,
         h,
         "都是“红外”，为何普通硅相机拍不到室温体温？热像仪 vs 近红外对比",
-        "核心差异：拆掉 IR-cut 只释放 700–1100 nm 近红外，绝不会让普通玻璃与硅晶圆响应 8–14 μm 热辐射",
+        "核心差异：拆掉 IR-cut 只释放 700–1100 nm 近红外，绝不会让普通玻璃与硅晶圆响应 8000–14000 nm 热辐射",
     )
 
     # Top left: Silicon NIR camera
@@ -390,9 +390,9 @@ def gen_01_thermal_vs_nir_imaging(assets_dir: Path) -> None:
     parts.append('  <text x="236" y="220" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e7490">常见用途：夜间监控夜视、门禁人脸、工业异物透射分选</text>')
 
     # Top right: Uncooled Microbolometer Thermal Camera
-    draw_panel(parts, 468, 62, 428, 180, "B. 室温热成像（8–14 μm · 非制冷微测辐射热计）", "#e11d48", "#fff1f2", "#be123c")
+    draw_panel(parts, 468, 62, 428, 180, "B. 室温热成像（8000–14000 nm · 非制冷微测辐射热计）", "#e11d48", "#fff1f2", "#be123c")
     steps_th = [
-        ("300 K 物体自发\n9.7 μm 热辐射", "#e11d48"),
+        ("300 K 物体自发\n9660 nm 热辐射", "#e11d48"),
         ("锗 / 硫系红外镜头\n(普通玻璃会全挡!)", "#db2777"),
         ("热敏像元吸热温升\n改变薄膜电阻 ΔR", "#d97706"),
         ("需扣发射率 ε 与\n环境反射再估温", "#7c3aed"),
@@ -411,7 +411,7 @@ def gen_01_thermal_vs_nir_imaging(assets_dir: Path) -> None:
     combos = [
         (40, "搭配 1：原装彩色相机 (内置 IR-cut)", "只放行 400–675 nm 可见光\n→ 色彩准确；仅极强红外遥控器偶见微弱渗漏", "#059669"),
         (322, "搭配 2：原装相机 + 外置 IR-pass (如 720nm)", "外置滤镜砍可见光，内置 IR-cut 砍近红外\n→ 两侧互相封杀！仅剩过渡带微弱残光，需极长曝光", "#d97706"),
-        (604, "搭配 3：拆掉 IR-cut + 装 850nm 带通/IR-pass", "彻底放开硅本有的 700–1050 nm 近红外窗口\n→ 高效拍近红外反射；但仍看不了室温 10 μm 热辐射！", "#4f46e5"),
+        (604, "搭配 3：拆掉 IR-cut + 装 850nm 带通/IR-pass", "彻底放开硅本有的 700–1050 nm 近红外窗口\n→ 高效拍近红外反射；但仍看不了室温 10000 nm 热辐射！", "#4f46e5"),
     ]
     for cx, ct, cd, col in combos:
         parts.append(f'  <rect x="{cx}" y="292" width="268" height="114" rx="8" fill="#ffffff" stroke="{col}" stroke-width="1.6"/>')
@@ -421,3 +421,133 @@ def gen_01_thermal_vs_nir_imaging(assets_dir: Path) -> None:
 
     parts.append("</svg>")
     (assets_dir / "01_thermal_vs_nir_imaging.svg").write_text("\n".join(parts), encoding="utf-8")
+
+
+def gen_01_em_spectrum_imaging_map(assets_dir: Path) -> None:
+    """#33 (Attachment 01): Full electromagnetic spectrum imaging mechanisms & examples (<10 nm to >10^9 nm)."""
+    w, h = 940, 560
+    parts = svg_header(
+        w,
+        h,
+        "全电磁波谱成像全景图：从 < 10 nm 到 > 10⁹ nm（统一 nm 标尺）",
+        "波长跨越 10+ 数量级，单光子能量从电离辐射一路降至微电子伏，彻底改写了聚焦光学与探测机理",
+    )
+
+    # Top spectrum ruler band
+    draw_panel(parts, 24, 62, 892, 92, "", "#cbd5e1", "#f8fafc", "#1e293b")
+    bands = [
+        ("伽马射线", "< 0.01 nm", "> 124 keV", "#6d28d9", "#ede9fe"),
+        ("X 射线", "0.01–10 nm", "0.124–124 keV", "#4f46e5", "#e0e7ff"),
+        ("紫外 EUV/UV", "10–380 nm", "3.26–124 eV", "#7c3aed", "#f3e8ff"),
+        ("可见光", "380–780 nm", "1.59–3.26 eV", "#059669", "#d1fae5"),
+        ("近红外 NIR", "780–1100 nm", "1.13–1.59 eV", "#0891b2", "#cffafe"),
+        ("短波红外 SWIR", "1100–3000 nm", "0.41–1.13 eV", "#0284c7", "#e0f2fe"),
+        ("中/长波红外", "3000–14000 nm", "0.089–0.41 eV", "#dc2626", "#fee2e2"),
+        ("太赫兹 THz", "10⁵–10⁷ nm", "0.124–12.4 meV", "#d97706", "#fef3c7"),
+        ("微波/毫米波", "10⁶–10⁹ nm", "1.24 μeV–1.24 meV", "#b45309", "#ffedd5"),
+        ("射电波 ≥1 m", "> 10⁹ nm", "< 1.24 μeV", "#475569", "#f1f5f9"),
+    ]
+    bx0 = 32
+    bw = 87.6
+    for idx, (name, wl, ev, col, bg) in enumerate(bands):
+        x = bx0 + idx * bw
+        parts.append(f'  <rect x="{x:.1f}" y="72" width="{bw - 3:.1f}" height="56" rx="6" fill="{bg}" stroke="{col}" stroke-width="1.4"/>')
+        parts.append(f'  <text x="{x + (bw - 3)/2:.1f}" y="90" text-anchor="middle" font-size="9.5" font-weight="800" fill="{col}">{esc(name)}</text>')
+        parts.append(f'  <text x="{x + (bw - 3)/2:.1f}" y="105" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">{esc(wl)}</text>')
+        parts.append(f'  <text x="{x + (bw - 3)/2:.1f}" y="119" text-anchor="middle" font-size="8" fill="#475569">{esc(ev)}</text>')
+
+    # Key boundary callouts along bottom of top band
+    parts.append('  <text x="163" y="145" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6">◄ 电离辐射区 (&lt; 100 nm) · 难以普通折射聚焦 ►</text>')
+    parts.append('  <text x="415" y="145" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857">人眼窄窗 380–780 nm ｜ 硅截止 1107 nm</text>')
+    parts.append('  <text x="775" y="145" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">◄ 宏观波动/天线采相位区 (&gt; 10⁵ nm) ►</text>')
+
+    # 8 mechanism cards (2 rows x 4 cols)
+    cards = [
+        (
+            "1. 伽马射线 (< 0.01 nm)", "#6d28d9", "#faf5ff",
+            [
+                "聚焦：无折射透镜 · 铅准直器/符合线",
+                "探测：LYSO/NaI 闪烁体+SiPM · CdZnTe",
+                "机理：核衰变示踪与康普顿散射",
+                "实例：PET/CT 肿瘤显像 · 厚钢探伤",
+            ],
+        ),
+        (
+            "2. X 射线 (0.01–10 nm)", "#4f46e5", "#eef2ff",
+            [
+                "聚焦：透射锥束投影 · 掠入射反射",
+                "探测：CsI 闪烁平板 / a-Se 直接转换",
+                "机理：光电吸收衰减 (∝ Z³λ³)",
+                "实例：医用 CT · PCB/BGA 焊球检测",
+            ],
+        ),
+        (
+            "3. 紫外光 (10–380 nm)", "#7c3aed", "#f5f3ff",
+            [
+                "聚焦：Mo/Si 布拉格镜(13.5nm) · 石英",
+                "探测：减薄 UV-CMOS · GaN/SiC 日盲",
+                "机理：表层光电激发 · 荧光激发",
+                "实例：13.5nm EUV 光刻 · 电晕放电",
+            ],
+        ),
+        (
+            "4. 可见光 (380–780 nm)", "#059669", "#ecfdf5",
+            [
+                "聚焦：普通硅酸盐多片玻璃镜头",
+                "探测：硅带间光电 (≥1.12 eV) + CFA",
+                "机理：太阳峰与表面反射率差异",
+                "实例：消费摄影 · ADAS · 工业外观质检",
+            ],
+        ),
+        (
+            "5. 红外全家族 (780–10⁶ nm)", "#dc2626", "#fff1f2",
+            [
+                "聚焦：玻璃(NIR/SWIR) · Ge/ZnSe(LWIR)",
+                "探测：硅(≤1107nm) · InGaAs · 微测热计",
+                "机理：主动反射透视 vs 9660nm 自发辐射",
+                "实例：850/940nm夜视 · 硅片透视 · 测温",
+            ],
+        ),
+        (
+            "6. 太赫兹 (10⁵–10⁷ nm)", "#d97706", "#fffbeb",
+            [
+                "聚焦：高阻硅/PTFE 透镜 · 抛物面镜",
+                "探测：THz-TDS 光电导天线 · 微测热计",
+                "机理：穿透衣物塑料 · 水强吸收 · 采相位",
+                "实例：人体无辐射安检 · 古画分层检测",
+            ],
+        ),
+        (
+            "7. 微波/毫米波 (10⁶–10⁹ nm)", "#0891b2", "#ecfeff",
+            [
+                "聚焦：相控阵 MIMO · 合成孔径 SAR",
+                "探测：天线感应电流直接 I/Q 采振幅相位",
+                "机理：主动发射回波测距 · 多普勒测速",
+                "实例：77GHz(~3.9×10⁶nm)车雷 · 穿云SAR",
+            ],
+        ),
+        (
+            "8. 射电波 (> 10⁹ nm, ≥1 m)", "#334155", "#f8fafc",
+            [
+                "聚焦：抛物面干涉阵 · 梯度磁场编码",
+                "探测：超外差接收机 + VLBI / 傅里叶重建",
+                "机理：相干长基线干涉 / 质子核自旋共振",
+                "实例：FAST/黑洞 VLBI · 医用 MRI 脑成像",
+            ],
+        ),
+    ]
+
+    cw, ch = 214, 174
+    for idx, (title, col, bg, bullets) in enumerate(cards):
+        row = idx // 4
+        col_i = idx % 4
+        x = 24 + col_i * 226
+        y = 166 + row * 188
+        draw_panel(parts, x, y, cw, ch, title, stroke=col, fill=bg, title_color=col)
+        for bi, line in enumerate(bullets):
+            yy = y + 48 + bi * 31
+            parts.append(f'  <rect x="{x + 10}" y="{yy - 16}" width="{cw - 20}" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0"/>')
+            parts.append(f'  <text x="{x + 17}" y="{yy}" font-size="9.5" fill="#1e293b">{esc(line)}</text>')
+
+    parts.append("</svg>")
+    (assets_dir / "01_em_spectrum_imaging_map.svg").write_text("\n".join(parts), encoding="utf-8")

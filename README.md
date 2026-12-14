@@ -140,7 +140,7 @@ flowchart TD
 
 | # | Module | Category | Description | Prerequisites |
 |:---:|:---|:---:|:---|:---:|
-| 01 | **[Photon & Imaging Physics](docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C.md)** | 🔬 Physics | 光子特性、辐射度量、CIE/Luther-Ives、远心/色差、CRA Shading、偏振与 OLPF（[附文](docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C_%E9%99%84.md) · [附件01 红外](docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C_%E9%99%84_%E9%99%84%E4%BB%B601.md)） | — |
+| 01 | **[Photon & Imaging Physics](docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C.md)** | 🔬 Physics | 光子特性、辐射度量、CIE/Luther-Ives、远心/色差、CRA Shading、偏振与 OLPF（[附文](docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C_%E9%99%84.md) · [附件01 全波谱与红外](docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C_%E9%99%84_%E9%99%84%E4%BB%B601.md)） | — |
 | 02 | **[CMOS Image Sensor](docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C_%E9%99%84_%E9%99%84%E4%BB%B602.md)** | 📡 Sensor | 3T/4T/GS 像素、BSI/Stacked/DTI、RS/GS 触发同步、DCG/DOL-HDR/PDAF 机理与 EMVA 1288 PTC 标定 | 01 |
 | 03 | **[RAW Image](docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C_%E9%99%84_%E9%99%84%E4%BB%B603.md)** | 📸 Sensor | MIPI RAW10/12 & PFNC 位流、DNG 标签、OB 黑电平校正（禁早截断）、PWL 线性化与 DPC | 02 |
 | 04 | **[Bayer CFA](docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C_%E9%99%84_%E9%99%84%E4%BB%B604.md)** | 🟩 Sensor | RGGB 相位与裁剪翻转陷阱、2D 傅里叶频谱混叠推导、Quad/RYYB/X-Trans 与 DoFP 偏振阵列 | 02 |
@@ -194,7 +194,7 @@ flowchart TD
 | **Theory & Deep-Dive Docs** | [`docs/`](docs/01_%E4%B8%80%E4%B8%AA%E5%85%89%E5%AD%90%E7%9A%84%E6%97%85%E8%A1%8C.md) | 故事化接力主文 + 概念公式附文（A0–A14）+ 红外/CMOS/RAW/Bayer 四大专题附件 |
 | **Python Simulation Suite** | [`src/python/`](src/python/README.md) | 光子预算、EMVA 1288 PTC 标定拟合、MIPI 解包/BLC/PWL、Bayer 2D FFT 与偏振解算 |
 | **C++17 Core Operators** | [`src/cpp/`](src/cpp/README.md) | CMake 静态库：MIPI RAW10/12 解包、带符号 BLC、PWL 反压扩、DPC 与双帧统计 |
-| **Quantitative Assets** | [`assets/stage1/`](assets/stage1/) | 由 Python 脚本一键生成的 32 张中英双语教学矢量 SVG 图表 |
+| **Quantitative Assets** | [`assets/stage1/`](assets/stage1/) | 由 Python 脚本一键生成的 33 张中英双语教学矢量 SVG 图表 |
 | **Reproducible Labs & Data** | [`experiments/stage1_index.md`](experiments/stage1_index.md) | A13 十项实验、PTC 标定、RAW 校准与 Bayer 混叠 Notebook + [开源数据集指南](experiments/datasets.md) |
 | **Tools & References** | [`tools/stage1_tools.md`](tools/stage1_tools.md) | `rawpy`/`ExifTool`/`ImageJ` 调试速查 + [Stage 1 标准文献汇编](references/stage1_references.md) |
 
